@@ -186,6 +186,11 @@
           <a class="nav__link" href="./" aria-current="page">Chrome</a>
           <a class="nav__link" href="../../ja/edge/">Edge</a>
           <a class="nav__link" href="../../ja/helium/">Helium</a>
+          <a class="nav__link" href="../../ja/brave/">Brave</a>
+          <a class="nav__link" href="../../ja/vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../../ja/thorium/">Thorium</a>
+          <a class="nav__link" href="../../ja/opera/">Opera</a>
+          <a class="nav__link" href="../../ja/cse360/">360极速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="言語を切り替え"><a class="lang-switch__link" href="../../chrome/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="../../zh-TW/chrome/" lang="zh-TW" hreflang="zh-TW">繁</a><a class="lang-switch__link" href="../../en/chrome/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="./" lang="ja" hreflang="ja" aria-current="true">日</a></div>
@@ -217,94 +222,94 @@
           <p>アーカイブは Chrome-Portable の Releases から直接提供され、それぞれ SHA256 が付いています。</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Chrome" style="--accent: #d8653f">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome ポータブル</h3>
-                <p>Stable · 日常利用におすすめ</p>
+          <section class="build-group" data-family="Chrome" style="--accent: #d8653f">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../../assets/chrome.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Chrome</h3>
+                <p>ポータブル版 Google Chrome。Stable と Beta を同じ Release で提供。</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">リポジトリ</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">チャンネル</th>
+                    <th scope="col">プラットフォーム</th>
+                    <th scope="col">バージョン</th>
+                    <th scope="col">サイズ</th>
+                    <th scope="col">更新</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">Download .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">日常利用におすすめ</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows x64</td>
+                      <td data-label="バージョン" class="dl-table__mono">158.0.8127.89</td>
+                      <td data-label="サイズ" class="dl-table__mono">150 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">Windows on Arm 搭載 PC 向け</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows ARM64</td>
+                      <td data-label="バージョン" class="dl-table__mono">158.0.8127.89</td>
+                      <td data-label="サイズ" class="dl-table__mono">136 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">新機能を先行体験</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows x64</td>
+                      <td data-label="バージョン" class="dl-table__mono">159.0.8154.33</td>
+                      <td data-label="サイズ" class="dl-table__mono">151 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">Arm で先行体験</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows ARM64</td>
+                      <td data-label="バージョン" class="dl-table__mono">159.0.8154.33</td>
+                      <td data-label="サイズ" class="dl-table__mono">136 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">Google Chrome Stable を追跡。メインブラウザーとしての長期利用に適しています。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>158.0.8127.89</dd></div>
-              <div><dt>サイズ</dt><dd>150 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v158.0.8127.89</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #d8653f">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome ポータブル ARM64</h3>
-                <p>Stable · Windows on Arm 搭載 PC 向け</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">Windows on Arm（Snapdragon X など ARM64 の PC）向け。x64 版と同じ流れで、Data フォルダーは共用しないでください。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>158.0.8127.89</dd></div>
-              <div><dt>サイズ</dt><dd>136 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v158.0.8127.89</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #e08a48">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome ポータブル Beta</h3>
-                <p>Beta · 新機能を先行体験</p>
-              </div>
-              <span class="pill">Beta</span>
-            </div>
-            <p class="build-card__summary">Chrome Beta を追跡し、Stable より約 4 週間先の機能を試せます。Stable と Data フォルダーを共有しないでください。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>159.0.8154.33</dd></div>
-              <div><dt>サイズ</dt><dd>151 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v159.0.8154.33</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #e08a48">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome ポータブル Beta ARM64</h3>
-                <p>Beta · Arm で先行体験</p>
-              </div>
-              <span class="pill">Beta</span>
-            </div>
-            <p class="build-card__summary">Chrome Beta の Windows on Arm 向けビルド。Stable より約 4 週間先で、x64 版とは Data フォルダーを分けてください。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>159.0.8154.33</dd></div>
-              <div><dt>サイズ</dt><dd>136 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v159.0.8154.33</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>Google Chrome Stable を追跡。メインブラウザーとしての長期利用に適しています。</li>
+                <li><strong>Stable · ARM64</strong>Windows on Arm（Snapdragon X など ARM64 の PC）向け。x64 版と同じ流れで、Data フォルダーは共用しないでください。</li>
+                <li><strong>Beta · x64</strong>Chrome Beta を追跡し、Stable より約 4 週間先の機能を試せます。Stable と Data フォルダーを共有しないでください。</li>
+                <li><strong>Beta · ARM64</strong>Chrome Beta の Windows on Arm 向けビルド。Stable より約 4 週間先で、x64 版とは Data フォルダーを分けてください。</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -406,7 +411,7 @@
           </details>
           <details class="faq__item">
             <summary>32 ビットや Windows 7 に対応していますか？</summary>
-            <div class="faq__answer"><p>Windows x64 のみ公開しています。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。</p></div>
+            <div class="faq__answer"><p>主要な製品は Windows x64 と ARM64（Windows on Arm）の両方を公開しています。360 极速浏览器 X は x64 のみで、32 ビット版はありません。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。</p></div>
           </details>
           <details class="faq__item">
             <summary>インストール済みブラウザーと併用できますか？</summary>
@@ -444,6 +449,11 @@
               <li><a href="./">Chrome ポータブル</a></li>
               <li><a href="../../ja/edge/">Edge ポータブル</a></li>
               <li><a href="../../ja/helium/">Helium ポータブル</a></li>
+              <li><a href="../../ja/brave/">Brave ポータブル</a></li>
+              <li><a href="../../ja/vivaldi/">Vivaldi ポータブル</a></li>
+              <li><a href="../../ja/thorium/">Thorium ポータブル</a></li>
+              <li><a href="../../ja/opera/">Opera ポータブル</a></li>
+              <li><a href="../../ja/cse360/">360 极速浏览器 X ポータブル</a></li>
             </ul>
           </div>
           <div>

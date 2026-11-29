@@ -25,6 +25,11 @@ BRANDS = [
     ("Chrome", (216, 101, 63)),
     ("Edge", (45, 150, 160)),
     ("Helium", (123, 111, 240)),
+    ("Brave", (251, 84, 43)),
+    ("Vivaldi", (239, 57, 57)),
+    ("Thorium", (46, 125, 91)),
+    ("Opera", (255, 27, 45)),
+    ("360X", (30, 163, 74)),
 ]
 
 FONT_CANDIDATES = {
@@ -57,12 +62,12 @@ def main() -> int:
     eyebrow = load_font("regular", 25)
     title = load_font("bold", 78)
     subtitle = load_font("regular", 31)
-    label = load_font("bold", 25)
+    label = load_font("bold", 22)
     url_font = load_font("regular", 24)
 
-    draw.text((PAD, PAD + 6), "WINDOWS x64 · 免安装 · 开源自动构建", font=eyebrow, fill=DIM)
+    draw.text((PAD, PAD + 6), "WINDOWS x64 / ARM64 · 免安装 · 开源自动构建", font=eyebrow, fill=DIM)
 
-    draw.text((PAD, PAD + 68), "Chrome、Edge、Helium", font=title, fill=TEXT)
+    draw.text((PAD, PAD + 68), "8 个浏览器", font=title, fill=TEXT)
     draw.text((PAD, PAD + 170), "便携版下载", font=title, fill=TEXT)
 
     draw.text(
@@ -81,14 +86,14 @@ def main() -> int:
     baseline = HEIGHT - PAD - 12
     cursor = PAD
     for name, color in BRANDS:
-        draw.ellipse([cursor, baseline + 6, cursor + 15, baseline + 21], fill=color)
-        cursor += 26
-        draw.text((cursor, baseline), name, font=label, fill=TEXT)
-        cursor += int(draw.textlength(name, font=label)) + 40
+        draw.ellipse([cursor, baseline + 8, cursor + 14, baseline + 22], fill=color)
+        cursor += 22
+        draw.text((cursor, baseline + 1), name, font=label, fill=TEXT)
+        cursor += int(draw.textlength(name, font=label)) + 24
 
     url = "piracola.github.io/ChromiumPortable"
     url_width = draw.textlength(url, font=url_font)
-    draw.text((WIDTH - PAD - url_width, baseline + 2), url, font=url_font, fill=DIM)
+    draw.text((WIDTH - PAD - url_width, PAD + 8), url, font=url_font, fill=DIM)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     image.save(OUTPUT, "PNG", optimize=True)

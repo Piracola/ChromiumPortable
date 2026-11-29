@@ -138,6 +138,11 @@
           <a class="nav__link" href="../../ja/chrome/">Chrome</a>
           <a class="nav__link" href="../../ja/edge/">Edge</a>
           <a class="nav__link" href="./" aria-current="page">Helium</a>
+          <a class="nav__link" href="../../ja/brave/">Brave</a>
+          <a class="nav__link" href="../../ja/vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../../ja/thorium/">Thorium</a>
+          <a class="nav__link" href="../../ja/opera/">Opera</a>
+          <a class="nav__link" href="../../ja/cse360/">360极速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="言語を切り替え"><a class="lang-switch__link" href="../../helium/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="../../zh-TW/helium/" lang="zh-TW" hreflang="zh-TW">繁</a><a class="lang-switch__link" href="../../en/helium/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="./" lang="ja" hreflang="ja" aria-current="true">日</a></div>
@@ -169,50 +174,64 @@
           <p>アーカイブは Helium_Portable の Releases から直接提供され、それぞれ SHA256 が付いています。</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium ポータブル</h3>
-                <p>Stable · 広告ブロック・テレメトリ除去</p>
+          <section class="build-group" data-family="Helium" style="--accent: #5b5bd6">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../../assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Helium</h3>
+                <p>上游 Windows x64 の stable ビルドを追うポータブル版 Helium。</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">リポジトリ</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">チャンネル</th>
+                    <th scope="col">プラットフォーム</th>
+                    <th scope="col">バージョン</th>
+                    <th scope="col">サイズ</th>
+                    <th scope="col">更新</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">Download .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">広告ブロック・テレメトリ除去</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows x64</td>
+                      <td data-label="バージョン" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="サイズ" class="dl-table__mono">119 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="チャンネル">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">Arm でも広告ブロック</span>
+                      </th>
+                      <td data-label="プラットフォーム">Windows ARM64</td>
+                      <td data-label="バージョン" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="サイズ" class="dl-table__mono">104 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">imputnet/helium の stable ビルド。既定で広告をブロックし Google テレメトリを削った Chromium フォークです。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>0.22.5.1</dd></div>
-              <div><dt>サイズ</dt><dd>119 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-26</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium ポータブル ARM64</h3>
-                <p>Stable · Arm でも広告ブロック</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">Helium の Windows on Arm 向けビルド。上游の arm64 stable を追跡し、既定で広告とテレメトリを削除します。</p>
-            <dl class="build-card__meta">
-              <div><dt>バージョン</dt><dd>0.22.5.1</dd></div>
-              <div><dt>サイズ</dt><dd>104 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-26</dd></div>
-              <div><dt>プラットフォーム</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">リポジトリ</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">ビルドログ</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>imputnet/helium の stable ビルド。既定で広告をブロックし Google テレメトリを削った Chromium フォークです。</li>
+                <li><strong>Stable · ARM64</strong>Helium の Windows on Arm 向けビルド。上游の arm64 stable を追跡し、既定で広告とテレメトリを削除します。</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -299,7 +318,7 @@
           </details>
           <details class="faq__item">
             <summary>32 ビットや Windows 7 に対応していますか？</summary>
-            <div class="faq__answer"><p>Windows x64 のみ公開しています。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。</p></div>
+            <div class="faq__answer"><p>主要な製品は Windows x64 と ARM64（Windows on Arm）の両方を公開しています。360 极速浏览器 X は x64 のみで、32 ビット版はありません。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。</p></div>
           </details>
           <details class="faq__item">
             <summary>インストール済みブラウザーと併用できますか？</summary>
@@ -337,6 +356,11 @@
               <li><a href="../../ja/chrome/">Chrome ポータブル</a></li>
               <li><a href="../../ja/edge/">Edge ポータブル</a></li>
               <li><a href="./">Helium ポータブル</a></li>
+              <li><a href="../../ja/brave/">Brave ポータブル</a></li>
+              <li><a href="../../ja/vivaldi/">Vivaldi ポータブル</a></li>
+              <li><a href="../../ja/thorium/">Thorium ポータブル</a></li>
+              <li><a href="../../ja/opera/">Opera ポータブル</a></li>
+              <li><a href="../../ja/cse360/">360 极速浏览器 X ポータブル</a></li>
             </ul>
           </div>
           <div>

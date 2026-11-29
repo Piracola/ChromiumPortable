@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         # targets 与各子仓库 build.yml 的 targets 保持一致：这里多一个/少一个，
         # 判定和实际构建就会错位。
@@ -40,9 +40,19 @@ jobs:
           - repository: Piracola/Chrome-Portable
             targets: chrome_stable,chrome_beta,chrome_stable_arm64,chrome_beta_arm64
           - repository: Piracola/Edge_Portable
-            targets: edge_stable,edge_arm64
+            targets: edge_stable,edge_arm64,edge_beta,edge_beta_arm64,edge_dev,edge_dev_arm64
           - repository: Piracola/Helium_Portable
             targets: helium_stable,helium_arm64
+          - repository: Piracola/Brave_Portable
+            targets: brave_stable,brave_arm64
+          - repository: Piracola/Vivaldi_Portable
+            targets: vivaldi_stable,vivaldi_arm64
+          - repository: Piracola/Thorium_Portable
+            targets: thorium_stable,thorium_arm64
+          - repository: Piracola/Opera_Portable
+            targets: opera_stable,opera_arm64
+          - repository: Piracola/CSE360_Portable
+            targets: cse360_stable
     env:
       BUILDER_REF: v2
       CHILD: ${{ matrix.repository }}

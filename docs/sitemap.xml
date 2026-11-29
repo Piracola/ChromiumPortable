@@ -45,6 +45,61 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://piracola.github.io/ChromiumPortable/brave/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/brave/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/brave/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/brave/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/vivaldi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/thorium/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/thorium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/thorium/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/thorium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/opera/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/opera/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/opera/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/opera/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/cse360/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/cse360/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/cse360/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/cse360/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://piracola.github.io/ChromiumPortable/zh-TW/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/" />
@@ -84,6 +139,61 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/helium/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/helium/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/helium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/zh-TW/brave/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/brave/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/brave/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/brave/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/zh-TW/vivaldi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/zh-TW/thorium/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/thorium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/thorium/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/thorium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/zh-TW/opera/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/opera/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/opera/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/opera/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/zh-TW/cse360/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/cse360/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/cse360/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/cse360/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/cse360/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -133,6 +243,61 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://piracola.github.io/ChromiumPortable/en/brave/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/brave/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/brave/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/brave/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/en/vivaldi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/en/thorium/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/thorium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/thorium/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/thorium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/en/opera/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/opera/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/opera/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/opera/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/en/cse360/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/cse360/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/cse360/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/cse360/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://piracola.github.io/ChromiumPortable/ja/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/" />
@@ -172,6 +337,61 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/helium/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/helium/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/helium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/ja/brave/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/brave/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/brave/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/brave/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/brave/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/ja/vivaldi/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/vivaldi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/vivaldi/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/ja/thorium/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/thorium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/thorium/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/thorium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/thorium/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/ja/opera/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/opera/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/opera/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/opera/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/opera/" />
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piracola.github.io/ChromiumPortable/ja/cse360/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/cse360/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://piracola.github.io/ChromiumPortable/zh-TW/cse360/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/cse360/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/cse360/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/cse360/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>

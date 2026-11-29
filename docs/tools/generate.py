@@ -287,16 +287,7 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
 </header>"""
 
 
-def build_card_html(
-    build: dict,
-    repo: dict,
-    release: dict | None,
-    rel: str,
-    ui: dict,
-    *,
-    detail_link: bool,
-    detail_href: str,
-) -> str:
+def build_row_html(build: dict, repo: dict, release: dict | None, ui: dict) -> str:
     version = release["version"] if release else None
     size = human_size(release["size"]) if release else "—"
     updated = short_date(release["publishedAt"]) if release else "—"
@@ -304,37 +295,84 @@ def build_card_html(
     download_label = ui["download7z"] if release else ui["goReleases"]
     arch = arch_label(ui, build["architecture"])
 
-    version_chip = (
-        f'<span class="build-card__version">v{esc(version)}</span>' if version else ""
-    )
-    detail = (
-        f'<a class="btn btn--soft" href="{esc(detail_href)}">{esc(ui["usageGuide"])}</a>'
-        if detail_link
-        else f'<a class="btn btn--soft" href="{esc(repo["url"])}" target="_blank" rel="noopener">{esc(ui["projectRepo"])}</a>'
-    )
+    return f"""<tr>
+  <th scope="row" data-label="{esc(ui["channel"])}">
+    <span class="dl-table__channel">{esc(build["channel"])}</span>
+    <span class="dl-table__note">{esc(build["highlight"])}</span>
+  </th>
+  <td data-label="{esc(ui["platform"])}">Windows {esc(arch)}</td>
+  <td data-label="{esc(ui["version"])}" class="dl-table__mono">{esc(version) if version else "—"}</td>
+  <td data-label="{esc(ui["size"])}" class="dl-table__mono">{esc(size)}</td>
+  <td data-label="{esc(ui["updated"])}" class="dl-table__mono">{esc(updated)}</td>
+  <td class="dl-table__action">
+    <a class="btn btn--primary btn--sm" href="{esc(download_url)}" target="_blank" rel="noopener">{esc(download_label)}</a>
+    <a class="btn btn--quiet btn--sm" href="{esc(repo["workflowUrl"])}" target="_blank" rel="noopener">{esc(ui["buildLog"])}</a>
+  </td>
+</tr>"""
 
-    return f"""<article class="build-card" data-family="{esc(build["family"])}" style="--accent: {esc(build["accent"])}">
-  <div class="build-card__head">
-    <img class="build-card__icon" src="{rel}{esc(build["icon"])}" alt="" width="40" height="40" loading="lazy" />
-    <div class="build-card__title">
-      <h3>{esc(build["title"])}</h3>
-      <p>{esc(build["channel"])} · {esc(build["highlight"])}</p>
+
+def build_group_html(
+    builds: list[dict],
+    page: dict,
+    repo: dict,
+    release_map: dict,
+    rel: str,
+    ui: dict,
+    *,
+    guide_href: str | None,
+    notes: bool = False,
+) -> str:
+    rows = indent(
+        "\n".join(
+            build_row_html(build, repo, release_map.get(build["id"]), ui)
+            for build in builds
+        ),
+        10,
+    )
+    if guide_href is not None:
+        action = f'<a class="btn btn--soft btn--sm" href="{esc(guide_href)}">{esc(ui["usageGuide"])}</a>'
+    else:
+        action = f'<a class="btn btn--soft btn--sm" href="{esc(repo["url"])}" target="_blank" rel="noopener">{esc(ui["projectRepo"])}</a>'
+
+    notes_html = ""
+    if notes:
+        items = "\n".join(
+            f'      <li><strong>{esc(build["channel"])} · {esc(arch_label(ui, build["architecture"]))}</strong>'
+            f"{esc(build['summary'])}</li>"
+            for build in builds
+        )
+        notes_html = f"""
+  <ul class="build-group__notes">
+{items}
+  </ul>"""
+
+    return f"""<section class="build-group" data-family="{esc(page["family"])}" style="--accent: {esc(builds[0]["accent"])}">
+  <header class="build-group__head">
+    <img class="build-group__icon" src="{rel}{esc(builds[0]["icon"])}" alt="" width="36" height="36" loading="lazy" />
+    <div class="build-group__title">
+      <h3>{esc(page["family"])}</h3>
+      <p>{esc(repo["summary"])}</p>
     </div>
-    <span class="pill">{esc(build["channel"])}</span>
-  </div>
-  <p class="build-card__summary">{esc(build["summary"])}</p>
-  <dl class="build-card__meta">
-    <div><dt>{esc(ui["version"])}</dt><dd>{esc(version) if version else "—"}</dd></div>
-    <div><dt>{esc(ui["size"])}</dt><dd>{esc(size)}</dd></div>
-    <div><dt>{esc(ui["updated"])}</dt><dd>{esc(updated)}</dd></div>
-    <div><dt>{esc(ui["platform"])}</dt><dd>Windows {esc(arch)}</dd></div>
-  </dl>
-  <div class="build-card__actions">
-    <a class="btn btn--primary" href="{esc(download_url)}" target="_blank" rel="noopener">{download_label}{version_chip}</a>
-    {detail}
-    <a class="btn btn--quiet" href="{esc(repo["workflowUrl"])}" target="_blank" rel="noopener">{esc(ui["buildLog"])}</a>
-  </div>
-</article>"""
+    {action}
+  </header>
+  <div class="dl-table__scroll">
+    <table class="dl-table">
+      <thead>
+        <tr>
+          <th scope="col">{esc(ui["channel"])}</th>
+          <th scope="col">{esc(ui["platform"])}</th>
+          <th scope="col">{esc(ui["version"])}</th>
+          <th scope="col">{esc(ui["size"])}</th>
+          <th scope="col">{esc(ui["updated"])}</th>
+          <th scope="col" class="dl-table__action"><span class="visually-hidden">{esc(ui["download7z"])}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+  </div>{notes_html}
+</section>"""
 
 
 def faq_html(site: dict, code: str, *, open_first: bool) -> str:
@@ -664,29 +702,32 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
         10,
     )
 
-    families = [ui["filterAll"]] + [page["family"] for page in pages]
+    families: list[str] = []
+    for page in pages:
+        if page["family"] not in families:
+            families.append(page["family"])
     filters = indent(
         "\n".join(
             f'<button class="filter{" is-active" if index == 0 else ""}" type="button"'
             f' data-filter="{esc("all" if index == 0 else family)}"'
             f' aria-pressed="{"true" if index == 0 else "false"}">{esc(family)}</button>'
-            for index, family in enumerate(families)
+            for index, family in enumerate([ui["filterAll"]] + families)
         ),
         10,
     )
 
-    cards = indent(
+    groups = indent(
         "\n".join(
-            build_card_html(
-                build,
-                repo_map[build["repoId"]],
-                release_map.get(build["id"]),
+            build_group_html(
+                [build for build in builds if build["pageSlug"] == page["slug"]],
+                page,
+                repo_map[page["repoId"]],
+                release_map,
                 rel,
                 ui,
-                detail_link=True,
-                detail_href=rel_between(locale, slug, locale, build["pageSlug"]),
+                guide_href=rel_between(locale, slug, locale, page["slug"]),
             )
-            for build in builds
+            for page in pages
         ),
         10,
     )
@@ -766,7 +807,7 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
 {filters}
         </div>
         <div class="build-grid" id="buildGrid">
-{cards}
+{groups}
         </div>
       </section>
 
@@ -813,18 +854,16 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
 
     asset_hints = [b["assetHint"].replace("…", ui["assetHintSuffix"]) for b in builds]
 
-    cards = indent(
-        "\n".join(
-            build_card_html(
-                build,
-                repo,
-                release_map.get(build["id"]),
-                rel,
-                ui,
-                detail_link=False,
-                detail_href="#",
-            )
-            for build in builds
+    group = indent(
+        build_group_html(
+            builds,
+            page,
+            repo,
+            release_map,
+            rel,
+            ui,
+            guide_href=None,
+            notes=True,
         ),
         10,
     )
@@ -871,7 +910,7 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
           <p>{esc(downloads_note)}</p>
         </div>
         <div class="build-grid build-grid--page">
-{cards}
+{group}
         </div>
       </section>
 

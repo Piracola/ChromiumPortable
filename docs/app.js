@@ -34,7 +34,7 @@
   }
 
   var filters = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".build-card[data-family]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".build-group[data-family]"));
   if (!filters.length || !cards.length) {
     return;
   }

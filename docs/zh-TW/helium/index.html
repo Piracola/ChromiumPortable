@@ -138,6 +138,11 @@
           <a class="nav__link" href="../../zh-TW/chrome/">Chrome</a>
           <a class="nav__link" href="../../zh-TW/edge/">Edge</a>
           <a class="nav__link" href="./" aria-current="page">Helium</a>
+          <a class="nav__link" href="../../zh-TW/brave/">Brave</a>
+          <a class="nav__link" href="../../zh-TW/vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../../zh-TW/thorium/">Thorium</a>
+          <a class="nav__link" href="../../zh-TW/opera/">Opera</a>
+          <a class="nav__link" href="../../zh-TW/cse360/">360極速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="切換語言"><a class="lang-switch__link" href="../../helium/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="./" lang="zh-TW" hreflang="zh-TW" aria-current="true">繁</a><a class="lang-switch__link" href="../../en/helium/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="../../ja/helium/" lang="ja" hreflang="ja">日</a></div>
@@ -169,50 +174,64 @@
           <p>壓縮檔直接來自 Helium_Portable 倉庫的 Releases，附帶 SHA256 校驗值。</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium 可攜版</h3>
-                <p>Stable · 去廣告去遙測</p>
+          <section class="build-group" data-family="Helium" style="--accent: #5b5bd6">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../../assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Helium</h3>
+                <p>Helium 可攜版，追蹤上游 Windows x64 正式版建置。</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">專案倉庫</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">通道</th>
+                    <th scope="col">平台</th>
+                    <th scope="col">版本</th>
+                    <th scope="col">檔案大小</th>
+                    <th scope="col">更新</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">下載 .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">去廣告去遙測</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="檔案大小" class="dl-table__mono">119 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">ARM64 去廣告去遙測</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="檔案大小" class="dl-table__mono">104 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">基於 imputnet/helium 的正式版建置，一個預設去廣告、去遙測的 Chromium 分支。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>0.22.5.1</dd></div>
-              <div><dt>檔案大小</dt><dd>119 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-26</dd></div>
-              <div><dt>平台</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium 可攜版 ARM64</h3>
-                <p>Stable · ARM64 去廣告去遙測</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">Helium 的 Windows on Arm 建置，跟隨上游 arm64 正式版，預設去廣告、去遙測。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>0.22.5.1</dd></div>
-              <div><dt>檔案大小</dt><dd>104 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-26</dd></div>
-              <div><dt>平台</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>基於 imputnet/helium 的正式版建置，一個預設去廣告、去遙測的 Chromium 分支。</li>
+                <li><strong>Stable · ARM64</strong>Helium 的 Windows on Arm 建置，跟隨上游 arm64 正式版，預設去廣告、去遙測。</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -305,7 +324,7 @@
           </details>
           <details class="faq__item">
             <summary>支援 32 位元系統嗎？支援 Windows 7 嗎？</summary>
-            <div class="faq__answer"><p>只提供 Windows x64 版本，沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。</p></div>
+            <div class="faq__answer"><p>主流產品都提供 Windows x64 與 ARM64（Windows on Arm）兩套建置，360 極速瀏覽器 X 只有 x64；沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。</p></div>
           </details>
           <details class="faq__item">
             <summary>可以和已經安裝的瀏覽器同時用嗎？</summary>
@@ -343,6 +362,11 @@
               <li><a href="../../zh-TW/chrome/">Chrome 可攜版</a></li>
               <li><a href="../../zh-TW/edge/">Edge 可攜版</a></li>
               <li><a href="./">Helium 可攜版</a></li>
+              <li><a href="../../zh-TW/brave/">Brave 可攜版</a></li>
+              <li><a href="../../zh-TW/vivaldi/">Vivaldi 可攜版</a></li>
+              <li><a href="../../zh-TW/thorium/">Thorium 可攜版</a></li>
+              <li><a href="../../zh-TW/opera/">Opera 可攜版</a></li>
+              <li><a href="../../zh-TW/cse360/">360 極速瀏覽器 X 可攜版</a></li>
             </ul>
           </div>
           <div>

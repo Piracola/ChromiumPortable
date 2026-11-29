@@ -16,17 +16,22 @@
 
 </div>
 
-本项目提供便携版构建引擎与图形构建器，用于制作集成 Chrome++ 的 Chromium 系浏览器便携版。本仓库不发布浏览器成品，三个产品的便携版由下列独立仓库发布。
+本项目提供便携版构建引擎与图形构建器，用于制作集成 Chrome++ 的 Chromium 系浏览器便携版。本仓库不发布浏览器成品，各产品的便携版由下列独立仓库发布。
 
 ## 当前项目
 
-以下三个渠道有独立发布仓库、持续构建与下载支持。
+以下八个渠道有独立发布仓库、持续构建与下载支持。
 
 | 项目 | 仓库 | 最新版本 | 发布 | 累计下载 | Star |
 | --- | --- | --- | --- | --- | --- |
 | **Google Chrome 便携版** | [Chrome-Portable][link-chrome] | [![][badge-chrome-release]][link-chrome] | 2026-09-09 | [![][badge-chrome-downloads]][link-chrome] | [![][badge-chrome-stars]][link-chrome] |
 | **Microsoft Edge 便携版** | [Edge_Portable][link-edge] | [![][badge-edge-release]][link-edge] | 2026-09-11 | [![][badge-edge-downloads]][link-edge] | [![][badge-edge-stars]][link-edge] |
 | **Helium 便携版** | [Helium_Portable][link-helium] | [![][badge-helium-release]][link-helium] | 2026-09-21 | [![][badge-helium-downloads]][link-helium] | [![][badge-helium-stars]][link-helium] |
+| **Brave 便携版** | [Brave_Portable][link-brave] | [![][badge-brave-release]][link-brave] | 待发布 | [![][badge-brave-downloads]][link-brave] | [![][badge-brave-stars]][link-brave] |
+| **Vivaldi 便携版** | [Vivaldi_Portable][link-vivaldi] | [![][badge-vivaldi-release]][link-vivaldi] | 待发布 | [![][badge-vivaldi-downloads]][link-vivaldi] | [![][badge-vivaldi-stars]][link-vivaldi] |
+| **Thorium 便携版** | [Thorium_Portable][link-thorium] | [![][badge-thorium-release]][link-thorium] | 待发布 | [![][badge-thorium-downloads]][link-thorium] | [![][badge-thorium-stars]][link-thorium] |
+| **Opera 便携版** | [Opera_Portable][link-opera] | [![][badge-opera-release]][link-opera] | 待发布 | [![][badge-opera-downloads]][link-opera] | [![][badge-opera-stars]][link-opera] |
+| **360 极速浏览器 X 便携版** | [CSE360_Portable][link-cse360] | [![][badge-cse360-release]][link-cse360] | 待发布 | [![][badge-cse360-downloads]][link-cse360] | [![][badge-cse360-stars]][link-cse360] |
 
 更多下载、版本信息和文件校验值见 [便携版下载页面](https://piracola.github.io/ChromiumPortable/)。
 
@@ -44,7 +49,7 @@
 
 ## 注意事项
 
-- 当前发布版本主要面向 Windows x64。
+- 当前发布版本覆盖 Windows x64 与 Windows on Arm（ARM64）；360 极速浏览器 X 只有 x64。
 - 便携化过程会修改浏览器主程序并加载 Chrome++，原始数字签名可能因此失效，部分安全软件可能产生误报。
 - 使用前建议备份重要的浏览器数据。
 
@@ -54,7 +59,7 @@ Chromium 系和 Firefox 系各有一个构建核心，两个仓库独立维护�
 
 | 内核 | 构建核心仓库 | 负责的浏览器 |
 | --- | --- | --- |
-| **Chromium 系** | [ChromiumPortable][link-repo]（本仓库） | Chrome、Edge、Helium，以及 Brave / Vivaldi 等自用构建 |
+| **Chromium 系** | [ChromiumPortable][link-repo]（本仓库） | Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X |
 | **Gecko 系** | [Gecko-Portable][link-gecko] | Firefox、Floorp、Zen |
 
 **Gecko 系成品（由姊妹内核构建）**
@@ -65,7 +70,7 @@ Chromium 系和 Firefox 系各有一个构建核心，两个仓库独立维护�
 | **Floorp 便携版** | [Floorp_portable][link-gecko-floorp] |
 | **Zen 便携版** | [Zen-Portable][link-gecko-zen] |
 
-上方的[当前项目](#当前项目)三个渠道由本仓库构建；Gecko 系三个渠道由 [Gecko-Portable][link-gecko] 构建。
+上方的[当前项目](#当前项目)八个渠道由本仓库构建；Gecko 系三个渠道由 [Gecko-Portable][link-gecko] 构建。
 
 ## 开发文档
 
@@ -111,6 +116,31 @@ Chromium 系和 Firefox 系各有一个构建核心，两个仓库独立维护�
 [badge-helium-downloads]: https://img.shields.io/github/downloads/Piracola/Helium_Portable/total?style=flat-square&color=2ea043&label=
 [badge-helium-stars]: https://img.shields.io/github/stars/Piracola/Helium_Portable?style=flat-square&color=2f81f7&label=
 [link-helium]: https://github.com/Piracola/Helium_Portable/releases/latest
+
+[badge-brave-release]: https://img.shields.io/github/v/release/Piracola/Brave_Portable?display_name=tag&style=flat-square&color=fb542b&label=
+[badge-brave-downloads]: https://img.shields.io/github/downloads/Piracola/Brave_Portable/total?style=flat-square&color=2ea043&label=
+[badge-brave-stars]: https://img.shields.io/github/stars/Piracola/Brave_Portable?style=flat-square&color=2f81f7&label=
+[link-brave]: https://github.com/Piracola/Brave_Portable/releases/latest
+
+[badge-vivaldi-release]: https://img.shields.io/github/v/release/Piracola/Vivaldi_Portable?display_name=tag&style=flat-square&color=ef3939&label=
+[badge-vivaldi-downloads]: https://img.shields.io/github/downloads/Piracola/Vivaldi_Portable/total?style=flat-square&color=2ea043&label=
+[badge-vivaldi-stars]: https://img.shields.io/github/stars/Piracola/Vivaldi_Portable?style=flat-square&color=2f81f7&label=
+[link-vivaldi]: https://github.com/Piracola/Vivaldi_Portable/releases/latest
+
+[badge-thorium-release]: https://img.shields.io/github/v/release/Piracola/Thorium_Portable?display_name=tag&style=flat-square&color=2e7d5b&label=
+[badge-thorium-downloads]: https://img.shields.io/github/downloads/Piracola/Thorium_Portable/total?style=flat-square&color=2ea043&label=
+[badge-thorium-stars]: https://img.shields.io/github/stars/Piracola/Thorium_Portable?style=flat-square&color=2f81f7&label=
+[link-thorium]: https://github.com/Piracola/Thorium_Portable/releases/latest
+
+[badge-opera-release]: https://img.shields.io/github/v/release/Piracola/Opera_Portable?display_name=tag&style=flat-square&color=ff1b2d&label=
+[badge-opera-downloads]: https://img.shields.io/github/downloads/Piracola/Opera_Portable/total?style=flat-square&color=2ea043&label=
+[badge-opera-stars]: https://img.shields.io/github/stars/Piracola/Opera_Portable?style=flat-square&color=2f81f7&label=
+[link-opera]: https://github.com/Piracola/Opera_Portable/releases/latest
+
+[badge-cse360-release]: https://img.shields.io/github/v/release/Piracola/CSE360_Portable?display_name=tag&style=flat-square&color=1ea34a&label=
+[badge-cse360-downloads]: https://img.shields.io/github/downloads/Piracola/CSE360_Portable/total?style=flat-square&color=2ea043&label=
+[badge-cse360-stars]: https://img.shields.io/github/stars/Piracola/CSE360_Portable?style=flat-square&color=2f81f7&label=
+[link-cse360]: https://github.com/Piracola/CSE360_Portable/releases/latest
 
 [link-gecko]: https://github.com/Piracola/Gecko-Portable
 [link-libportable]: https://github.com/adonais/libportable

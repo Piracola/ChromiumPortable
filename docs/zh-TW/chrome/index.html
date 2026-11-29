@@ -186,6 +186,11 @@
           <a class="nav__link" href="./" aria-current="page">Chrome</a>
           <a class="nav__link" href="../../zh-TW/edge/">Edge</a>
           <a class="nav__link" href="../../zh-TW/helium/">Helium</a>
+          <a class="nav__link" href="../../zh-TW/brave/">Brave</a>
+          <a class="nav__link" href="../../zh-TW/vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../../zh-TW/thorium/">Thorium</a>
+          <a class="nav__link" href="../../zh-TW/opera/">Opera</a>
+          <a class="nav__link" href="../../zh-TW/cse360/">360極速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="切換語言"><a class="lang-switch__link" href="../../chrome/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="./" lang="zh-TW" hreflang="zh-TW" aria-current="true">繁</a><a class="lang-switch__link" href="../../en/chrome/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="../../ja/chrome/" lang="ja" hreflang="ja">日</a></div>
@@ -217,94 +222,94 @@
           <p>壓縮檔直接來自 Chrome-Portable 倉庫的 Releases，附帶 SHA256 校驗值。</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Chrome" style="--accent: #d8653f">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome 可攜版</h3>
-                <p>Stable · 日常使用推薦</p>
+          <section class="build-group" data-family="Chrome" style="--accent: #d8653f">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../../assets/chrome.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Chrome</h3>
+                <p>Google Chrome 可攜版，同一個 Release 下同時維護 Stable 與 Beta 兩個通道。</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">專案倉庫</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">通道</th>
+                    <th scope="col">平台</th>
+                    <th scope="col">版本</th>
+                    <th scope="col">檔案大小</th>
+                    <th scope="col">更新</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">下載 .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">日常使用推薦</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">158.0.8127.89</td>
+                      <td data-label="檔案大小" class="dl-table__mono">150 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">Windows on Arm 裝置</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">158.0.8127.89</td>
+                      <td data-label="檔案大小" class="dl-table__mono">136 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">搶先體驗新特性</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">159.0.8154.33</td>
+                      <td data-label="檔案大小" class="dl-table__mono">151 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="通道">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">ARM64 搶先體驗</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">159.0.8154.33</td>
+                      <td data-label="檔案大小" class="dl-table__mono">136 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-18</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">跟隨 Google Chrome 正式版通道，適合作為主力瀏覽器長期使用。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>158.0.8127.89</dd></div>
-              <div><dt>檔案大小</dt><dd>150 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>平台</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v158.0.8127.89</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #d8653f">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome 可攜版 ARM64</h3>
-                <p>Stable · Windows on Arm 裝置</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">針對 Windows on Arm 裝置（Snapdragon X 這類 ARM64 機器），流程與 x64 版一致，資料目錄別共用。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>158.0.8127.89</dd></div>
-              <div><dt>檔案大小</dt><dd>136 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>平台</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v158.0.8127.89</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #e08a48">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome 可攜版 Beta</h3>
-                <p>Beta · 搶先體驗新特性</p>
-              </div>
-              <span class="pill">Beta</span>
-            </div>
-            <p class="build-card__summary">跟隨 Chrome Beta 通道，提前幾週體驗新功能，不建議與 Stable 共用同一份資料目錄。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>159.0.8154.33</dd></div>
-              <div><dt>檔案大小</dt><dd>151 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>平台</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v159.0.8154.33</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Chrome" style="--accent: #e08a48">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/chrome.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Chrome 可攜版 Beta ARM64</h3>
-                <p>Beta · ARM64 搶先體驗</p>
-              </div>
-              <span class="pill">Beta</span>
-            </div>
-            <p class="build-card__summary">Chrome Beta 的 Windows on Arm 建置，比正式版領先約四週，同樣別共用資料目錄。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>159.0.8154.33</dd></div>
-              <div><dt>檔案大小</dt><dd>136 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-18</dd></div>
-              <div><dt>平台</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-25.7z" target="_blank" rel="noopener">下載 .7z<span class="build-card__version">v159.0.8154.33</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">專案倉庫</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Chrome-Portable/actions/workflows/build.yml" target="_blank" rel="noopener">建置日誌</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>跟隨 Google Chrome 正式版通道，適合作為主力瀏覽器長期使用。</li>
+                <li><strong>Stable · ARM64</strong>針對 Windows on Arm 裝置（Snapdragon X 這類 ARM64 機器），流程與 x64 版一致，資料目錄別共用。</li>
+                <li><strong>Beta · x64</strong>跟隨 Chrome Beta 通道，提前幾週體驗新功能，不建議與 Stable 共用同一份資料目錄。</li>
+                <li><strong>Beta · ARM64</strong>Chrome Beta 的 Windows on Arm 建置，比正式版領先約四週，同樣別共用資料目錄。</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -406,7 +411,7 @@
           </details>
           <details class="faq__item">
             <summary>支援 32 位元系統嗎？支援 Windows 7 嗎？</summary>
-            <div class="faq__answer"><p>只提供 Windows x64 版本，沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。</p></div>
+            <div class="faq__answer"><p>主流產品都提供 Windows x64 與 ARM64（Windows on Arm）兩套建置，360 極速瀏覽器 X 只有 x64；沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。</p></div>
           </details>
           <details class="faq__item">
             <summary>可以和已經安裝的瀏覽器同時用嗎？</summary>
@@ -444,6 +449,11 @@
               <li><a href="./">Chrome 可攜版</a></li>
               <li><a href="../../zh-TW/edge/">Edge 可攜版</a></li>
               <li><a href="../../zh-TW/helium/">Helium 可攜版</a></li>
+              <li><a href="../../zh-TW/brave/">Brave 可攜版</a></li>
+              <li><a href="../../zh-TW/vivaldi/">Vivaldi 可攜版</a></li>
+              <li><a href="../../zh-TW/thorium/">Thorium 可攜版</a></li>
+              <li><a href="../../zh-TW/opera/">Opera 可攜版</a></li>
+              <li><a href="../../zh-TW/cse360/">360 極速瀏覽器 X 可攜版</a></li>
             </ul>
           </div>
           <div>

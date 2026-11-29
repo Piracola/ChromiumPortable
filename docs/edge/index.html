@@ -121,6 +121,90 @@
             "softwareVersion": "158.0.4370.45",
             "datePublished": "2026-11-20",
             "fileSize": "241435604"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Edge 便携版 Beta",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "processorRequirements": "x64",
+            "url": "https://piracola.github.io/ChromiumPortable/edge/",
+            "downloadUrl": "https://github.com/Piracola/Edge_Portable/releases/latest",
+            "softwareHelp": "https://piracola.github.io/ChromiumPortable/edge/",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Piracola"
+            },
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Edge 便携版 Beta ARM64",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "processorRequirements": "ARM64",
+            "url": "https://piracola.github.io/ChromiumPortable/edge/",
+            "downloadUrl": "https://github.com/Piracola/Edge_Portable/releases/latest",
+            "softwareHelp": "https://piracola.github.io/ChromiumPortable/edge/",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Piracola"
+            },
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Edge 便携版 Dev",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "processorRequirements": "x64",
+            "url": "https://piracola.github.io/ChromiumPortable/edge/",
+            "downloadUrl": "https://github.com/Piracola/Edge_Portable/releases/latest",
+            "softwareHelp": "https://piracola.github.io/ChromiumPortable/edge/",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Piracola"
+            },
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Edge 便携版 Dev ARM64",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "processorRequirements": "ARM64",
+            "url": "https://piracola.github.io/ChromiumPortable/edge/",
+            "downloadUrl": "https://github.com/Piracola/Edge_Portable/releases/latest",
+            "softwareHelp": "https://piracola.github.io/ChromiumPortable/edge/",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Piracola"
+            },
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -138,6 +222,11 @@
           <a class="nav__link" href="../chrome/">Chrome</a>
           <a class="nav__link" href="./" aria-current="page">Edge</a>
           <a class="nav__link" href="../helium/">Helium</a>
+          <a class="nav__link" href="../brave/">Brave</a>
+          <a class="nav__link" href="../vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../thorium/">Thorium</a>
+          <a class="nav__link" href="../opera/">Opera</a>
+          <a class="nav__link" href="../cse360/">360极速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="切换语言"><a class="lang-switch__link" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true">中</a><a class="lang-switch__link" href="../zh-TW/edge/" lang="zh-TW" hreflang="zh-TW">繁</a><a class="lang-switch__link" href="../en/edge/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="../ja/edge/" lang="ja" hreflang="ja">日</a></div>
@@ -160,7 +249,7 @@
         <p class="eyebrow">Microsoft Edge · Windows x64 / ARM64 · 免安装</p>
         <h1>Edge 便携版</h1>
         <p class="hero__lede">Microsoft Edge 的免安装版本，用微软官方离线安装包构建。适合想要 Edge 的兼容性和自带功能，又不希望它把自己写进系统的人。</p>
-        <p class="hero__note">安装包来自微软官方 CDP 接口，版本号与 Edge 官方 Stable 分支一致。</p>
+        <p class="hero__note">安装包来自微软官方 CDP 接口，Stable / Beta / Dev 三个渠道各自按 app_id 取包，版本号与对应官方渠道一致。</p>
       </section>
 
       <section class="section" id="downloads">
@@ -169,50 +258,124 @@
           <p>压缩包直接来自 Edge_Portable 仓库的 Releases，附带 SHA256 校验值。</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Edge" style="--accent: #1d7c84">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../assets/edge.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Edge 便携版</h3>
-                <p>Stable · 微软生态兼容</p>
+          <section class="build-group" data-family="Edge" style="--accent: #1d7c84">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../assets/edge.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Edge</h3>
+                <p>Microsoft Edge 便携版，Stable / Beta / Dev 三个渠道，使用微软官方离线安装包构建。</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">项目仓库</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">渠道</th>
+                    <th scope="col">平台</th>
+                    <th scope="col">版本</th>
+                    <th scope="col">体积</th>
+                    <th scope="col">更新</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">下载 .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">微软生态兼容</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">158.0.4370.45</td>
+                      <td data-label="体积" class="dl-table__mono">268 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-20</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-11-26.7z" target="_blank" rel="noopener">下载 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">ARM64 设备专用</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">158.0.4370.45</td>
+                      <td data-label="体积" class="dl-table__mono">230 MB</td>
+                      <td data-label="更新" class="dl-table__mono">2026-11-20</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-11-26.7z" target="_blank" rel="noopener">下载 .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">抢先体验新版</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">—</td>
+                      <td data-label="体积" class="dl-table__mono">—</td>
+                      <td data-label="更新" class="dl-table__mono">—</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">前往 Releases</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Beta</span>
+                        <span class="dl-table__note">ARM64 抢先体验</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">—</td>
+                      <td data-label="体积" class="dl-table__mono">—</td>
+                      <td data-label="更新" class="dl-table__mono">—</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">前往 Releases</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Dev</span>
+                        <span class="dl-table__note">每周更新</span>
+                      </th>
+                      <td data-label="平台">Windows x64</td>
+                      <td data-label="版本" class="dl-table__mono">—</td>
+                      <td data-label="体积" class="dl-table__mono">—</td>
+                      <td data-label="更新" class="dl-table__mono">—</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">前往 Releases</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="渠道">
+                        <span class="dl-table__channel">Dev</span>
+                        <span class="dl-table__note">ARM64 每周更新</span>
+                      </th>
+                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="版本" class="dl-table__mono">—</td>
+                      <td data-label="体积" class="dl-table__mono">—</td>
+                      <td data-label="更新" class="dl-table__mono">—</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">前往 Releases</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">使用微软官方离线安装包构建，保留 Edge 的垂直标签、集锦等自带能力。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>158.0.4370.45</dd></div>
-              <div><dt>体积</dt><dd>268 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-20</dd></div>
-              <div><dt>平台</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-11-26.7z" target="_blank" rel="noopener">下载 .7z<span class="build-card__version">v158.0.4370.45</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">项目仓库</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Edge" style="--accent: #1d7c84">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../assets/edge.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Edge 便携版 ARM64</h3>
-                <p>Stable · ARM64 设备专用</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">面向 Windows on Arm，用微软官方 ARM64 离线包构建，垂直标签页、集锦等能力照常可用。</p>
-            <dl class="build-card__meta">
-              <div><dt>版本</dt><dd>158.0.4370.45</dd></div>
-              <div><dt>体积</dt><dd>230 MB</dd></div>
-              <div><dt>更新</dt><dd>2026-11-20</dd></div>
-              <div><dt>平台</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-11-26.7z" target="_blank" rel="noopener">下载 .7z<span class="build-card__version">v158.0.4370.45</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">项目仓库</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Edge_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>使用微软官方离线安装包构建，保留 Edge 的垂直标签、集锦等自带能力。</li>
+                <li><strong>Stable · ARM64</strong>面向 Windows on Arm，用微软官方 ARM64 离线包构建，垂直标签页、集锦等能力照常可用。</li>
+                <li><strong>Beta · x64</strong>跟随 Edge Beta 渠道，比正式版领先约四周，不建议与 Stable 共用同一份数据目录。</li>
+                <li><strong>Beta · ARM64</strong>Edge Beta 的 Windows on Arm 构建，领先正式版约四周，别和 x64 共用数据目录。</li>
+                <li><strong>Dev · x64</strong>跟随 Edge Dev 渠道，每周更新，稳定性低于 Beta，适合验证网站兼容性。</li>
+                <li><strong>Dev · ARM64</strong>Edge Dev 的 Windows on Arm 构建，每周更新，只建议拿来测兼容性。</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -256,7 +419,11 @@
           <p>每个 Release 正文里都列出了压缩包的 SHA256。下载后在 PowerShell 里跑一行命令，把结果和 Release 里的值比对，一致就说明文件和构建产出完全一致，中途没有被替换或损坏。</p>
         </div>
         <pre class="code"><code>certutil -hashfile .\Edge_Portable_Win64_版本号_日期.7z SHA256
-      certutil -hashfile .\Edge_Portable_arm64_版本号_日期.7z SHA256</code></pre>
+      certutil -hashfile .\Edge_Portable_arm64_版本号_日期.7z SHA256
+      certutil -hashfile .\Edge_Portable_Win64_Beta_版本号_日期.7z SHA256
+      certutil -hashfile .\Edge_Portable_arm64_Beta_版本号_日期.7z SHA256
+      certutil -hashfile .\Edge_Portable_Win64_Dev_版本号_日期.7z SHA256
+      certutil -hashfile .\Edge_Portable_arm64_Dev_版本号_日期.7z SHA256</code></pre>
         <p class="note">构建日志也公开在 GitHub Actions 里，可以核对这个压缩包确实由那一次构建产出。</p>
       </section>
 
@@ -306,7 +473,7 @@
           </details>
           <details class="faq__item">
             <summary>支持 32 位系统吗？支持 Windows 7 吗？</summary>
-            <div class="faq__answer"><p>只提供 Windows x64 版本，没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。</p></div>
+            <div class="faq__answer"><p>主流产品都提供 Windows x64 与 ARM64（Windows on Arm）两套构建，360 极速浏览器 X 只有 x64；没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。</p></div>
           </details>
           <details class="faq__item">
             <summary>可以和已经安装的浏览器同时用吗？</summary>
@@ -344,6 +511,11 @@
               <li><a href="../chrome/">Chrome 便携版</a></li>
               <li><a href="./">Edge 便携版</a></li>
               <li><a href="../helium/">Helium 便携版</a></li>
+              <li><a href="../brave/">Brave 便携版</a></li>
+              <li><a href="../vivaldi/">Vivaldi 便携版</a></li>
+              <li><a href="../thorium/">Thorium 便携版</a></li>
+              <li><a href="../opera/">Opera 便携版</a></li>
+              <li><a href="../cse360/">360 极速浏览器 X 便携版</a></li>
             </ul>
           </div>
           <div>

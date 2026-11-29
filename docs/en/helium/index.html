@@ -138,6 +138,11 @@
           <a class="nav__link" href="../../en/chrome/">Chrome</a>
           <a class="nav__link" href="../../en/edge/">Edge</a>
           <a class="nav__link" href="./" aria-current="page">Helium</a>
+          <a class="nav__link" href="../../en/brave/">Brave</a>
+          <a class="nav__link" href="../../en/vivaldi/">Vivaldi</a>
+          <a class="nav__link" href="../../en/thorium/">Thorium</a>
+          <a class="nav__link" href="../../en/opera/">Opera</a>
+          <a class="nav__link" href="../../en/cse360/">360极速X</a>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language"><a class="lang-switch__link" href="../../helium/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="../../zh-TW/helium/" lang="zh-TW" hreflang="zh-TW">繁</a><a class="lang-switch__link" href="./" lang="en" hreflang="en" aria-current="true">EN</a><a class="lang-switch__link" href="../../ja/helium/" lang="ja" hreflang="ja">日</a></div>
@@ -169,50 +174,64 @@
           <p>Archives come straight from the Helium_Portable Releases, each with a SHA256 checksum.</p>
         </div>
         <div class="build-grid build-grid--page">
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium Portable</h3>
-                <p>Stable · Ad-blocked, de-Googled</p>
+          <section class="build-group" data-family="Helium" style="--accent: #5b5bd6">
+            <header class="build-group__head">
+              <img class="build-group__icon" src="../../assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
+              <div class="build-group__title">
+                <h3>Helium</h3>
+                <p>Portable Helium tracking upstream Windows x64 stable builds.</p>
               </div>
-              <span class="pill">Stable</span>
+              <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">Repository</a>
+            </header>
+            <div class="dl-table__scroll">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Version</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Updated</th>
+                    <th scope="col" class="dl-table__action"><span class="visually-hidden">Download .7z</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <th scope="row" data-label="Channel">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">Ad-blocked, de-Googled</span>
+                      </th>
+                      <td data-label="Platform">Windows x64</td>
+                      <td data-label="Version" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="Size" class="dl-table__mono">119 MB</td>
+                      <td data-label="Updated" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">Build log</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-label="Channel">
+                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__note">Ad-blocked on Arm</span>
+                      </th>
+                      <td data-label="Platform">Windows ARM64</td>
+                      <td data-label="Version" class="dl-table__mono">0.22.5.1</td>
+                      <td data-label="Size" class="dl-table__mono">104 MB</td>
+                      <td data-label="Updated" class="dl-table__mono">2026-11-26</td>
+                      <td class="dl-table__action">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">Build log</a>
+                      </td>
+                    </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="build-card__summary">Stable builds of imputnet/helium — a Chromium fork that blocks ads and strips Google telemetry by default.</p>
-            <dl class="build-card__meta">
-              <div><dt>Version</dt><dd>0.22.5.1</dd></div>
-              <div><dt>Size</dt><dd>119 MB</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-26</dd></div>
-              <div><dt>Platform</dt><dd>Windows x64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">Repository</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">Build log</a>
-            </div>
-          </article>
-          <article class="build-card" data-family="Helium" style="--accent: #5b5bd6">
-            <div class="build-card__head">
-              <img class="build-card__icon" src="../../assets/helium.svg" alt="" width="40" height="40" loading="lazy" />
-              <div class="build-card__title">
-                <h3>Helium Portable ARM64</h3>
-                <p>Stable · Ad-blocked on Arm</p>
-              </div>
-              <span class="pill">Stable</span>
-            </div>
-            <p class="build-card__summary">The Windows on Arm build of Helium, tracking upstream arm64 stable; ads and telemetry stripped by default.</p>
-            <dl class="build-card__meta">
-              <div><dt>Version</dt><dd>0.22.5.1</dd></div>
-              <div><dt>Size</dt><dd>104 MB</dd></div>
-              <div><dt>Updated</dt><dd>2026-11-26</dd></div>
-              <div><dt>Platform</dt><dd>Windows ARM64</dd></div>
-            </dl>
-            <div class="build-card__actions">
-              <a class="btn btn--primary" href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-26.7z" target="_blank" rel="noopener">Download .7z<span class="build-card__version">v0.22.5.1</span></a>
-              <a class="btn btn--soft" href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">Repository</a>
-              <a class="btn btn--quiet" href="https://github.com/Piracola/Helium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">Build log</a>
-            </div>
-          </article>
+            <ul class="build-group__notes">
+                <li><strong>Stable · x64</strong>Stable builds of imputnet/helium — a Chromium fork that blocks ads and strips Google telemetry by default.</li>
+                <li><strong>Stable · ARM64</strong>The Windows on Arm build of Helium, tracking upstream arm64 stable; ads and telemetry stripped by default.</li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -299,7 +318,7 @@
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>
-            <div class="faq__answer"><p>Only Windows x64 builds are published. System requirements follow upstream browsers, which have dropped Windows 7 / 8.1. Use Windows 10 or 11.</p></div>
+            <div class="faq__answer"><p>Most products ship both Windows x64 and ARM64 (Windows on Arm) builds; 360 Chrome X is x64 only, and no 32-bit builds are published. System requirements follow the upstream browsers, which have dropped Windows 7 / 8.1 — use Windows 10 or 11.</p></div>
           </details>
           <details class="faq__item">
             <summary>Can I run it next to an installed browser?</summary>
@@ -337,6 +356,11 @@
               <li><a href="../../en/chrome/">Chrome Portable</a></li>
               <li><a href="../../en/edge/">Edge Portable</a></li>
               <li><a href="./">Helium Portable</a></li>
+              <li><a href="../../en/brave/">Brave Portable</a></li>
+              <li><a href="../../en/vivaldi/">Vivaldi Portable</a></li>
+              <li><a href="../../en/thorium/">Thorium Portable</a></li>
+              <li><a href="../../en/opera/">Opera Portable</a></li>
+              <li><a href="../../en/cse360/">360 极速浏览器 X Portable</a></li>
             </ul>
           </div>
           <div>

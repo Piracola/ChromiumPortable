@@ -15,7 +15,11 @@
       "layout": "move_version_root",
       "ini_location": "app_root",
       "version_dll_location": "app_root",
-      "forbidden_file_names": ["GoogleUpdate.exe", "GoogleUpdater.exe", "updater.exe"],
+      "forbidden_file_names": [
+        "GoogleUpdate.exe",
+        "GoogleUpdater.exe",
+        "updater.exe"
+      ],
       "start_script": "开始.bat",
       "archive_name": "Chrome++_stable_{version}_{date}.7z",
       "release": {
@@ -40,7 +44,11 @@
       "layout": "move_version_root",
       "ini_location": "app_root",
       "version_dll_location": "app_root",
-      "forbidden_file_names": ["GoogleUpdate.exe", "GoogleUpdater.exe", "updater.exe"],
+      "forbidden_file_names": [
+        "GoogleUpdate.exe",
+        "GoogleUpdater.exe",
+        "updater.exe"
+      ],
       "start_script": "开始.bat",
       "archive_name": "Chrome++_beta_{version}_{date}.7z",
       "release": {
@@ -112,7 +120,10 @@
       "output_dir": "Brave Browser",
       "architecture": "x64",
       "provider": {
-        "type": "direct"
+        "type": "github_release",
+        "repo": "brave/brave-browser",
+        "channel": "latest",
+        "asset_pattern": "^brave-v(?P<version>[\\d.]+)-win32-x64\\.zip$"
       },
       "layout": "auto",
       "ini_location": "app_root",
@@ -131,7 +142,10 @@
       "output_dir": "Vivaldi",
       "architecture": "x64",
       "provider": {
-        "type": "direct"
+        "type": "page_regex",
+        "url": "https://vivaldi.com/download/",
+        "version_regex": "downloads\\.vivaldi\\.com/stable/Vivaldi\\.(\\d+(?:\\.\\d+){3})\\.",
+        "package_url_template": "https://downloads.vivaldi.com/stable/Vivaldi.{version}.x64.exe"
       },
       "layout": "auto",
       "ini_location": "app_root",
@@ -150,7 +164,11 @@
       "output_dir": "Opera Internet Browser",
       "architecture": "x64",
       "provider": {
-        "type": "direct"
+        "type": "page_regex",
+        "url": "https://ftp.opera.com/pub/opera/desktop/",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+\\.\\d+)/",
+        "package_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe",
+        "sha256_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe.sha256sum"
       },
       "layout": "auto",
       "ini_location": "app_root",
@@ -160,7 +178,8 @@
         "tag": "unofficial-opera-v{version}",
         "title": "Unofficial Opera {version}",
         "body": "Unofficial portable build produced by ChromiumPortable.\n\n- Version: {version}\n- Built: {date}\n\n## Disclaimer\nNot an official Opera release; not affiliated with Opera Norway AS. Redistribution may be restricted by the Opera EULA. Evaluate before redistributing.\n\n非 Opera 官方发行。再分发可能受 EULA 限制。\n"
-      }
+      },
+      "inject_target": "opera_elf.dll"
     },
     "thorium_stable": {
       "name": "Thorium",
@@ -169,7 +188,11 @@
       "output_dir": "Thorium",
       "architecture": "x64",
       "provider": {
-        "type": "direct"
+        "type": "github_release",
+        "repo": "gz83/thorium",
+        "channel": "stable",
+        "version_source": "asset",
+        "asset_pattern": "^Thorium_AVX2_(?P<version>[\\d.]+)\\.zip$"
       },
       "layout": "auto",
       "ini_location": "app_root",
@@ -188,7 +211,10 @@
       "output_dir": "360极速浏览器X",
       "architecture": "x64",
       "provider": {
-        "type": "direct"
+        "type": "page_regex",
+        "url": "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/3/360/360Chrome/X",
+        "version_regex": "\"name\":\\s*\"(\\d+\\.\\d+\\.\\d+\\.\\d+)\"",
+        "package_url_template": "https://sedl.360tpcdn.com/cse/360csex_{version}.64.exe"
       },
       "layout": "auto",
       "ini_location": "app_root",

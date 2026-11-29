@@ -17,18 +17,18 @@ docs/
 ├── tools/generate.py     # 渲染器：产出下面所有 HTML 与 sitemap.xml
 ├── tools/make_og.py      # 生成 assets/og.png 社交预览图（本地手动跑）
 ├── index.html            # ← 生成产物（中文首页），不要手改
-├── chrome|edge|helium/   # ← 生成产物（中文落地页）
+├── chrome|edge|…         # ← 生成产物（各浏览器的中文落地页，共八个）
 ├── en/                   # ← 生成产物（英文整站）
 ├── sitemap.xml           # ← 生成产物（含 hreflang 交替）
 ├── styles.css            # 手写
-└── app.js                # 手写，仅深色模式切换与卡片筛选
+└── app.js                # 手写，仅深色模式切换与分组筛选
 ```
 
 中文在站点根路径，英文在 `/en/`，繁中在 `/zh-TW/`，日语在 `/ja/`。语言切换按钮在页头，切换时保持当前页面。
 `hreflang` 在页面 head 与 sitemap 中都有声明。新增语言：在 `meta.locales` 加一项，
 并在 `i18n.<code>` 补全与现有语言同构的文案块，再跑生成器即可。
 
-**`index.html` 和三个落地页都是生成产物。**改内容请改 `data/site.json`，然后重新生成：
+**`index.html` 和八个落地页都是生成产物。**改内容请改 `data/site.json`，然后重新生成：
 
 ```powershell
 cd docs
@@ -56,14 +56,17 @@ python tools/generate.py --fetch-releases
 
 1. 在 `data/site.json` 的 `repos`、`builds`、`pages` 三处各加一项（`assetPattern` 必须含
    `(?P<version>...)` 分组，且不能和已有目标交叉命中）。
-2. 把图标放进 `assets/`。
-3. `python tools/generate.py --fetch-releases` 重新生成，落地页、结构化数据、导航和 sitemap 会自动跟上。
+2. 把图标放进 `assets/`（目前都是 256×256 的单字母方块，品牌色作底）。
+3. 首页按 `pages` 分组渲染，每组的行数自适应；新增构建目标只要挂到已有 `pageSlug` 上，不挤也不换版式。
+4. 四份 `i18n.<code>` 都要补齐同一批键，少一个键生成器直接抛 `KeyError`。
+5. `python tools/generate.py --fetch-releases` 重新生成，落地页、结构化数据、导航和 sitemap 会自动跟上。
 
 ## 一次性的收录工作（需要人工操作）
 
 站点是 `github.io` 项目页，没有外链就不会被抓取。以下几步只做一次：
 
-- [ ] 四个仓库的 About → Website 字段填站点地址（Chrome-Portable / Edge_Portable / Helium_Portable / ChromiumPortable）
+- [ ] 八个仓库的 About → Website 字段填站点地址（Chrome-Portable / Edge_Portable / Helium_Portable /
+      Brave_Portable / Vivaldi_Portable / Thorium_Portable / Opera_Portable / CSE360_Portable / ChromiumPortable）
 - [x] 站长验证文件已放入 `docs/`（Pages 部署后即可在控制台点验证）：
   - Google：`google6cf1285c9ac9b8d4.html`
   - Bing：`BingSiteAuth.xml`
@@ -78,3 +81,5 @@ python tools/generate.py --fetch-releases
 - `assets/chrome.svg`: Wikimedia Commons, Google Chrome icon (February 2022)
 - `assets/edge.svg`: Wikimedia Commons, Microsoft Edge logo (2019)
 - `assets/helium.svg`: `imputnet/helium` 上游仓库的 `product_logo.svg`
+- `assets/brave.svg` / `vivaldi.svg` / `thorium.svg` / `opera.svg` / `cse360.svg`: 自绘的单字母方块，
+  品牌配色取各自官方主色，不使用厂商 Logo（商标边界见 [../NOTICE](../NOTICE)）

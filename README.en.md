@@ -16,17 +16,22 @@ Shared build core for portable Chromium-family browsers
 
 </div>
 
-This repository provides a build engine and a graphical builder for portable Chromium-family browsers with Chrome++ integrated. Browser binaries are not distributed here; the three products are published by the repositories listed below.
+This repository provides a build engine and a graphical builder for portable Chromium-family browsers with Chrome++ integrated. Browser binaries are not distributed here; each product is published by the repositories listed below.
 
 ## Current products
 
-These three channels have dedicated release repositories and ongoing builds.
+These eight channels have dedicated release repositories and ongoing builds.
 
 | Product | Repository | Latest | Published | Downloads | Stars |
 | --- | --- | --- | --- | --- | --- |
 | **Google Chrome Portable** | [Chrome-Portable][link-chrome] | [![][badge-chrome-release]][link-chrome] | 2026-09-09 | [![][badge-chrome-downloads]][link-chrome] | [![][badge-chrome-stars]][link-chrome] |
 | **Microsoft Edge Portable** | [Edge_Portable][link-edge] | [![][badge-edge-release]][link-edge] | 2026-09-11 | [![][badge-edge-downloads]][link-edge] | [![][badge-edge-stars]][link-edge] |
 | **Helium Portable** | [Helium_Portable][link-helium] | [![][badge-helium-release]][link-helium] | 2026-09-21 | [![][badge-helium-downloads]][link-helium] | [![][badge-helium-stars]][link-helium] |
+| **Brave Portable** | [Brave_Portable][link-brave] | [![][badge-brave-release]][link-brave] | Pending | [![][badge-brave-downloads]][link-brave] | [![][badge-brave-stars]][link-brave] |
+| **Vivaldi Portable** | [Vivaldi_Portable][link-vivaldi] | [![][badge-vivaldi-release]][link-vivaldi] | Pending | [![][badge-vivaldi-downloads]][link-vivaldi] | [![][badge-vivaldi-stars]][link-vivaldi] |
+| **Thorium Portable** | [Thorium_Portable][link-thorium] | [![][badge-thorium-release]][link-thorium] | Pending | [![][badge-thorium-downloads]][link-thorium] | [![][badge-thorium-stars]][link-thorium] |
+| **Opera Portable** | [Opera_Portable][link-opera] | [![][badge-opera-release]][link-opera] | Pending | [![][badge-opera-downloads]][link-opera] | [![][badge-opera-stars]][link-opera] |
+| **360 Chrome X Portable** | [CSE360_Portable][link-cse360] | [![][badge-cse360-release]][link-cse360] | Pending | [![][badge-cse360-downloads]][link-cse360] | [![][badge-cse360-stars]][link-cse360] |
 
 See the [download site](https://piracola.github.io/ChromiumPortable/) for files, versions, and checksums.
 
@@ -44,7 +49,7 @@ Browsing data is usually stored next to the browser folder in `Data` and `Cache`
 
 ## Notes
 
-- Published builds target Windows x64.
+- Published builds cover Windows x64 and Windows on Arm (ARM64); 360 Chrome X is x64 only.
 - Portability patches the browser main program and loads Chrome++; original code signatures may break and some security tools may warn.
 - Back up important browser data before use.
 
@@ -54,7 +59,7 @@ Chromium-family and Firefox-family builds each have their own engine. The two re
 
 | Family | Engine repository | Browsers covered |
 | --- | --- | --- |
-| **Chromium family** | [ChromiumPortable][link-repo] (this repo) | Chrome, Edge, Helium, plus personal builds such as Brave / Vivaldi |
+| **Chromium family** | [ChromiumPortable][link-repo] (this repo) | Chrome, Edge, Helium, Brave, Vivaldi, Thorium, Opera, 360 Chrome X |
 | **Gecko family** | [Gecko-Portable][link-gecko] | Firefox, Floorp, Zen |
 
 **Gecko-family products (built by the sibling engine)**
@@ -65,7 +70,7 @@ Chromium-family and Firefox-family builds each have their own engine. The two re
 | **Floorp Portable** | [Floorp_portable][link-gecko-floorp] |
 | **Zen Portable** | [Zen-Portable][link-gecko-zen] |
 
-The channels under [Current products](#current-products) are built by this repository; the three Gecko channels are built by [Gecko-Portable][link-gecko].
+The eight channels under [Current products](#current-products) are built by this repository; the three Gecko channels are built by [Gecko-Portable][link-gecko].
 
 ## Development docs
 
@@ -111,6 +116,31 @@ Project source uses the [MIT License](./LICENSE). Chrome++, browser binaries, an
 [badge-helium-downloads]: https://img.shields.io/github/downloads/Piracola/Helium_Portable/total?style=flat-square&color=2ea043&label=
 [badge-helium-stars]: https://img.shields.io/github/stars/Piracola/Helium_Portable?style=flat-square&color=2f81f7&label=
 [link-helium]: https://github.com/Piracola/Helium_Portable/releases/latest
+
+[badge-brave-release]: https://img.shields.io/github/v/release/Piracola/Brave_Portable?display_name=tag&style=flat-square&color=fb542b&label=
+[badge-brave-downloads]: https://img.shields.io/github/downloads/Piracola/Brave_Portable/total?style=flat-square&color=2ea043&label=
+[badge-brave-stars]: https://img.shields.io/github/stars/Piracola/Brave_Portable?style=flat-square&color=2f81f7&label=
+[link-brave]: https://github.com/Piracola/Brave_Portable/releases/latest
+
+[badge-vivaldi-release]: https://img.shields.io/github/v/release/Piracola/Vivaldi_Portable?display_name=tag&style=flat-square&color=ef3939&label=
+[badge-vivaldi-downloads]: https://img.shields.io/github/downloads/Piracola/Vivaldi_Portable/total?style=flat-square&color=2ea043&label=
+[badge-vivaldi-stars]: https://img.shields.io/github/stars/Piracola/Vivaldi_Portable?style=flat-square&color=2f81f7&label=
+[link-vivaldi]: https://github.com/Piracola/Vivaldi_Portable/releases/latest
+
+[badge-thorium-release]: https://img.shields.io/github/v/release/Piracola/Thorium_Portable?display_name=tag&style=flat-square&color=2e7d5b&label=
+[badge-thorium-downloads]: https://img.shields.io/github/downloads/Piracola/Thorium_Portable/total?style=flat-square&color=2ea043&label=
+[badge-thorium-stars]: https://img.shields.io/github/stars/Piracola/Thorium_Portable?style=flat-square&color=2f81f7&label=
+[link-thorium]: https://github.com/Piracola/Thorium_Portable/releases/latest
+
+[badge-opera-release]: https://img.shields.io/github/v/release/Piracola/Opera_Portable?display_name=tag&style=flat-square&color=ff1b2d&label=
+[badge-opera-downloads]: https://img.shields.io/github/downloads/Piracola/Opera_Portable/total?style=flat-square&color=2ea043&label=
+[badge-opera-stars]: https://img.shields.io/github/stars/Piracola/Opera_Portable?style=flat-square&color=2f81f7&label=
+[link-opera]: https://github.com/Piracola/Opera_Portable/releases/latest
+
+[badge-cse360-release]: https://img.shields.io/github/v/release/Piracola/CSE360_Portable?display_name=tag&style=flat-square&color=1ea34a&label=
+[badge-cse360-downloads]: https://img.shields.io/github/downloads/Piracola/CSE360_Portable/total?style=flat-square&color=2ea043&label=
+[badge-cse360-stars]: https://img.shields.io/github/stars/Piracola/CSE360_Portable?style=flat-square&color=2f81f7&label=
+[link-cse360]: https://github.com/Piracola/CSE360_Portable/releases/latest
 
 [link-gecko]: https://github.com/Piracola/Gecko-Portable
 [link-libportable]: https://github.com/adonais/libportable

@@ -520,6 +520,10 @@ main {
   gap: 18px;
 }
 
+.build-grid--page {
+  grid-template-columns: 1fr;
+}
+
 .build-group {
   position: relative;
   display: flex;

@@ -322,6 +322,8 @@ def build_group_html(
     guide_href: str | None,
     notes: bool = False,
 ) -> str:
+    if not builds:
+        return ""
     rows = indent(
         "\n".join(
             build_row_html(build, repo, release_map.get(build["id"]), ui)

@@ -73,12 +73,28 @@ fn fetch_text(url: &str, verify_ssl: bool, config: &Value) -> Result<String> {
         .timeout(std::time::Duration::from_secs(60))
         .build()?;
     let mut request = client.get(url);
-    if let Some(headers) = config.get("headers").and_then(Value::as_object) {
-        for (name, value) in headers {
-            if let Some(text) = value.as_str() {
-                request = request.header(name, text);
-            }
+    let config_headers: Vec<(String, String)> = config
+        .get("headers")
+        .and_then(Value::as_object)
+        .map(|headers| {
+            headers
+                .iter()
+                .filter_map(|(name, value)| value.as_str().map(|text| (name.clone(), text.to_string())))
+                .collect()
+        })
+        .unwrap_or_default();
+    // GitHub's contents API answers 403 once the anonymous 60/hour quota is gone,
+    // and a shared CI egress IP burns through it quickly.
+    let config_sets_auth = config_headers
+        .iter()
+        .any(|(name, _)| name.eq_ignore_ascii_case("authorization"));
+    if !config_sets_auth && url.starts_with("https://api.github.com/") {
+        for (name, value) in crate::release::github_headers() {
+            request = request.header(name, value);
         }
+    }
+    for (name, value) in config_headers {
+        request = request.header(name, value);
     }
     Ok(request.send()?.error_for_status()?.text()?)
 }

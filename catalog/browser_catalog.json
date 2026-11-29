@@ -214,7 +214,7 @@
         "type": "page_regex",
         "url": "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/3/360/360Chrome/X",
         "version_regex": "\"name\":\\s*\"(\\d+\\.\\d+\\.\\d+\\.\\d+)\"",
-        "package_url_template": "https://sedl.360tpcdn.com/cse/360csex_{version}.64.exe"
+        "package_url_template": "https://sedl.360tpcdn.com/cse/360csex_{version}.exe"
       },
       "layout": "auto",
       "ini_location": "app_root",

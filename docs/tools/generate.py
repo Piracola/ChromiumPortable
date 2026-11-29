@@ -55,6 +55,7 @@ def asset_version(name: str) -> str:
 
 STYLE_VER = asset_version("styles.css")
 SCRIPT_VER = asset_version("app.js")
+FAVICON_VER = asset_version("assets/favicon.svg")
 
 
 def indent(block: str, spaces: int) -> str:
@@ -242,13 +243,20 @@ def fetch_releases(site: dict) -> dict:
 def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
     ui = t(site, code)["ui"]
     rel = rel_to_root(locale, slug)
+    repo_icons = {repo["id"]: repo.get("icon") for repo in site["repos"]}
     items = []
     for index, page in enumerate(all_pages(site, code)):
         current = ' aria-current="page"' if slug == page["slug"] else ""
         href = rel_between(locale, slug, locale, page["slug"])
+        icon = repo_icons.get(page.get("repoId"))
+        mark = (
+            f'<img class="menu__icon" src="{esc(rel + icon)}" alt="" width="18" height="18" loading="lazy" />'
+            if icon
+            else ""
+        )
         items.append(
             f'<a class="menu__item" style="--i:{index}" href="{esc(href)}"{current}>'
-            f'{esc(page["navLabel"])}</a>'
+            f'{mark}<span>{esc(page["navLabel"])}</span></a>'
         )
     current_page = next((p for p in all_pages(site, code) if slug == p["slug"]), None)
     browsers_label = esc(ui["browsers"])
@@ -257,8 +265,6 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
     home_current = ' aria-current="page"' if slug is None else ""
     home_href = rel_between(locale, slug, locale, None)
     brand = t(site, code)["brand"]
-    theme_light = esc(ui["themeToLight"])
-    theme_dark = esc(ui["themeToDark"])
     return f"""<a class="skip-link" href="#main">{esc(ui["skipToContent"])}</a>
 <header class="site-header" data-header data-stuck="false">
   <div class="site-header__inner">
@@ -276,8 +282,7 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
       {chr(10).join('      ' + item for item in items).strip()}
         </div>
       </div>
-      <a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">GitHub</a>
-      <div class="menu menu--end" data-menu data-open="false">
+      <div class="menu" data-menu data-open="false">
         <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
           <svg class="menu__globe" viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.7 1.7 2.6 3.9 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.3 5.4 8S6.3 3.5 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
           <span class="menu__text">language</span>
@@ -286,13 +291,7 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
       {indent(lang_items_html(site, locale, slug), 8).strip()}
         </div>
       </div>
-    </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle
-      data-label-light="{theme_light}" data-label-dark="{theme_dark}"
-      aria-label="{theme_dark}">
-      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.6M12 19v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.4 12h2.6M19 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg>
-      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M20 13.4A8.2 8.2 0 0 1 10.6 4a8.4 8.4 0 1 0 9.4 9.4Z"/></svg>
-    </button>
+      <a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">GitHub<svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>"""
 
@@ -674,7 +673,7 @@ def head_html(
     <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="{esc(canonical)}" />
     {alternates}
-    <link rel="icon" type="image/svg+xml" href="{rel}assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="{rel}assets/favicon.svg?v={FAVICON_VER}" />
     <link rel="manifest" href="{rel}site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="{esc(locale["ogLocale"])}" />

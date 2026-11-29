@@ -1,37 +1,5 @@
 (function () {
   var root = document.documentElement;
-  var STORAGE_KEY = "cp-theme";
-
-  var toggle = document.querySelector("[data-theme-toggle]");
-  if (toggle) {
-    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-    var labelLight = toggle.getAttribute("data-label-light") || "切换到浅色模式";
-    var labelDark = toggle.getAttribute("data-label-dark") || "切换到深色模式";
-
-    var currentTheme = function () {
-      if (root.dataset.theme === "dark" || root.dataset.theme === "light") {
-        return root.dataset.theme;
-      }
-      return prefersDark.matches ? "dark" : "light";
-    };
-
-    var syncLabel = function () {
-      toggle.setAttribute("aria-label", currentTheme() === "dark" ? labelLight : labelDark);
-    };
-
-    toggle.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch (error) {
-      }
-      syncLabel();
-    });
-
-    prefersDark.addEventListener("change", syncLabel);
-    syncLabel();
-  }
 
   var header = document.querySelector("[data-header]");
   if (header) {

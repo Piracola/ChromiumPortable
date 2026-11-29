@@ -39,7 +39,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     color-scheme: dark;
 
     --bg: #0b0c0f;
@@ -62,30 +62,6 @@
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
   }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #0b0c0f;
-  --bg-grid: rgba(255, 255, 255, 0.028);
-  --surface: #131519;
-  --surface-2: #1a1d23;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.18);
-
-  --text: #eceef2;
-  --text-2: #a9b0bb;
-  --text-3: #8a919c;
-
-  --accent: #6f9dff;
-  --accent-ink: color-mix(in srgb, var(--accent) 88%, #ffffff);
-
-  --btn-solid-bg: #eceef2;
-  --btn-solid-text: #14161b;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
 }
 
 *,
@@ -355,7 +331,9 @@ p {
 }
 
 .menu__item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 9px 12px;
   border-radius: 11px;
   color: var(--text-2);
@@ -381,6 +359,12 @@ p {
     0ms;
 }
 
+.menu__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
 .menu__item:hover {
   background: var(--surface-2);
   color: var(--text);
@@ -403,56 +387,6 @@ p {
     transform: none;
   }
 }
-
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-2);
-  cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
-}
-
-.theme-toggle:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.theme-toggle svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-toggle__moon {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__sun {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__moon {
-  display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle__sun {
-    display: none;
-  }
-
-  :root:not([data-theme="light"]) .theme-toggle__moon {
-    display: block;
-  }
-}
-
 
 main {
   width: min(100%, var(--page));
@@ -1211,11 +1145,6 @@ main {
     min-height: 36px;
     padding: 0 10px;
     font-size: 0.86rem;
-  }
-
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
   }
 }
 

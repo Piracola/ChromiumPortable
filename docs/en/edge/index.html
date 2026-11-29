@@ -258,16 +258,15 @@
       </nav>
 
       <section class="hero hero--page">
-        <p class="eyebrow">Microsoft Edge · Windows x64 / ARM64 · Portable</p>
         <h1>Edge Portable</h1>
-        <p class="hero__lede">Microsoft Edge without an installer, built from Microsoft’s offline package. For people who want Edge compatibility and built-in features without letting it take over the system.</p>
-        <p class="hero__note">Installers come from Microsoft’s official CDP feed; Stable, Beta, and Dev each resolve through their own app_id and match that channel.</p>
+        <p class="hero__lede">Edge built from Microsoft’s official offline package. For when you want its compatibility and built-in features without letting it write into the system.</p>
+        <p class="hero__note">Version numbers match the corresponding Microsoft channels.</p>
       </section>
 
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>Downloads</h2>
-          <p>Archives come straight from the Edge_Portable Releases, each with a SHA256 checksum.</p>
+          <p>Archives come from the Edge_Portable Releases, each with a SHA256.</p>
         </div>
         <div class="build-grid">
           <section class="build-group" data-family="Edge" style="--accent: #1d7c84">
@@ -275,7 +274,7 @@
               <img class="build-group__icon" src="../../assets/edge.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Edge</h3>
-                <p>Portable Microsoft Edge on the Stable, Beta, and Dev channels, built from Microsoft’s official offline installers.</p>
+                <p>Built from Microsoft’s offline installer; vertical tabs and Collections are there.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">Repository</a>
             </header>
@@ -323,7 +322,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">Try new versions early</span>
+                        <span class="dl-table__note">Early access</span>
                       </th>
                       <td data-label="Platform">Windows x64</td>
                       <td data-label="Version" class="dl-table__mono">159.0.4402.13</td>
@@ -380,12 +379,12 @@
               </table>
             </div>
             <ul class="build-group__notes">
-                <li><strong>Stable · x64</strong>Built from Microsoft’s official offline installer, keeping vertical tabs, Collections, and other Edge features.</li>
-                <li><strong>Stable · ARM64</strong>Portable Edge for Windows on Arm, built from Microsoft’s ARM64 offline installer; Edge features intact.</li>
-                <li><strong>Beta · x64</strong>Follows the Edge Beta channel, about four weeks ahead of Stable. Don’t share one Data folder with Stable.</li>
-                <li><strong>Beta · ARM64</strong>Edge Beta for Windows on Arm, about four weeks ahead of Stable; keep it off the x64 Data folder.</li>
-                <li><strong>Dev · x64</strong>Follows the Edge Dev channel with weekly updates. Less stable than Beta; best for checking site compatibility.</li>
-                <li><strong>Dev · ARM64</strong>Edge Dev for Windows on Arm with weekly updates; only worth using for compatibility testing.</li>
+                <li><strong>Stable · x64</strong>Vertical tabs, Collections, and other built-in features are there.</li>
+                <li><strong>Stable · ARM64</strong>The Windows on Arm build of Edge.</li>
+                <li><strong>Beta · x64</strong>About four weeks ahead of Stable.</li>
+                <li><strong>Beta · ARM64</strong>The Windows on Arm build of Beta.</li>
+                <li><strong>Dev · x64</strong>Weekly updates, for testing site compatibility.</li>
+                <li><strong>Dev · ARM64</strong>The Windows on Arm build of Dev.</li>
             </ul>
           </section>
         </div>
@@ -406,7 +405,6 @@
       <section class="prose">
         <h2>How to use</h2>
         <ol class="prose__steps">
-          <li>Download the Edge_Portable_Win64 7z archive from Releases.</li>
           <li>Extract anywhere.</li>
           <li>Double-click 开始.bat to create the shortcut, or run msedge.exe inside the version folder under Microsoft\Edge\Application.</li>
           <li>Data and Cache appear in the extraction root on first launch.</li>
@@ -428,7 +426,7 @@
       <section class="section" id="verify">
         <div class="section__head">
           <h2>Verify your download</h2>
-          <p>Every Release lists the SHA256 of each archive. Run one PowerShell command after download and compare — a match means the file is byte-identical to the build output.</p>
+          <p>The Release body lists the SHA256 of every archive. Run one line in PowerShell after downloading; if it matches the table, the file was not changed.</p>
         </div>
         <pre class="code"><code>certutil -hashfile .\Edge_Portable_Win64_version_date.7z SHA256
       certutil -hashfile .\Edge_Portable_arm64_version_date.7z SHA256
@@ -436,21 +434,21 @@
       certutil -hashfile .\Edge_Portable_arm64_Beta_version_date.7z SHA256
       certutil -hashfile .\Edge_Portable_Win64_Dev_version_date.7z SHA256
       certutil -hashfile .\Edge_Portable_arm64_Dev_version_date.7z SHA256</code></pre>
-        <p class="note">Build logs are public on GitHub Actions, so you can confirm the archive came from that exact run.</p>
+        <p class="note">Build logs are in Actions, so you can check that the archive came from that build.</p>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>Chrome++ extras out of the box</h2>
-          <p>Powered by Bush2021/chrome_plus. These are enabled by default and can be tuned or turned off in chrome++.ini.</p>
+          <h2>Extras on by default</h2>
+          <p>Provided by Chrome++, and each one can be changed or turned off in chrome++.ini.</p>
         </div>
         <ul class="feature-list">
-          <li>Profile and cache live in Data and Cache folders next to the app</li>
+          <li>Profile and cache in the Data and Cache folders next to the app</li>
           <li>Double-click a tab to close it, keeping the last tab open</li>
           <li>Scroll the tab bar while hovering to switch tabs</li>
           <li>Address-bar text and bookmarks open in a new foreground tab</li>
           <li>View saved passwords without typing your Windows login password</li>
-          <li>Right-click close, boss key, translate hotkeys, key mapping, launch/exit hooks (off by default)</li>
+          <li>Right-click close, boss key, hotkey remapping, and other extras (off by default)</li>
         </ul>
       </section>
 
@@ -460,52 +458,40 @@
         </div>
         <div class="faq">
           <details class="faq__item">
-            <summary>How is this different from the official installer?</summary>
-            <div class="faq__answer"><p>Same engine and features — both come from official packages. Portable builds skip installation: no registry writes, no background updater. Profile and cache live in Data and Cache next to the app. Move the folder freely, or delete it to uninstall cleanly.</p></div>
+            <summary>How is this different from the installed version?</summary>
+            <div class="faq__answer"><p>Same engine and features, both come from the official package. The difference is that the portable build never installs: no registry writes, no background update service, and profile and cache live in Data and Cache next to the app. Copy the whole folder anywhere, or delete it to uninstall.</p></div>
           </details>
           <details class="faq__item">
             <summary>Does it auto-update?</summary>
-            <div class="faq__answer"><p>No. Portable builds don’t register a system updater. This project checks official channels daily with GitHub Actions and publishes new archives to Releases. Download and overwrite manually; keep the Data folder to preserve everything.</p></div>
+            <div class="faq__answer"><p>No. The repo checks for a new official release every day and publishes a new archive when there is one. Keep the Data folder when you overwrite and your data is all still there.</p></div>
           </details>
           <details class="faq__item">
-            <summary>How do I verify a download wasn’t tampered with?</summary>
-            <div class="faq__answer"><p>Each Release body lists filename, size, and SHA256. After download, run certutil -hashfile yourfile.7z SHA256 in PowerShell and compare. Full build logs are public in Actions so you can match the archive to the run that produced it.</p></div>
+            <summary>Where is my data, and how do I move it to another PC?</summary>
+            <div class="faq__answer"><p>In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new PC: bookmarks, passwords, extensions, and sign-ins are all in it, and it runs straight off a USB stick.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Where is my data, and how do I migrate PCs?</summary>
-            <div class="faq__answer"><p>In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new machine — bookmarks, passwords, extensions, and logins come along.</p></div>
+            <summary>Can I put the data folder on another drive?</summary>
+            <div class="faq__answer"><p>Yes. Edit the data_dir and cache_dir lines in chrome++.ini inside the browser folder, then restart. The file is UTF-16, so if you re-save it from Notepad pick Unicode or the change is silently ignored.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Can I move the data folder somewhere else?</summary>
-            <div class="faq__answer"><p>Yes. The location is set by chrome++.ini inside the browser folder — edit the data_dir and cache_dir lines. Both an absolute path and %app% with relative levels work, where %app% is the folder holding the browser executable. Save and restart the browser; the folders are created at the new location. Two caveats: the file is UTF-16 encoded, so if you re-save it from Notepad pick Unicode or the config is silently ignored; and the default path already follows the program around, so you only need to change this to put data outside the program folder (on a larger partition, for example).</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Antivirus flags the file. What now?</summary>
-            <div class="faq__answer"><p>Chrome++ implements portability by injecting version.dll into the browser process (DLL side-loading). Some security tools heuristically flag that. Build scripts, workflows, and logs are public on GitHub; archives come from GitHub Actions with SHA256. You can also build locally from the repo if you prefer.</p></div>
+            <summary>Antivirus or SmartScreen flags the archive. What now?</summary>
+            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>
-            <div class="faq__answer"><p>Most products ship both Windows x64 and ARM64 (Windows on Arm) builds; 360 Chrome X is x64 only, and no 32-bit builds are published. System requirements follow the upstream browsers, which have dropped Windows 7 / 8.1 — use Windows 10 or 11.</p></div>
+            <div class="faq__answer"><p>There are no 32-bit builds. System requirements follow upstream, and every one of them has dropped Windows 7 / 8.1. Use Windows 10 or 11.</p></div>
           </details>
           <details class="faq__item">
             <summary>Can I run it next to an installed browser?</summary>
-            <div class="faq__answer"><p>Yes. Portable builds use an isolated profile directory and can run side by side with an installed copy.</p></div>
+            <div class="faq__answer"><p>Yes. Each keeps its own data.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Is this paid or ad-supported?</summary>
-            <div class="faq__answer"><p>Neither. The pipeline only unpacks, integrates Chrome++, injects, and compresses — no homepage changes, no preinstalled extensions, no bundled promo. Source is MIT-licensed and fully public.</p></div>
+            <summary>Can I sign in and sync?</summary>
+            <div class="faq__answer"><p>Yes, sync works the same as the installed version. A portable folder on a shared PC still holds those credentials, so treat the whole folder as sensitive data.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Windows SmartScreen or Defender flags the download. Is it safe?</summary>
-            <div class="faq__answer"><p>SmartScreen reputation is built per-file over time; brand-new GitHub Release assets often look unknown. Defender may also heuristically flag Chrome++ because it injects version.dll (a side-loading technique). The build scripts, workflows, and full logs are public on GitHub, archives ship from GitHub Actions with SHA256, and you can build locally from source if you prefer. If you still prefer not to run it, skip the download — nothing here is forced.</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Can I sign in to Google or Microsoft and use sync?</summary>
-            <div class="faq__answer"><p>Yes. Profile data lives in the portable Data folder, so bookmarks, passwords, and extensions sync the same way as an installed browser. Remember that a portable profile on a shared or public PC still contains those credentials — treat the folder like any other sensitive data.</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Does it run from a USB drive or another PC?</summary>
-            <div class="faq__answer"><p>Yes. Extract the archive anywhere with write access (USB stick, external disk, another computer). User data stays next to the app. Some security software may still block execution from removable media; if that happens, copy the folder to a local disk first.</p></div>
+            <summary>Is it paid, or ad-supported?</summary>
+            <div class="faq__answer"><p>Neither. The scripts only unpack, inject, and compress, and the source is public under MIT.</p></div>
           </details>
         </div>
       </section>
@@ -513,8 +499,8 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <div class="site-footer__about">
-          <p class="site-footer__tagline">Open-source automated portable builds of Chromium-family browsers. Browser binaries belong to their vendors; build scripts are MIT licensed.</p>
-          <p class="footer__stamp">Version info updated 2026-11-29</p>
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="footer__stamp">Version data updated 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
           <div>

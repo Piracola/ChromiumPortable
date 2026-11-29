@@ -668,10 +668,10 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "便携版和官方安装版有什么区别？",
+                "name": "便携版和安装版有什么区别？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "内核和功能完全一样，都来自官方安装包。区别是便携版不执行安装：不写注册表、不注册后台更新服务，用户数据与缓存保存在程序同级的 Data、Cache 文件夹里。整个目录可以随意搬动或拷进 U 盘，删除文件夹就等于卸载干净。"
+                  "text": "内核和功能一样，都来自官方安装包。区别是便携版不安装：不写注册表、不注册后台更新服务，数据和缓存放程序同级的 Data、Cache 里。整个目录可以拷走，删掉文件夹就是卸载。"
                 }
               },
               {
@@ -679,87 +679,63 @@
                 "name": "会自动更新吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "不会。便携版不注册系统更新服务，所以不会在后台自己升级。本项目每天用 GitHub Actions 检查官方是否发布新版本，有就自动构建并发布到 Releases，你手动下载覆盖即可，更新时保留 Data 目录就能留住全部数据。"
+                  "text": "不会。仓库每天检查官方有没有新版，有就发新压缩包；覆盖时留着 Data 目录，数据都在。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "怎么确认下载的文件没被篡改？",
+                "name": "数据存在哪，换电脑怎么带走？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "每个 Release 的正文里都有一张校验表，列出每个压缩包的文件名、体积和 SHA256。下载后在 PowerShell 里执行 certutil -hashfile 文件名.7z SHA256，把输出和表里的值比对一致即可。构建全过程的日志也公开在 Actions 里，可以核对压缩包确实由那次构建产出。"
+                  "text": "存在浏览器文件夹同级的 Data（缓存在 Cache）。整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都在里面，放 U 盘上也能直接跑。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "用户数据保存在哪里？换电脑怎么迁移？",
+                "name": "能把数据目录放到别的盘吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "保存在浏览器文件夹同级的 Data 目录（缓存在 Cache 目录）。迁移时把整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都会跟着走，不需要重新配置。"
+                  "text": "可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "可以把数据目录改到别的位置吗？",
+                "name": "杀毒软件或 SmartScreen 报警怎么办？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "可以。数据目录的位置由浏览器文件夹里的 chrome++.ini 决定，修改 data_dir 和 cache_dir 两行即可（值可以写绝对路径，也可以用 %app% 加相对层数，%app% 代表浏览器主程序所在目录）。改完保存后重启浏览器生效，目录会按新位置自动创建。注意两点：一、这个文件是 UTF-16 编码，用记事本另存为时请把编码选成 Unicode，否则浏览器读不到配置、配置会静默失效；二、数据目录是跟着程序走的相对关系，直接搬动整个文件夹不需要改这里，只有想把数据放到程序外面（比如放在空间更大的分区）时才需要改。"
+                  "text": "Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "杀毒软件报毒怎么办？",
+                "name": "支持 32 位和 Windows 7 吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Chrome++ 的便携化依靠把 version.dll 注入到浏览器进程来实现，这属于 DLL 劫持技术，部分安全软件会因此产生启发式误报。本项目的构建脚本、工作流和每次构建的完整日志都在 GitHub 上公开，压缩包由 GitHub Actions 直接产出并附带 SHA256，你可以自行核对来源；介意的话也可以按仓库说明在本地自行构建。"
+                  "text": "没有 32 位构建。系统要求跟随上游，各家都已停止支持 Windows 7 / 8.1，建议 Windows 10 或 11。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "支持 32 位系统吗？支持 Windows 7 吗？",
+                "name": "能和已安装的浏览器同时用吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "主流产品都提供 Windows x64 与 ARM64（Windows on Arm）两套构建，360 极速浏览器 X 只有 x64；没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。"
+                  "text": "可以，各用各的数据。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "可以和已经安装的浏览器同时用吗？",
+                "name": "能登录账号同步吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "可以。便携版有自己独立的数据目录，和系统里安装的版本互不干扰，两者能同时运行。"
+                  "text": "可以，同步行为和安装版一致。公用电脑上的便携目录里同样存着这些凭据，整个文件夹要当敏感数据保管。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "这个项目收费或者带广告吗？",
+                "name": "收费或者带广告吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "不收费也不带任何推广。构建脚本只做解包、集成 Chrome++、注入、压缩四件事，不改主页、不预装扩展、不夹带任何私货，源码遵循 MIT 许可证并全部公开。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Windows SmartScreen 或 Defender 提示风险，还能用吗？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "SmartScreen 的信誉是按文件慢慢积累的，GitHub Release 上刚发布的资源经常显示「未知」。Defender 也可能因为 Chrome++ 注入 version.dll（一种 DLL 侧加载手法）而启发式误报。本项目的构建脚本、工作流和完整日志都在 GitHub 公开，压缩包由 GitHub Actions 产出并附带 SHA256；介意的话可以按仓库说明本地自行构建。仍不放心就不要下载，这里不强迫任何人使用。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "可以登录 Google / Microsoft 账号并使用同步吗？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "可以。用户数据在便携目录的 Data 文件夹里，书签、密码、扩展的同步行为和安装版一致。注意：放在公用或共享电脑上的便携配置目录里同样含有这些凭据，请像对待其他敏感数据一样保管整个文件夹。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "能放在 U 盘或拷到另一台电脑用吗？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "可以。解压到任何有写入权限的位置（U 盘、移动硬盘、另一台电脑）即可，数据都在程序同级目录。部分安全软件可能拦截可移动介质上的可执行文件；若被拦，先把文件夹拷到本地磁盘再运行。"
+                  "text": "都不。脚本只做解包、注入、压缩，源码 MIT 公开。"
                 }
               }
             ]
@@ -798,33 +774,27 @@
     </header>
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">Windows x64 / ARM64 · 免安装 · 开源自动构建</p>
         <h1>浏览器便携版合集</h1>
-        <p class="hero__lede">免安装、不写注册表、数据留在自己的文件夹里。由 GitHub Actions 每日跟随官方版本自动构建，构建过程与校验日志全部公开可查。</p>
+        <p class="hero__lede">免安装、不写注册表，用户数据和缓存在自己的文件夹里。</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="#downloads">查看下载</a>
           <a class="btn btn--soft btn--lg" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">构建核心源码</a>
         </div>
         <div class="stats">
           <div class="stat">
-            <span class="stat__value">21</span>
-            <span class="stat__label">构建目标</span>
-            <span class="stat__detail">8 个浏览器 · Stable / Beta / Dev</span>
+            <span class="stat__value">8</span>
+            <span class="stat__label">个浏览器</span>
+            <span class="stat__detail">共 21 个压缩包，含 ARM64</span>
           </div>
           <div class="stat">
             <span class="stat__value">每日</span>
-            <span class="stat__label">自动跟随上游</span>
-            <span class="stat__detail">官方一发新版即自动打包</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value">SHA256</span>
-            <span class="stat__label">全流程校验</span>
-            <span class="stat__detail">核对上游哈希，逐字节校验下载</span>
+            <span class="stat__label">检查上游</span>
+            <span class="stat__detail">官方发版当天出包</span>
           </div>
           <div class="stat">
             <span class="stat__value">实机</span>
             <span class="stat__label">启动验证</span>
-            <span class="stat__detail">发布前真实启动，确认数据不外泄</span>
+            <span class="stat__detail">确认数据落在解压目录</span>
           </div>
         </div>
       </section>
@@ -832,7 +802,7 @@
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>下载</h2>
-          <p>选择浏览器、渠道与架构（x64 或 ARM64）。所有压缩包由 GitHub Actions 自动构建并直接发布到对应仓库的 Releases。</p>
+          <p>选浏览器、渠道和架构，压缩包都在对应仓库的 Releases 里。</p>
         </div>
         <div class="filters" role="group" aria-label="按浏览器筛选">
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
@@ -851,7 +821,7 @@
               <img class="build-group__icon" src="assets/chrome.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Chrome</h3>
-                <p>Google Chrome 便携版，同一个 Release 下同时维护 Stable 与 Beta 两个渠道。</p>
+                <p>跟随 Chrome 正式版，适合日常用。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="chrome/">使用说明</a>
             </header>
@@ -899,7 +869,7 @@
                     <tr>
                       <th scope="row" data-label="渠道">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">抢先体验新特性</span>
+                        <span class="dl-table__note">抢先体验</span>
                       </th>
                       <td data-label="平台">Windows x64</td>
                       <td data-label="版本" class="dl-table__mono">159.0.8154.33</td>
@@ -933,7 +903,7 @@
               <img class="build-group__icon" src="assets/edge.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Edge</h3>
-                <p>Microsoft Edge 便携版，Stable / Beta / Dev 三个渠道，使用微软官方离线安装包构建。</p>
+                <p>用微软官方离线包构建，垂直标签、集锦都在。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="edge/">使用说明</a>
             </header>
@@ -981,7 +951,7 @@
                     <tr>
                       <th scope="row" data-label="渠道">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">抢先体验新版</span>
+                        <span class="dl-table__note">抢先体验</span>
                       </th>
                       <td data-label="平台">Windows x64</td>
                       <td data-label="版本" class="dl-table__mono">159.0.4402.13</td>
@@ -1043,7 +1013,7 @@
               <img class="build-group__icon" src="assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Helium</h3>
-                <p>Helium 便携版，跟踪上游 Windows x64 正式版构建。</p>
+                <p>imputnet/helium 正式版，默认去广告、去遥测。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="helium/">使用说明</a>
             </header>
@@ -1097,7 +1067,7 @@
               <img class="build-group__icon" src="assets/brave.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Brave</h3>
-                <p>Brave 便携版，直接取官方 GitHub Release 的 zip 重打包。</p>
+                <p>Shields 广告拦截与跟踪保护默认开启。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="brave/">使用说明</a>
             </header>
@@ -1117,7 +1087,7 @@
                     <tr>
                       <th scope="row" data-label="渠道">
                         <span class="dl-table__channel">Stable</span>
-                        <span class="dl-table__note">默认拦截广告</span>
+                        <span class="dl-table__note">默认拦广告</span>
                       </th>
                       <td data-label="平台">Windows x64</td>
                       <td data-label="版本" class="dl-table__mono">1.100.59</td>
@@ -1151,7 +1121,7 @@
               <img class="build-group__icon" src="assets/vivaldi.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Vivaldi</h3>
-                <p>Vivaldi 便携版，用官网下载直链的官方安装包构建。</p>
+                <p>标签堆叠、快捷命令、侧边栏都保留。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="vivaldi/">使用说明</a>
             </header>
@@ -1205,7 +1175,7 @@
               <img class="build-group__icon" src="assets/thorium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Thorium</h3>
-                <p>Thorium 便携版，基于上游 Windows zip 构建。</p>
+                <p>面向性能的 Chromium 分支，x64 是 AVX2 构建。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="thorium/">使用说明</a>
             </header>
@@ -1259,7 +1229,7 @@
               <img class="build-group__icon" src="assets/opera.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Opera</h3>
-                <p>Opera 便携版，用官方离线安装包构建。</p>
+                <p>侧边栏、工作区、内置 VPN 都在。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="opera/">使用说明</a>
             </header>
@@ -1313,7 +1283,7 @@
               <img class="build-group__icon" src="assets/cse360.png" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>360极速X</h3>
-                <p>360 极速浏览器 X 便携版，版本经 winget 清单跟进。</p>
+                <p>双核浏览器，有 IE 兼容模式。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="cse360/">使用说明</a>
             </header>
@@ -1353,49 +1323,45 @@
 
       <section class="section" id="why">
         <div class="section__head">
-          <h2>为什么值得用这一份</h2>
-          <p>网上的「绿色版」大多来路不明。这个项目的每一步都能被你自己复核。</p>
+          <h2>来源与校验</h2>
+          <p>网上的绿色版大多来路不明，这里的每一步你都能自己复核。</p>
         </div>
         <div class="trust-grid">
           <article class="trust-card">
-            <h3>安装包直接来自官方</h3>
-            <p>Chrome 走 Google Omaha 更新 API，Edge 走微软 CDP 接口，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi 与 Opera 取官方下载站直链，360 极速 X 经 winget 清单跟进，没有第三方中转下载。</p>
+            <h3>安装包来自官方</h3>
+            <p>Chrome 走 Google 更新接口，Edge 走微软接口，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi、Opera 取官方下载站，360 极速 X 经 winget 清单。没有第三方中转。</p>
           </article>
           <article class="trust-card">
-            <h3>哈希对得上才继续</h3>
-            <p>上游给出的 SHA256 会先被记录，下载时边下边算，对不上立刻中止构建，绝不会把一个来路可疑的安装包打进压缩包。</p>
+            <h3>哈希对不上就不打包</h3>
+            <p>下载时边下边算 SHA256，和上游给的值不一致就中止。</p>
           </article>
           <article class="trust-card">
-            <h3>注入结果会被验证</h3>
-            <p>打包完成后会解析 PE 导入表，确认 Chrome++ 的 version.dll 真的以相对路径注入成功，而不是「看起来成功了」。</p>
+            <h3>注入结果有验证</h3>
+            <p>打包后解析 PE 导入表，确认 version.dll 真的以相对路径注入成功。</p>
           </article>
           <article class="trust-card">
-            <h3>发布前真的跑一遍</h3>
-            <p>解压成品压缩包、启动浏览器、确认用户数据目录确实落在解压目录内——便携性是被验证过的，不是声称的。</p>
+            <h3>发布前启动一次</h3>
+            <p>解压成品启动浏览器，确认用户数据目录落在解压目录里。</p>
           </article>
           <article class="trust-card">
-            <h3>没有闭源环节</h3>
-            <p>构建脚本、工作流、每一次构建的完整日志都在 GitHub 上公开，压缩包的 SHA256 写在 Release 正文里，可自行比对。</p>
-          </article>
-          <article class="trust-card">
-            <h3>不夹带任何东西</h3>
-            <p>只做解包、集成 Chrome++、注入、压缩四件事。不改主页、不装扩展、不加推广，源码可逐行核对。</p>
+            <h3>源码和日志都公开</h3>
+            <p>构建脚本、工作流、每次构建的日志都在 GitHub 上。只做解包、注入、压缩，不改主页、不装扩展。</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>开箱即用的增强</h2>
-          <p>集成 Bush2021/chrome_plus，以下功能默认启用，都可以在 chrome++.ini 里改或关掉。</p>
+          <h2>默认开启的增强</h2>
+          <p>由 chrome++ 提供，都能在 chrome++.ini 里改或关掉。</p>
         </div>
         <ul class="feature-list">
-          <li>用户数据与缓存存放在程序同级的 Data、Cache 文件夹</li>
-          <li>双击关闭标签页，并保留最后一个标签页</li>
+          <li>数据与缓存在程序同级的 Data、Cache 文件夹</li>
+          <li>双击关闭标签页，保留最后一个标签页</li>
           <li>悬停标签栏时用滚轮切换标签页</li>
-          <li>地址栏内容与书签在新建前台标签页中打开</li>
+          <li>地址栏内容与书签在新建前台标签页打开</li>
           <li>免验证系统登录密码即可查看已保存的密码</li>
-          <li>右键关闭标签、老板键、翻译快捷键、按键映射、启动与退出钩子等扩展能力（默认未启用）</li>
+          <li>右键关标签、老板键、快捷键映射等扩展能力（默认未启用）</li>
         </ul>
       </section>
 
@@ -1413,7 +1379,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Google Chrome 便携版，同一个 Release 下同时维护 Stable 与 Beta 两个渠道。</p>
+            <p class="repo-card__summary">跟随 Chrome 正式版，适合日常用。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Chrome-Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1428,7 +1394,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Microsoft Edge 便携版，Stable / Beta / Dev 三个渠道，使用微软官方离线安装包构建。</p>
+            <p class="repo-card__summary">用微软官方离线包构建，垂直标签、集锦都在。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1443,7 +1409,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Helium 便携版，跟踪上游 Windows x64 正式版构建。</p>
+            <p class="repo-card__summary">imputnet/helium 正式版，默认去广告、去遥测。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Helium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1458,7 +1424,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Brave 便携版，直接取官方 GitHub Release 的 zip 重打包。</p>
+            <p class="repo-card__summary">Shields 广告拦截与跟踪保护默认开启。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Brave_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Brave_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1473,7 +1439,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Vivaldi 便携版，用官网下载直链的官方安装包构建。</p>
+            <p class="repo-card__summary">标签堆叠、快捷命令、侧边栏都保留。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Vivaldi_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Vivaldi_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1488,7 +1454,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Thorium 便携版，基于上游 Windows zip 构建。</p>
+            <p class="repo-card__summary">面向性能的 Chromium 分支，x64 是 AVX2 构建。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Thorium_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Thorium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1503,7 +1469,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Opera 便携版，用官方离线安装包构建。</p>
+            <p class="repo-card__summary">侧边栏、工作区、内置 VPN 都在。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Opera_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/Opera_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1518,7 +1484,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">360 极速浏览器 X 便携版，版本经 winget 清单跟进。</p>
+            <p class="repo-card__summary">双核浏览器，有 IE 兼容模式。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/CSE360_Portable" target="_blank" rel="noopener">仓库</a>
               <a href="https://github.com/Piracola/CSE360_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1534,52 +1500,40 @@
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>便携版和官方安装版有什么区别？</summary>
-            <div class="faq__answer"><p>内核和功能完全一样，都来自官方安装包。区别是便携版不执行安装：不写注册表、不注册后台更新服务，用户数据与缓存保存在程序同级的 Data、Cache 文件夹里。整个目录可以随意搬动或拷进 U 盘，删除文件夹就等于卸载干净。</p></div>
+            <summary>便携版和安装版有什么区别？</summary>
+            <div class="faq__answer"><p>内核和功能一样，都来自官方安装包。区别是便携版不安装：不写注册表、不注册后台更新服务，数据和缓存放程序同级的 Data、Cache 里。整个目录可以拷走，删掉文件夹就是卸载。</p></div>
           </details>
           <details class="faq__item">
             <summary>会自动更新吗？</summary>
-            <div class="faq__answer"><p>不会。便携版不注册系统更新服务，所以不会在后台自己升级。本项目每天用 GitHub Actions 检查官方是否发布新版本，有就自动构建并发布到 Releases，你手动下载覆盖即可，更新时保留 Data 目录就能留住全部数据。</p></div>
+            <div class="faq__answer"><p>不会。仓库每天检查官方有没有新版，有就发新压缩包；覆盖时留着 Data 目录，数据都在。</p></div>
           </details>
           <details class="faq__item">
-            <summary>怎么确认下载的文件没被篡改？</summary>
-            <div class="faq__answer"><p>每个 Release 的正文里都有一张校验表，列出每个压缩包的文件名、体积和 SHA256。下载后在 PowerShell 里执行 certutil -hashfile 文件名.7z SHA256，把输出和表里的值比对一致即可。构建全过程的日志也公开在 Actions 里，可以核对压缩包确实由那次构建产出。</p></div>
+            <summary>数据存在哪，换电脑怎么带走？</summary>
+            <div class="faq__answer"><p>存在浏览器文件夹同级的 Data（缓存在 Cache）。整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都在里面，放 U 盘上也能直接跑。</p></div>
           </details>
           <details class="faq__item">
-            <summary>用户数据保存在哪里？换电脑怎么迁移？</summary>
-            <div class="faq__answer"><p>保存在浏览器文件夹同级的 Data 目录（缓存在 Cache 目录）。迁移时把整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都会跟着走，不需要重新配置。</p></div>
+            <summary>能把数据目录放到别的盘吗？</summary>
+            <div class="faq__answer"><p>可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以把数据目录改到别的位置吗？</summary>
-            <div class="faq__answer"><p>可以。数据目录的位置由浏览器文件夹里的 chrome++.ini 决定，修改 data_dir 和 cache_dir 两行即可（值可以写绝对路径，也可以用 %app% 加相对层数，%app% 代表浏览器主程序所在目录）。改完保存后重启浏览器生效，目录会按新位置自动创建。注意两点：一、这个文件是 UTF-16 编码，用记事本另存为时请把编码选成 Unicode，否则浏览器读不到配置、配置会静默失效；二、数据目录是跟着程序走的相对关系，直接搬动整个文件夹不需要改这里，只有想把数据放到程序外面（比如放在空间更大的分区）时才需要改。</p></div>
+            <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
+            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
-            <summary>杀毒软件报毒怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 的便携化依靠把 version.dll 注入到浏览器进程来实现，这属于 DLL 劫持技术，部分安全软件会因此产生启发式误报。本项目的构建脚本、工作流和每次构建的完整日志都在 GitHub 上公开，压缩包由 GitHub Actions 直接产出并附带 SHA256，你可以自行核对来源；介意的话也可以按仓库说明在本地自行构建。</p></div>
+            <summary>支持 32 位和 Windows 7 吗？</summary>
+            <div class="faq__answer"><p>没有 32 位构建。系统要求跟随上游，各家都已停止支持 Windows 7 / 8.1，建议 Windows 10 或 11。</p></div>
           </details>
           <details class="faq__item">
-            <summary>支持 32 位系统吗？支持 Windows 7 吗？</summary>
-            <div class="faq__answer"><p>主流产品都提供 Windows x64 与 ARM64（Windows on Arm）两套构建，360 极速浏览器 X 只有 x64；没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。</p></div>
+            <summary>能和已安装的浏览器同时用吗？</summary>
+            <div class="faq__answer"><p>可以，各用各的数据。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以和已经安装的浏览器同时用吗？</summary>
-            <div class="faq__answer"><p>可以。便携版有自己独立的数据目录，和系统里安装的版本互不干扰，两者能同时运行。</p></div>
+            <summary>能登录账号同步吗？</summary>
+            <div class="faq__answer"><p>可以，同步行为和安装版一致。公用电脑上的便携目录里同样存着这些凭据，整个文件夹要当敏感数据保管。</p></div>
           </details>
           <details class="faq__item">
-            <summary>这个项目收费或者带广告吗？</summary>
-            <div class="faq__answer"><p>不收费也不带任何推广。构建脚本只做解包、集成 Chrome++、注入、压缩四件事，不改主页、不预装扩展、不夹带任何私货，源码遵循 MIT 许可证并全部公开。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Windows SmartScreen 或 Defender 提示风险，还能用吗？</summary>
-            <div class="faq__answer"><p>SmartScreen 的信誉是按文件慢慢积累的，GitHub Release 上刚发布的资源经常显示「未知」。Defender 也可能因为 Chrome++ 注入 version.dll（一种 DLL 侧加载手法）而启发式误报。本项目的构建脚本、工作流和完整日志都在 GitHub 公开，压缩包由 GitHub Actions 产出并附带 SHA256；介意的话可以按仓库说明本地自行构建。仍不放心就不要下载，这里不强迫任何人使用。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>可以登录 Google / Microsoft 账号并使用同步吗？</summary>
-            <div class="faq__answer"><p>可以。用户数据在便携目录的 Data 文件夹里，书签、密码、扩展的同步行为和安装版一致。注意：放在公用或共享电脑上的便携配置目录里同样含有这些凭据，请像对待其他敏感数据一样保管整个文件夹。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>能放在 U 盘或拷到另一台电脑用吗？</summary>
-            <div class="faq__answer"><p>可以。解压到任何有写入权限的位置（U 盘、移动硬盘、另一台电脑）即可，数据都在程序同级目录。部分安全软件可能拦截可移动介质上的可执行文件；若被拦，先把文件夹拷到本地磁盘再运行。</p></div>
+            <summary>收费或者带广告吗？</summary>
+            <div class="faq__answer"><p>都不。脚本只做解包、注入、压缩，源码 MIT 公开。</p></div>
           </details>
         </div>
       </section>
@@ -1588,7 +1542,7 @@
       <div class="site-footer__inner">
         <div class="site-footer__about">
           <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
-          <p class="footer__stamp">版本信息更新于 2026-11-29</p>
+          <p class="footer__stamp">版本数据更新于 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
           <div>

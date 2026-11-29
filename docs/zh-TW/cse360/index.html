@@ -138,16 +138,15 @@
       </nav>
 
       <section class="hero hero--page">
-        <p class="eyebrow">360 極速瀏覽器 X · Windows x64 / ARM64 · 免安裝</p>
         <h1>360 極速瀏覽器 X 可攜版</h1>
-        <p class="hero__lede">360 極速瀏覽器 X 的免安裝版本，用官方安裝檔建置。適合需要 IE 相容模式存取老舊內網系統的場景。</p>
-        <p class="hero__note">版本與安裝檔由 winget 清單 360.360Chrome.X 提供，官方發佈後需等清單更新，通常滯後數天到數週。</p>
+        <p class="hero__lede">360 極速瀏覽器 X 的免安裝版本。需要 IE 相容模式存取老舊內網系統時用它。</p>
+        <p class="hero__note">版本和安裝檔由 winget 清單 360.360Chrome.X 提供，官方發佈後要等清單更新。</p>
       </section>
 
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>下載</h2>
-          <p>壓縮檔直接來自 CSE360_Portable 倉庫的 Releases，附帶 SHA256 校驗值。</p>
+          <p>壓縮檔來自 CSE360_Portable 的 Releases，附 SHA256。</p>
         </div>
         <div class="build-grid">
           <section class="build-group" data-family="360极速X" style="--accent: #1ea34a">
@@ -155,7 +154,7 @@
               <img class="build-group__icon" src="../../assets/cse360.png" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>360极速X</h3>
-                <p>360 極速瀏覽器 X 可攜版，版本經 winget 清單跟進。</p>
+                <p>雙核瀏覽器，有 IE 相容模式。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/CSE360_Portable" target="_blank" rel="noopener">專案倉庫</a>
             </header>
@@ -190,7 +189,7 @@
               </table>
             </div>
             <ul class="build-group__notes">
-                <li><strong>Stable · x64</strong>x64 正式版，版本跟著 winget 清單走，官方發佈後通常滯後數天到數週。</li>
+                <li><strong>Stable · x64</strong>版本跟 winget 清單走，官方發佈後通常落後幾天到數週。</li>
             </ul>
           </section>
         </div>
@@ -212,7 +211,6 @@
         <h2>怎麼用</h2>
         <p>更新時關掉瀏覽器，備份 Data 目錄，用新版替換程式資料夾，再把 Data 放回原位。</p>
         <ol class="prose__steps">
-          <li>從 Releases 頁面下載 7z 壓縮檔（目前只有 x64）。</li>
           <li>解壓縮到任意位置。</li>
           <li>連按兩下「开始.bat」建立捷徑，或直接執行 360ChromeX 目錄裡的主程式。</li>
           <li>首次啟動後會在程式資料夾同級產生 Data 和 Cache。</li>
@@ -222,24 +220,24 @@
       <section class="section" id="verify">
         <div class="section__head">
           <h2>校驗下載的檔案</h2>
-          <p>每個 Release 內文裡都列出了壓縮檔的 SHA256。下載後在 PowerShell 裡跑一行命令，把結果和 Release 裡的值比對，一致就說明檔案和建置產出完全一致，中途沒有被替換或損壞。</p>
+          <p>Release 內容裡有每個壓縮檔的 SHA256。下載後在 PowerShell 跑一行，和表裡的值對上就說明檔案沒被改過。</p>
         </div>
         <pre class="code"><code>certutil -hashfile .\360csex_Portable_版本號_日期.7z SHA256</code></pre>
-        <p class="note">建置日誌也公開在 GitHub Actions 裡，可以核對這個壓縮檔確實由那一次建置產出。</p>
+        <p class="note">建置日誌在 Actions 裡，可以核對壓縮檔確實出自那次建置。</p>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>開箱即用的增強</h2>
-          <p>整合 Bush2021/chrome_plus，以下功能預設啟用，都可以在 chrome++.ini 裡改或關掉。</p>
+          <h2>預設開啟的增強</h2>
+          <p>由 chrome++ 提供，都能在 chrome++.ini 裡改或關掉。</p>
         </div>
         <ul class="feature-list">
-          <li>使用者資料與快取存放在程式同級的 Data、Cache 資料夾</li>
-          <li>連按兩下關閉分頁，並保留最後一個分頁</li>
-          <li>滑鼠停留在標籤列時用滾輪切換分頁</li>
+          <li>資料與快取在程式同級的 Data、Cache 資料夾</li>
+          <li>連按兩下關閉分頁，保留最後一個分頁</li>
+          <li>滑鼠停在分頁列時用滾輪切換分頁</li>
           <li>網址列內容與書籤在新建前景分頁中開啟</li>
           <li>免驗證系統登入密碼即可檢視已儲存的密碼</li>
-          <li>右鍵關閉分頁、老闆鍵、翻譯快速鍵、按鍵映射、啟動與結束鉤子等擴充能力（預設未啟用）</li>
+          <li>右鍵關閉分頁、老闆鍵、快速鍵對應等擴充能力（預設未啟用）</li>
         </ul>
       </section>
 
@@ -249,52 +247,40 @@
         </div>
         <div class="faq">
           <details class="faq__item">
-            <summary>可攜版和官方安裝版有什麼差別？</summary>
-            <div class="faq__answer"><p>核心和功能完全一樣，都來自官方安裝檔。差別是可攜版不執行安裝：不寫登錄檔、不註冊背景更新服務，使用者資料與快取保存在程式同級的 Data、Cache 資料夾裡。整個目錄可以隨意搬動或拷進 USB 隨身碟，刪除資料夾就等於解除安裝乾淨。</p></div>
+            <summary>可攜版和安裝版有什麼差別？</summary>
+            <div class="faq__answer"><p>核心和功能一樣，都來自官方安裝檔。差別是可攜版不執行安裝：不寫登錄檔、不註冊背景更新服務，資料和快取放在程式同級的 Data、Cache 裡。整個目錄可以拷走，刪掉資料夾就是解除安裝。</p></div>
           </details>
           <details class="faq__item">
             <summary>會自動更新嗎？</summary>
-            <div class="faq__answer"><p>不會。可攜版不註冊系統更新服務，所以不會在背景自己升級。本專案每天用 GitHub Actions 檢查官方是否發佈新版本，有就自動建置並發佈到 Releases，你手動下載覆蓋即可，更新時保留 Data 目錄就能留住全部資料。</p></div>
+            <div class="faq__answer"><p>不會。倉庫每天檢查官方有沒有新版，有就發新壓縮檔；覆蓋時留著 Data 目錄，資料都在。</p></div>
           </details>
           <details class="faq__item">
-            <summary>怎麼確認下載的檔案沒被竄改？</summary>
-            <div class="faq__answer"><p>每個 Release 的內文裡都有一張校驗表，列出每個壓縮檔的檔名、大小和 SHA256。下載後在 PowerShell 裡執行 certutil -hashfile 檔名.7z SHA256，把輸出和表裡的值比對一致即可。建置全過程的日誌也公開在 Actions 裡，可以核對壓縮檔確實由那次建置產出。</p></div>
+            <summary>資料存在哪，換電腦怎麼帶走？</summary>
+            <div class="faq__answer"><p>存在瀏覽器資料夾同級的 Data（快取在 Cache）。整個資料夾拷到新電腦就行，書籤、密碼、擴充功能、登入狀態都在裡面，放 USB 隨身碟上也能直接執行。</p></div>
           </details>
           <details class="faq__item">
-            <summary>使用者資料保存在哪裡？換電腦怎麼遷移？</summary>
-            <div class="faq__answer"><p>保存在瀏覽器資料夾同級的 Data 目錄（快取在 Cache 目錄）。遷移時把整個資料夾拷到新電腦就行，書籤、密碼、擴充、登入狀態都會跟著走，不需要重新設定。</p></div>
+            <summary>能把資料目錄放到別的磁碟嗎？</summary>
+            <div class="faq__answer"><p>可以，改瀏覽器資料夾裡 chrome++.ini 的 data_dir 和 cache_dir 兩行，重新啟動後生效。這個檔案是 UTF-16 編碼，用記事本改完要另存為 Unicode，否則不會生效。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以把資料目錄改到別的位置嗎？</summary>
-            <div class="faq__answer"><p>可以。資料目錄的位置由瀏覽器資料夾裡的 chrome++.ini 決定，改 data_dir 和 cache_dir 兩行即可（值可以填絕對路徑，也可以用 %app% 加相對層數，%app% 代表瀏覽器主程式所在目錄）。改完存檔後重新啟動瀏覽器就會生效，目錄會依新位置自動建立。注意兩點：一、這個檔案是 UTF-16 編碼，用記事本另存時請把編碼選成 Unicode，否則瀏覽器讀不到設定、設定會靜默失效；二、預設路徑本來就會跟著程式走，所以只有想把資料放到程式外面（例如放在空間比較大的分割區）時才需要改。</p></div>
+            <summary>防毒軟體或 SmartScreen 警告怎麼辦？</summary>
+            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 實現可攜化，屬於 DLL 側載，部分安全軟體會誤報，SmartScreen 對新檔案也常顯示「未知」。腳本、工作流程和每次建置的日誌都在 GitHub 上，壓縮檔帶 SHA256，可以自己核對；介意就在本機自行建置。</p></div>
           </details>
           <details class="faq__item">
-            <summary>防毒軟體回報病毒怎麼辦？</summary>
-            <div class="faq__answer"><p>Chrome++ 的可攜化依靠把 version.dll 注入到瀏覽器行程來實作，這屬於 DLL 側載技術，部分安全軟體會因此產生啟發式誤報。本專案的建置腳本、工作流程和每次建置的完整日誌都在 GitHub 上公開，壓縮檔由 GitHub Actions 直接產出並附帶 SHA256，你可以自行核對來源；介意的話也可以依倉庫說明在本機自行建置。</p></div>
+            <summary>支援 32 位元和 Windows 7 嗎？</summary>
+            <div class="faq__answer"><p>沒有 32 位元建置。系統需求跟隨上游，各家都已停止支援 Windows 7 / 8.1，建議 Windows 10 或 11。</p></div>
           </details>
           <details class="faq__item">
-            <summary>支援 32 位元系統嗎？支援 Windows 7 嗎？</summary>
-            <div class="faq__answer"><p>主流產品都提供 Windows x64 與 ARM64（Windows on Arm）兩套建置，360 極速瀏覽器 X 只有 x64；沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。</p></div>
+            <summary>能和已安裝的瀏覽器同時使用嗎？</summary>
+            <div class="faq__answer"><p>可以，各用各的資料。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以和已經安裝的瀏覽器同時用嗎？</summary>
-            <div class="faq__answer"><p>可以。可攜版有自己獨立的資料目錄，和系統裡安裝的版本互不干擾，兩者能同時執行。</p></div>
+            <summary>能登入帳號同步嗎？</summary>
+            <div class="faq__answer"><p>可以，同步行為和安裝版一致。公用電腦上的可攜目錄裡同樣存著這些憑證，整個資料夾要當敏感資料保管。</p></div>
           </details>
           <details class="faq__item">
-            <summary>這個專案收費或者帶廣告嗎？</summary>
-            <div class="faq__answer"><p>不收費也不帶任何推廣。建置腳本只做解包、整合 Chrome++、注入、壓縮四件事，不改首頁、不預裝擴充、不夾帶任何私貨，原始碼遵循 MIT 授權條款並全部公開。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Windows SmartScreen 或 Defender 提示風險，還能用嗎？</summary>
-            <div class="faq__answer"><p>SmartScreen 的信譽是依檔案慢慢累積的，GitHub Release 上剛發佈的資源經常顯示「未知」。Defender 也可能因為 Chrome++ 注入 version.dll（一種 DLL 側載手法）而啟發式誤報。本專案的建置腳本、工作流程與完整日誌都在 GitHub 公開，壓縮檔由 GitHub Actions 產出並附帶 SHA256；介意的話可以依倉庫說明在本機自行建置。仍不放心就不要下載，這裡不強迫任何人使用。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>可以登入 Google / Microsoft 帳號並使用同步嗎？</summary>
-            <div class="faq__answer"><p>可以。使用者資料在可攜目錄的 Data 資料夾裡，書籤、密碼、擴充功能的同步行為和安裝版一致。注意：放在公用或共用電腦上的可攜設定目錄裡同樣含有這些憑證，請像對待其他敏感資料一樣保管整個資料夾。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>能放在 USB 隨身碟或拷到另一台電腦用嗎？</summary>
-            <div class="faq__answer"><p>可以。解壓縮到任何有寫入權限的位置（USB 隨身碟、外接硬碟、另一台電腦）即可，資料都在程式同級目錄。部分安全軟體可能攔截可移除式媒體上的可執行檔；若被攔，先把資料夾複製到本機磁碟再執行。</p></div>
+            <summary>收費或帶廣告嗎？</summary>
+            <div class="faq__answer"><p>都不。腳本只做解包、注入、壓縮，原始碼 MIT 公開。</p></div>
           </details>
         </div>
       </section>
@@ -303,7 +289,7 @@
       <div class="site-footer__inner">
         <div class="site-footer__about">
           <p class="site-footer__tagline">開源的 Chromium 系可攜版自動建置專案。瀏覽器版權歸各自廠商所有，建置腳本遵循 MIT 授權條款。</p>
-          <p class="footer__stamp">版本資訊更新於 2026-11-29</p>
+          <p class="footer__stamp">版本資料更新於 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
           <div>

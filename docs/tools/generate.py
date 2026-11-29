@@ -788,7 +788,6 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
     {indent(nav_html(site, locale, code, slug), 4).strip()}
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">{esc(content["home"]["eyebrow"])}</p>
         <h1>{esc(content["home"]["h1"])}</h1>
         <p class="hero__lede">{esc(content["home"]["lede"])}</p>
         <div class="hero__actions">
@@ -883,7 +882,6 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
     )
 
     downloads_note = content["pageChrome"]["downloadsNote"].format(repo=repo["name"])
-    eyebrow = content["pageChrome"]["eyebrow"].format(upstream=page["upstream"])
 
     return f"""<!doctype html>
 <html lang="{esc(locale["htmlLang"])}">
@@ -900,7 +898,6 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
       </nav>
 
       <section class="hero hero--page">
-        <p class="eyebrow">{esc(eyebrow)}</p>
         <h1>{esc(page["h1"])}</h1>
         <p class="hero__lede">{esc(page["lede"])}</p>
         <p class="hero__note">{esc(page["upstreamNote"])}</p>

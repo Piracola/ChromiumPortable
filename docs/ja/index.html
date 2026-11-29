@@ -668,50 +668,42 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "公式のインストーラー版と何が違いますか？",
+                "name": "インストール版と何が違いますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "エンジンも機能も同じで、どちらも公式パッケージ由来です。ポータブル版はインストールを省き、レジストリ書き込みやバックグラウンド更新も行いません。プロファイルとキャッシュはアプリ隣の Data / Cache に置かれ、フォルダーごと移動でき、削除すればクリーンに消えます。"
+                  "text": "エンジンも機能も同じで、どちらも公式インストーラーから作ります。ポータブル版はインストールしません。レジストリに書き込まず、バックグラウンドの更新サービスも登録しません。データとキャッシュはプログラムと同じ階層の Data、Cache にあります。フォルダーごと持ち出せて、削除すればアンインストールです。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "自動更新されますか？",
+                "name": "自動で更新されますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "されません。ポータブル版はシステム更新サービスを登録しません。本プロジェクトは GitHub Actions で公式チャネルを毎日確認し、新版があれば Releases に公開します。手動でダウンロードして上書きし、Data を残せばデータも残ります。"
+                  "text": "いいえ。リポジトリが毎日公式の新版を確認し、あれば新しいアーカイブを公開します。上書きするときに Data を残せば、データもそのまま残ります。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "ダウンロードが改ざんされていないか確認するには？",
+                "name": "データはどこにあり、別の PC にどう移せばいいですか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "各 Release 本文にファイル名・サイズ・SHA256 を記載しています。ダウンロード後に PowerShell で certutil -hashfile ファイル名.7z SHA256 を実行し、値を照合してください。ビルドログも Actions で公開しており、その実行が作ったアーカイブであることを確認できます。"
+                  "text": "ブラウザーのフォルダーと同じ階層の Data にあります（キャッシュは Cache）。フォルダーごと新しい PC にコピーすれば、ブックマーク、パスワード、拡張機能、ログイン状態もそのまま移ります。USB メモリーから直接起動もできます。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "データはどこにありますか？別 PC へ移すには？",
+                "name": "データの保存先を別のドライブにできますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "ブラウザーの隣の Data フォルダー（キャッシュは Cache）です。フォルダー全体をコピーすれば、ブックマーク・パスワード・拡張・ログイン状態もそのまま移ります。"
+                  "text": "できます。ブラウザーのフォルダーにある chrome++.ini の data_dir と cache_dir の 2 行を書き換え、再起動すると反映されます。このファイルは UTF-16 なので、メモ帳で編集したあとは「Unicode」で保存し直してください。別の形式で保存すると設定が読み込まれません。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "データの保存先を変更できますか？",
+                "name": "ウイルス対策や SmartScreen が警告を出したときは？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "できます。保存先はブラウザーフォルダー内の chrome++.ini が決めており、data_dir と cache_dir の 2 行を編集します（絶対パスでも %app% に相対階層を付けた指定でも可。%app% はブラウザー実行ファイルのあるフォルダーを指します）。保存してブラウザーを再起動すれば、新しい場所にフォルダーが自動的に作られます。注意点が 2 つあります。1 つ、このファイルは UTF-16 エンコードです。メモ帳などで保存し直すときは「Unicode」を選んでください。誤ったエンコードだと設定が読み込まれず、静かに無効になります。2 つ、既定のパスはもともとプログラムと一緒に移動するので、プログラムの外（たとえば空き容量の大きいドライブ）にデータを置きたいときだけ変更すれば十分です。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "ウイルス対策が検出しました。安全ですか？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Chrome++ は version.dll をブラウザーに注入（DLL サイドローディング）してポータブル化するため、ヒューリスティックで誤検知されることがあります。ビルドスクリプト・ワークフロー・ログは GitHub で公開、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルビルドも可能です。"
+                  "text": "Chrome++ は version.dll を注入してポータブル化するため（DLL サイドローディング）、一部のセキュリティソフトが誤検知することがあります。SmartScreen も新しいファイルには「不明」と表示することがあります。スクリプト、ワークフロー、ビルドログは GitHub で公開しており、アーカイブには SHA256 が付いています。気になる場合は自分でビルドしてください。"
                 }
               },
               {
@@ -719,47 +711,31 @@
                 "name": "32 ビットや Windows 7 に対応していますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "主要な製品は Windows x64 と ARM64（Windows on Arm）の両方を公開しています。360 极速浏览器 X は x64 のみで、32 ビット版はありません。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。"
+                  "text": "32 ビット版はありません。対応 OS は上流に従い、各社とも Windows 7 / 8.1 のサポートを終了しています。Windows 10 か 11 を使ってください。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "インストール済みブラウザーと併用できますか？",
+                "name": "インストール済みのブラウザーと同時に使えますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "できます。ポータブル版は独立したプロファイルディレクトリを使うため、インストール版と干渉せず同時に動かせます。"
+                  "text": "使えます。データはそれぞれ別です。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "有料ですか？広告は付きますか？",
+                "name": "アカウントにログインして同期できますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "どちらもありません。パイプラインは展開・Chrome++ 統合・注入・圧縮のみで、ホームページ変更も事前インストール拡張もプロモ同梱もしません。ソースは MIT ライセンスで完全に公開されています。"
+                  "text": "できます。同期の動作はインストール版と同じです。共用の PC に置いたポータブルのフォルダーにも認証情報が保存されるため、フォルダーごと機密データとして扱ってください。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "Windows SmartScreen や Defender が警告を出します。安全ですか？",
+                "name": "有料ですか、広告は入りますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "SmartScreen の評判はファイル単位で時間とともに蓄積されるため、GitHub Release 上の新しい資産はしばしば「不明」と表示されます。また Chrome++ は version.dll を注入する（DLL サイドローディング）ため、Defender のヒューリスティックに反応されることがあります。ビルドスクリプト・ワークフロー・完全なログはすべて GitHub で公開されており、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルでビルドできます。不安なら使わないでください。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Google や Microsoft にサインインして同期できますか？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "できます。プロファイルはポータブル版の Data フォルダーに置かれ、ブックマーク・パスワード・拡張機能の同期はインストール版と同じように動きます。共有 PC に置いたポータブルなプロファイルには認証情報も入るため、他の機密データと同じようにフォルダー全体を扱ってください。"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "USB メモリや別の PC でも動きますか？",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "動きます。書き込み可能な場所（USB メモリ、外付けディスク、別の PC）に解凍すれば、ユーザーデータはアプリの隣に残ります。リムーバブルメディア上の実行ファイルをブロックするセキュリティ製品もあります。その場合はフォルダーをローカルディスクにコピーしてから起動してください。"
+                  "text": "どちらもありません。スクリプトが行うのは展開、注入、圧縮だけで、ソースは MIT で公開しています。"
                 }
               }
             ]
@@ -798,33 +774,27 @@
     </header>
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">Windows x64 / ARM64 · インストール不要 · オープンソース自動ビルド</p>
         <h1>ポータブル版ブラウザーまとめ</h1>
-        <p class="hero__lede">展開してすぐ使えます。インストーラーもレジストリ書き込みもなし。プロファイルはアプリの隣に残ります。GitHub Actions が公式版を毎日再パッケージし、ログとチェックサムを公開しています。</p>
+        <p class="hero__lede">インストール不要で、レジストリにも書き込みません。データとキャッシュは自分のフォルダーに残ります。</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="#downloads">ダウンロードを見る</a>
           <a class="btn btn--soft btn--lg" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">ビルダーのソース</a>
         </div>
         <div class="stats">
           <div class="stat">
-            <span class="stat__value">21</span>
-            <span class="stat__label">ビルド対象</span>
-            <span class="stat__detail">8 ブラウザー · Stable / Beta / Dev</span>
+            <span class="stat__value">8</span>
+            <span class="stat__label">ブラウザー</span>
+            <span class="stat__detail">アーカイブは 21 個、ARM64 も含む</span>
           </div>
           <div class="stat">
             <span class="stat__value">毎日</span>
-            <span class="stat__label">上游を追跡</span>
-            <span class="stat__detail">公式が新版を出したら自動で再パッケージ</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value">SHA256</span>
-            <span class="stat__label">一貫した検証</span>
-            <span class="stat__detail">上游ハッシュを照合し、ダウンロードをバイト単位で検証</span>
+            <span class="stat__label">公式版を確認</span>
+            <span class="stat__detail">公式の公開当日にビルド</span>
           </div>
           <div class="stat">
             <span class="stat__value">実機</span>
-            <span class="stat__label">起動テスト</span>
-            <span class="stat__detail">公開前に実際に起動し、データが外に漏れないことを確認</span>
+            <span class="stat__label">起動して確認</span>
+            <span class="stat__detail">データが展開先に残るか確認</span>
           </div>
         </div>
       </section>
@@ -832,7 +802,7 @@
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>ダウンロード</h2>
-          <p>ブラウザー・チャンネル・アーキテクチャ（x64 / ARM64）を選んでください。すべてのアーカイブは GitHub Actions がビルドし、各リポジトリの Releases に直接公開されます。</p>
+          <p>ブラウザー・チャンネル・アーキテクチャーで絞り込めます。アーカイブは各リポジトリの Releases にあります。</p>
         </div>
         <div class="filters" role="group" aria-label="ブラウザーで絞り込む">
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
@@ -851,7 +821,7 @@
               <img class="build-group__icon" src="../assets/chrome.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Chrome</h3>
-                <p>ポータブル版 Google Chrome。Stable と Beta を同じ Release で提供。</p>
+                <p>Chrome の正式版を追跡。日常使い向け。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/chrome/">使い方</a>
             </header>
@@ -899,7 +869,7 @@
                     <tr>
                       <th scope="row" data-label="チャンネル">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">新機能を先行体験</span>
+                        <span class="dl-table__note">先行体験</span>
                       </th>
                       <td data-label="プラットフォーム">Windows x64</td>
                       <td data-label="バージョン" class="dl-table__mono">159.0.8154.33</td>
@@ -913,7 +883,7 @@
                     <tr>
                       <th scope="row" data-label="チャンネル">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">Arm で先行体験</span>
+                        <span class="dl-table__note">ARM64 で先行体験</span>
                       </th>
                       <td data-label="プラットフォーム">Windows ARM64</td>
                       <td data-label="バージョン" class="dl-table__mono">159.0.8154.33</td>
@@ -933,7 +903,7 @@
               <img class="build-group__icon" src="../assets/edge.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Edge</h3>
-                <p>ポータブル版 Microsoft Edge。Stable / Beta / Dev の 3 チャンネルを Microsoft 公式オフラインインストーラーからビルド。</p>
+                <p>Microsoft の公式オフラインインストーラーでビルド。垂直タブ、コレクションもそのまま。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/edge/">使い方</a>
             </header>
@@ -981,7 +951,7 @@
                     <tr>
                       <th scope="row" data-label="チャンネル">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">新機能を先行体験</span>
+                        <span class="dl-table__note">先行体験</span>
                       </th>
                       <td data-label="プラットフォーム">Windows x64</td>
                       <td data-label="バージョン" class="dl-table__mono">159.0.4402.13</td>
@@ -1043,7 +1013,7 @@
               <img class="build-group__icon" src="../assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Helium</h3>
-                <p>上游 Windows x64 の stable ビルドを追うポータブル版 Helium。</p>
+                <p>imputnet/helium の正式版。既定で広告とテレメトリを削除。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/helium/">使い方</a>
             </header>
@@ -1097,7 +1067,7 @@
               <img class="build-group__icon" src="../assets/brave.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Brave</h3>
-                <p>ポータブル版 Brave。公式 GitHub Release の zip をそのまま再パッケージ。</p>
+                <p>Shields による広告ブロックとトラッキング防止が既定で有効。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/brave/">使い方</a>
             </header>
@@ -1117,7 +1087,7 @@
                     <tr>
                       <th scope="row" data-label="チャンネル">
                         <span class="dl-table__channel">Stable</span>
-                        <span class="dl-table__note">広告ブロックが既定</span>
+                        <span class="dl-table__note">既定で広告をブロック</span>
                       </th>
                       <td data-label="プラットフォーム">Windows x64</td>
                       <td data-label="バージョン" class="dl-table__mono">1.100.59</td>
@@ -1151,7 +1121,7 @@
               <img class="build-group__icon" src="../assets/vivaldi.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Vivaldi</h3>
-                <p>ポータブル版 Vivaldi。公式サイトのダウンロード直リンクから取った公式インストーラーでビルド。</p>
+                <p>タブスタック、クイックコマンド、サイドバーはそのまま。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/vivaldi/">使い方</a>
             </header>
@@ -1205,7 +1175,7 @@
               <img class="build-group__icon" src="../assets/thorium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Thorium</h3>
-                <p>ポータブル版 Thorium。上游の Windows zip からビルド。</p>
+                <p>性能重視の Chromium フォーク。x64 は AVX2 ビルド。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/thorium/">使い方</a>
             </header>
@@ -1259,7 +1229,7 @@
               <img class="build-group__icon" src="../assets/opera.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Opera</h3>
-                <p>ポータブル版 Opera。公式オフラインインストーラーでビルド。</p>
+                <p>サイドバー、ワークスペース、内蔵 VPN はそのまま。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/opera/">使い方</a>
             </header>
@@ -1313,7 +1283,7 @@
               <img class="build-group__icon" src="../assets/cse360.png" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>360极速X</h3>
-                <p>ポータブル版 360 极速浏览器 X。バージョンは winget マニフェストで追跡。</p>
+                <p>デュアルコアブラウザー。IE 互換モードあり。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../ja/cse360/">使い方</a>
             </header>
@@ -1353,56 +1323,52 @@
 
       <section class="section" id="why">
         <div class="section__head">
-          <h2>このポータブル版が違う理由</h2>
-          <p>世の中の「グリーン版」の多くは出所が曖昧です。ここではすべての工程を自分で確認できます。</p>
+          <h2>入手元と検証</h2>
+          <p>ネット上の「グリーン版」は出所が分からないものが大半です。ここでは各工程を自分で確認できます。</p>
         </div>
         <div class="trust-grid">
           <article class="trust-card">
-            <h3>インストーラーは公式チャネルから</h3>
-            <p>Chrome は Google Omaha 更新 API、Edge は Microsoft の CDP、Brave / Helium / Thorium は上游 GitHub Releases、Vivaldi と Opera は公式ダウンロードサイト、360 极速浏览器 X は winget マニフェスト経由で取得。サードパーティのミラーはありません。</p>
+            <h3>インストーラーは公式から</h3>
+            <p>Chrome は Google の更新 API、Edge は Microsoft の API、Brave / Helium / Thorium は上流の GitHub Release、Vivaldi と Opera は公式ダウンロードサイト、360 極速 X は winget のマニフェストから取得します。第三者のミラーは経由しません。</p>
           </article>
           <article class="trust-card">
-            <h3>ハッシュが一致しないと停止</h3>
-            <p>上游の SHA256 を先に記録し、ダウンロード中に再計算、不一致ならビルドを中止します。疑わしいインストーラーがアーカイブに入ることはありません。</p>
+            <h3>ハッシュが合わないとパッケージしない</h3>
+            <p>ダウンロードしながら SHA256 を計算し、上流の値と一致しなければ中断します。</p>
           </article>
           <article class="trust-card">
-            <h3>注入結果を検証</h3>
-            <p>パッケージ後に PE インポートテーブルを解析し、Chrome++ の version.dll が相対パスで注入されたことを確認します。見た目だけで成功とはしません。</p>
+            <h3>注入結果も検証</h3>
+            <p>パッケージ後に PE インポートテーブルを解析し、version.dll が相対パスで注入されたことを確認します。</p>
           </article>
           <article class="trust-card">
-            <h3>公開前にスモークテスト</h3>
-            <p>完成アーカイブを展開し、ブラウザーを起動し、プロファイルが展開フォルダー内に作られることを確認します。ポータブル性は主張ではなく検証済みです。</p>
+            <h3>公開前に一度起動</h3>
+            <p>完成したアーカイブを展開して起動し、ユーザーデータが展開先に作られることを確認します。</p>
           </article>
           <article class="trust-card">
-            <h3>閉じた工程なし</h3>
-            <p>ビルドスクリプト・ワークフロー・完全なログはすべて GitHub に公開。アーカイブの SHA256 は Release 本文に記載され、自分で照合できます。</p>
-          </article>
-          <article class="trust-card">
-            <h3>何も余計なものを同梱しない</h3>
-            <p>展開・Chrome++ 統合・注入・圧縮のみ。ホームページ改ざんも事前インストール拡張もプロモーションもなし。ソースは行単位でレビューできます。</p>
+            <h3>ソースとログを公開</h3>
+            <p>ビルドスクリプト、ワークフロー、毎回のビルドログはすべて GitHub にあります。行うのは展開、注入、圧縮だけで、ホームページの変更も拡張機能の同梱もありません。</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>すぐに使える Chrome++ 機能</h2>
-          <p>Bush2021/chrome_plus を統合。以下は既定で有効で、chrome++.ini で調整・無効化できます。</p>
+          <h2>既定で有効な機能</h2>
+          <p>chrome++ によるもので、chrome++.ini で変更または無効にできます。</p>
         </div>
         <ul class="feature-list">
-          <li>プロファイルとキャッシュはアプリ隣の Data / Cache フォルダー</li>
-          <li>タブをダブルクリックで閉じる（最後のタブは残す）</li>
-          <li>タブバーにホイール操作でタブ切り替え</li>
-          <li>アドレスバーの文字列とブックマークを新しい前面タブで開く</li>
-          <li>Windows ログインパスワードなしで保存済みパスワードを表示</li>
-          <li>右クリックで閉じる・ボスキー・翻訳ショートカット・キー割り当て・起動/終了フック（既定オフ）</li>
+          <li>データとキャッシュはプログラムと同じ階層の Data、Cache フォルダー</li>
+          <li>タブをダブルクリックで閉じる。最後のタブは残る</li>
+          <li>タブバー上でホイールを回すとタブを切り替え</li>
+          <li>アドレスバーの内容とブックマークを新しい前面タブで開く</li>
+          <li>Windows のログインパスワードの入力なしで保存済みパスワードを表示</li>
+          <li>右クリックでタブを閉じる、ボスキー、キー割り当てなどの拡張機能（既定では無効）</li>
         </ul>
       </section>
 
       <section class="section" id="repos">
         <div class="section__head">
           <h2>プロジェクトリポジトリ</h2>
-          <p>ブラウザーごとに独立したリポジトリ。同じポータブルビルダーコアを共有します。</p>
+          <p>ブラウザーごとにリポジトリが分かれていて、ビルドの中核は共通です。</p>
         </div>
         <div class="repo-grid">
           <article class="repo-card">
@@ -1413,7 +1379,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Google Chrome。Stable と Beta を同じ Release で提供。</p>
+            <p class="repo-card__summary">Chrome の正式版を追跡。日常使い向け。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Chrome-Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1428,7 +1394,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Microsoft Edge。Stable / Beta / Dev の 3 チャンネルを Microsoft 公式オフラインインストーラーからビルド。</p>
+            <p class="repo-card__summary">Microsoft の公式オフラインインストーラーでビルド。垂直タブ、コレクションもそのまま。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1443,7 +1409,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">上游 Windows x64 の stable ビルドを追うポータブル版 Helium。</p>
+            <p class="repo-card__summary">imputnet/helium の正式版。既定で広告とテレメトリを削除。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Helium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1458,7 +1424,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Brave。公式 GitHub Release の zip をそのまま再パッケージ。</p>
+            <p class="repo-card__summary">Shields による広告ブロックとトラッキング防止が既定で有効。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Brave_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Brave_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1473,7 +1439,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Vivaldi。公式サイトのダウンロード直リンクから取った公式インストーラーでビルド。</p>
+            <p class="repo-card__summary">タブスタック、クイックコマンド、サイドバーはそのまま。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Vivaldi_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Vivaldi_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1488,7 +1454,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Thorium。上游の Windows zip からビルド。</p>
+            <p class="repo-card__summary">性能重視の Chromium フォーク。x64 は AVX2 ビルド。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Thorium_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Thorium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1503,7 +1469,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 Opera。公式オフラインインストーラーでビルド。</p>
+            <p class="repo-card__summary">サイドバー、ワークスペース、内蔵 VPN はそのまま。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Opera_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Opera_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1518,7 +1484,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">ポータブル版 360 极速浏览器 X。バージョンは winget マニフェストで追跡。</p>
+            <p class="repo-card__summary">デュアルコアブラウザー。IE 互換モードあり。</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/CSE360_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/CSE360_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1534,52 +1500,40 @@
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>公式のインストーラー版と何が違いますか？</summary>
-            <div class="faq__answer"><p>エンジンも機能も同じで、どちらも公式パッケージ由来です。ポータブル版はインストールを省き、レジストリ書き込みやバックグラウンド更新も行いません。プロファイルとキャッシュはアプリ隣の Data / Cache に置かれ、フォルダーごと移動でき、削除すればクリーンに消えます。</p></div>
+            <summary>インストール版と何が違いますか？</summary>
+            <div class="faq__answer"><p>エンジンも機能も同じで、どちらも公式インストーラーから作ります。ポータブル版はインストールしません。レジストリに書き込まず、バックグラウンドの更新サービスも登録しません。データとキャッシュはプログラムと同じ階層の Data、Cache にあります。フォルダーごと持ち出せて、削除すればアンインストールです。</p></div>
           </details>
           <details class="faq__item">
-            <summary>自動更新されますか？</summary>
-            <div class="faq__answer"><p>されません。ポータブル版はシステム更新サービスを登録しません。本プロジェクトは GitHub Actions で公式チャネルを毎日確認し、新版があれば Releases に公開します。手動でダウンロードして上書きし、Data を残せばデータも残ります。</p></div>
+            <summary>自動で更新されますか？</summary>
+            <div class="faq__answer"><p>いいえ。リポジトリが毎日公式の新版を確認し、あれば新しいアーカイブを公開します。上書きするときに Data を残せば、データもそのまま残ります。</p></div>
           </details>
           <details class="faq__item">
-            <summary>ダウンロードが改ざんされていないか確認するには？</summary>
-            <div class="faq__answer"><p>各 Release 本文にファイル名・サイズ・SHA256 を記載しています。ダウンロード後に PowerShell で certutil -hashfile ファイル名.7z SHA256 を実行し、値を照合してください。ビルドログも Actions で公開しており、その実行が作ったアーカイブであることを確認できます。</p></div>
+            <summary>データはどこにあり、別の PC にどう移せばいいですか？</summary>
+            <div class="faq__answer"><p>ブラウザーのフォルダーと同じ階層の Data にあります（キャッシュは Cache）。フォルダーごと新しい PC にコピーすれば、ブックマーク、パスワード、拡張機能、ログイン状態もそのまま移ります。USB メモリーから直接起動もできます。</p></div>
           </details>
           <details class="faq__item">
-            <summary>データはどこにありますか？別 PC へ移すには？</summary>
-            <div class="faq__answer"><p>ブラウザーの隣の Data フォルダー（キャッシュは Cache）です。フォルダー全体をコピーすれば、ブックマーク・パスワード・拡張・ログイン状態もそのまま移ります。</p></div>
+            <summary>データの保存先を別のドライブにできますか？</summary>
+            <div class="faq__answer"><p>できます。ブラウザーのフォルダーにある chrome++.ini の data_dir と cache_dir の 2 行を書き換え、再起動すると反映されます。このファイルは UTF-16 なので、メモ帳で編集したあとは「Unicode」で保存し直してください。別の形式で保存すると設定が読み込まれません。</p></div>
           </details>
           <details class="faq__item">
-            <summary>データの保存先を変更できますか？</summary>
-            <div class="faq__answer"><p>できます。保存先はブラウザーフォルダー内の chrome++.ini が決めており、data_dir と cache_dir の 2 行を編集します（絶対パスでも %app% に相対階層を付けた指定でも可。%app% はブラウザー実行ファイルのあるフォルダーを指します）。保存してブラウザーを再起動すれば、新しい場所にフォルダーが自動的に作られます。注意点が 2 つあります。1 つ、このファイルは UTF-16 エンコードです。メモ帳などで保存し直すときは「Unicode」を選んでください。誤ったエンコードだと設定が読み込まれず、静かに無効になります。2 つ、既定のパスはもともとプログラムと一緒に移動するので、プログラムの外（たとえば空き容量の大きいドライブ）にデータを置きたいときだけ変更すれば十分です。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>ウイルス対策が検出しました。安全ですか？</summary>
-            <div class="faq__answer"><p>Chrome++ は version.dll をブラウザーに注入（DLL サイドローディング）してポータブル化するため、ヒューリスティックで誤検知されることがあります。ビルドスクリプト・ワークフロー・ログは GitHub で公開、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルビルドも可能です。</p></div>
+            <summary>ウイルス対策や SmartScreen が警告を出したときは？</summary>
+            <div class="faq__answer"><p>Chrome++ は version.dll を注入してポータブル化するため（DLL サイドローディング）、一部のセキュリティソフトが誤検知することがあります。SmartScreen も新しいファイルには「不明」と表示することがあります。スクリプト、ワークフロー、ビルドログは GitHub で公開しており、アーカイブには SHA256 が付いています。気になる場合は自分でビルドしてください。</p></div>
           </details>
           <details class="faq__item">
             <summary>32 ビットや Windows 7 に対応していますか？</summary>
-            <div class="faq__answer"><p>主要な製品は Windows x64 と ARM64（Windows on Arm）の両方を公開しています。360 极速浏览器 X は x64 のみで、32 ビット版はありません。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。</p></div>
+            <div class="faq__answer"><p>32 ビット版はありません。対応 OS は上流に従い、各社とも Windows 7 / 8.1 のサポートを終了しています。Windows 10 か 11 を使ってください。</p></div>
           </details>
           <details class="faq__item">
-            <summary>インストール済みブラウザーと併用できますか？</summary>
-            <div class="faq__answer"><p>できます。ポータブル版は独立したプロファイルディレクトリを使うため、インストール版と干渉せず同時に動かせます。</p></div>
+            <summary>インストール済みのブラウザーと同時に使えますか？</summary>
+            <div class="faq__answer"><p>使えます。データはそれぞれ別です。</p></div>
           </details>
           <details class="faq__item">
-            <summary>有料ですか？広告は付きますか？</summary>
-            <div class="faq__answer"><p>どちらもありません。パイプラインは展開・Chrome++ 統合・注入・圧縮のみで、ホームページ変更も事前インストール拡張もプロモ同梱もしません。ソースは MIT ライセンスで完全に公開されています。</p></div>
+            <summary>アカウントにログインして同期できますか？</summary>
+            <div class="faq__answer"><p>できます。同期の動作はインストール版と同じです。共用の PC に置いたポータブルのフォルダーにも認証情報が保存されるため、フォルダーごと機密データとして扱ってください。</p></div>
           </details>
           <details class="faq__item">
-            <summary>Windows SmartScreen や Defender が警告を出します。安全ですか？</summary>
-            <div class="faq__answer"><p>SmartScreen の評判はファイル単位で時間とともに蓄積されるため、GitHub Release 上の新しい資産はしばしば「不明」と表示されます。また Chrome++ は version.dll を注入する（DLL サイドローディング）ため、Defender のヒューリスティックに反応されることがあります。ビルドスクリプト・ワークフロー・完全なログはすべて GitHub で公開されており、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルでビルドできます。不安なら使わないでください。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Google や Microsoft にサインインして同期できますか？</summary>
-            <div class="faq__answer"><p>できます。プロファイルはポータブル版の Data フォルダーに置かれ、ブックマーク・パスワード・拡張機能の同期はインストール版と同じように動きます。共有 PC に置いたポータブルなプロファイルには認証情報も入るため、他の機密データと同じようにフォルダー全体を扱ってください。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>USB メモリや別の PC でも動きますか？</summary>
-            <div class="faq__answer"><p>動きます。書き込み可能な場所（USB メモリ、外付けディスク、別の PC）に解凍すれば、ユーザーデータはアプリの隣に残ります。リムーバブルメディア上の実行ファイルをブロックするセキュリティ製品もあります。その場合はフォルダーをローカルディスクにコピーしてから起動してください。</p></div>
+            <summary>有料ですか、広告は入りますか？</summary>
+            <div class="faq__answer"><p>どちらもありません。スクリプトが行うのは展開、注入、圧縮だけで、ソースは MIT で公開しています。</p></div>
           </details>
         </div>
       </section>
@@ -1587,7 +1541,7 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <div class="site-footer__about">
-          <p class="site-footer__tagline">Chromium 系ブラウザーのオープンソース自動ポータブルビルド。ブラウザー本体の権利は各ベンダーにあり、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
           <p class="footer__stamp">バージョン情報の更新日 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
@@ -1605,10 +1559,10 @@
             </ul>
           </div>
           <div>
-            <h2>上游とクレジット</h2>
+            <h2>上流とクレジット</h2>
             <ul class="site-footer__credits">
               <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
-              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
               <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
             </ul>
           </div>

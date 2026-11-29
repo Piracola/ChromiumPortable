@@ -668,10 +668,10 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "How is this different from the official installer?",
+                "name": "How is this different from the installed version?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Same engine and features — both come from official packages. Portable builds skip installation: no registry writes, no background updater. Profile and cache live in Data and Cache next to the app. Move the folder freely, or delete it to uninstall cleanly."
+                  "text": "Same engine and features, both come from the official package. The difference is that the portable build never installs: no registry writes, no background update service, and profile and cache live in Data and Cache next to the app. Copy the whole folder anywhere, or delete it to uninstall."
                 }
               },
               {
@@ -679,39 +679,31 @@
                 "name": "Does it auto-update?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Portable builds don’t register a system updater. This project checks official channels daily with GitHub Actions and publishes new archives to Releases. Download and overwrite manually; keep the Data folder to preserve everything."
+                  "text": "No. The repo checks for a new official release every day and publishes a new archive when there is one. Keep the Data folder when you overwrite and your data is all still there."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How do I verify a download wasn’t tampered with?",
+                "name": "Where is my data, and how do I move it to another PC?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Each Release body lists filename, size, and SHA256. After download, run certutil -hashfile yourfile.7z SHA256 in PowerShell and compare. Full build logs are public in Actions so you can match the archive to the run that produced it."
+                  "text": "In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new PC: bookmarks, passwords, extensions, and sign-ins are all in it, and it runs straight off a USB stick."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Where is my data, and how do I migrate PCs?",
+                "name": "Can I put the data folder on another drive?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new machine — bookmarks, passwords, extensions, and logins come along."
+                  "text": "Yes. Edit the data_dir and cache_dir lines in chrome++.ini inside the browser folder, then restart. The file is UTF-16, so if you re-save it from Notepad pick Unicode or the change is silently ignored."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can I move the data folder somewhere else?",
+                "name": "Antivirus or SmartScreen flags the archive. What now?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. The location is set by chrome++.ini inside the browser folder — edit the data_dir and cache_dir lines. Both an absolute path and %app% with relative levels work, where %app% is the folder holding the browser executable. Save and restart the browser; the folders are created at the new location. Two caveats: the file is UTF-16 encoded, so if you re-save it from Notepad pick Unicode or the config is silently ignored; and the default path already follows the program around, so you only need to change this to put data outside the program folder (on a larger partition, for example)."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Antivirus flags the file. What now?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Chrome++ implements portability by injecting version.dll into the browser process (DLL side-loading). Some security tools heuristically flag that. Build scripts, workflows, and logs are public on GitHub; archives come from GitHub Actions with SHA256. You can also build locally from the repo if you prefer."
+                  "text": "Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally."
                 }
               },
               {
@@ -719,7 +711,7 @@
                 "name": "Is 32-bit or Windows 7 supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Most products ship both Windows x64 and ARM64 (Windows on Arm) builds; 360 Chrome X is x64 only, and no 32-bit builds are published. System requirements follow the upstream browsers, which have dropped Windows 7 / 8.1 — use Windows 10 or 11."
+                  "text": "There are no 32-bit builds. System requirements follow upstream, and every one of them has dropped Windows 7 / 8.1. Use Windows 10 or 11."
                 }
               },
               {
@@ -727,39 +719,23 @@
                 "name": "Can I run it next to an installed browser?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Portable builds use an isolated profile directory and can run side by side with an installed copy."
+                  "text": "Yes. Each keeps its own data."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Is this paid or ad-supported?",
+                "name": "Can I sign in and sync?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Neither. The pipeline only unpacks, integrates Chrome++, injects, and compresses — no homepage changes, no preinstalled extensions, no bundled promo. Source is MIT-licensed and fully public."
+                  "text": "Yes, sync works the same as the installed version. A portable folder on a shared PC still holds those credentials, so treat the whole folder as sensitive data."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Windows SmartScreen or Defender flags the download. Is it safe?",
+                "name": "Is it paid, or ad-supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "SmartScreen reputation is built per-file over time; brand-new GitHub Release assets often look unknown. Defender may also heuristically flag Chrome++ because it injects version.dll (a side-loading technique). The build scripts, workflows, and full logs are public on GitHub, archives ship from GitHub Actions with SHA256, and you can build locally from source if you prefer. If you still prefer not to run it, skip the download — nothing here is forced."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I sign in to Google or Microsoft and use sync?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Profile data lives in the portable Data folder, so bookmarks, passwords, and extensions sync the same way as an installed browser. Remember that a portable profile on a shared or public PC still contains those credentials — treat the folder like any other sensitive data."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does it run from a USB drive or another PC?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Extract the archive anywhere with write access (USB stick, external disk, another computer). User data stays next to the app. Some security software may still block execution from removable media; if that happens, copy the folder to a local disk first."
+                  "text": "Neither. The scripts only unpack, inject, and compress, and the source is public under MIT."
                 }
               }
             ]
@@ -798,33 +774,27 @@
     </header>
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">Windows x64 / ARM64 · No install · Open-source automated builds</p>
         <h1>Portable Browser Builds</h1>
-        <p class="hero__lede">Unzip and run. No installer, no registry writes — your profile stays next to the app. Rebuilt daily from official packages via GitHub Actions, with public logs and checksums.</p>
+        <p class="hero__lede">No install, no registry writes, and profile and cache stay in their own folder.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="#downloads">View downloads</a>
           <a class="btn btn--soft btn--lg" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Builder source</a>
         </div>
         <div class="stats">
           <div class="stat">
-            <span class="stat__value">21</span>
-            <span class="stat__label">Build targets</span>
-            <span class="stat__detail">8 browsers · Stable / Beta / Dev</span>
+            <span class="stat__value">8</span>
+            <span class="stat__label">Browsers</span>
+            <span class="stat__detail">21 archives in total, ARM64 included</span>
           </div>
           <div class="stat">
             <span class="stat__value">Daily</span>
-            <span class="stat__label">Tracks upstream</span>
-            <span class="stat__detail">Repackaged as soon as official builds ship</span>
+            <span class="stat__label">Upstream checks</span>
+            <span class="stat__detail">Repackaged the day upstream ships</span>
           </div>
           <div class="stat">
-            <span class="stat__value">SHA256</span>
-            <span class="stat__label">End-to-end checks</span>
-            <span class="stat__detail">Upstream hashes cross-checked, downloads verified byte by byte</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value">Smoke</span>
-            <span class="stat__label">Launch test</span>
-            <span class="stat__detail">Real browser start before publish confirms data stays in the folder</span>
+            <span class="stat__value">Real launch</span>
+            <span class="stat__label">Startup test</span>
+            <span class="stat__detail">Confirms data lands in the unzipped folder</span>
           </div>
         </div>
       </section>
@@ -832,7 +802,7 @@
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>Downloads</h2>
-          <p>Pick a browser, channel and architecture (x64 or ARM64). Every archive is built by GitHub Actions and published straight to that browser’s Releases page.</p>
+          <p>Pick a browser, channel, and architecture. Every archive is in that browser’s Releases.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter by browser">
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -851,7 +821,7 @@
               <img class="build-group__icon" src="../assets/chrome.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Chrome</h3>
-                <p>Portable Google Chrome. Stable and Beta channels ship in the same Release.</p>
+                <p>Follows Chrome Stable, fine for daily use.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/chrome/">How to use</a>
             </header>
@@ -899,7 +869,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">Try features early</span>
+                        <span class="dl-table__note">Early access</span>
                       </th>
                       <td data-label="Platform">Windows x64</td>
                       <td data-label="Version" class="dl-table__mono">159.0.8154.33</td>
@@ -913,7 +883,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">Early access on Arm</span>
+                        <span class="dl-table__note">ARM64 early access</span>
                       </th>
                       <td data-label="Platform">Windows ARM64</td>
                       <td data-label="Version" class="dl-table__mono">159.0.8154.33</td>
@@ -933,7 +903,7 @@
               <img class="build-group__icon" src="../assets/edge.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Edge</h3>
-                <p>Portable Microsoft Edge on the Stable, Beta, and Dev channels, built from Microsoft’s official offline installers.</p>
+                <p>Built from Microsoft’s offline installer; vertical tabs and Collections are there.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/edge/">How to use</a>
             </header>
@@ -981,7 +951,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Beta</span>
-                        <span class="dl-table__note">Try new versions early</span>
+                        <span class="dl-table__note">Early access</span>
                       </th>
                       <td data-label="Platform">Windows x64</td>
                       <td data-label="Version" class="dl-table__mono">159.0.4402.13</td>
@@ -1043,7 +1013,7 @@
               <img class="build-group__icon" src="../assets/helium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Helium</h3>
-                <p>Portable Helium tracking upstream Windows x64 stable builds.</p>
+                <p>imputnet/helium stable, with ads and telemetry off by default.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/helium/">How to use</a>
             </header>
@@ -1063,7 +1033,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Stable</span>
-                        <span class="dl-table__note">Ad-blocked, de-Googled</span>
+                        <span class="dl-table__note">No ads, no telemetry</span>
                       </th>
                       <td data-label="Platform">Windows x64</td>
                       <td data-label="Version" class="dl-table__mono">0.22.5.1</td>
@@ -1077,7 +1047,7 @@
                     <tr>
                       <th scope="row" data-label="Channel">
                         <span class="dl-table__channel">Stable</span>
-                        <span class="dl-table__note">Ad-blocked on Arm</span>
+                        <span class="dl-table__note">ARM64, no ads, no telemetry</span>
                       </th>
                       <td data-label="Platform">Windows ARM64</td>
                       <td data-label="Version" class="dl-table__mono">0.22.5.1</td>
@@ -1097,7 +1067,7 @@
               <img class="build-group__icon" src="../assets/brave.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Brave</h3>
-                <p>Portable Brave, repacked straight from the zip on the official GitHub Release.</p>
+                <p>Shields ad and tracker blocking are on by default.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/brave/">How to use</a>
             </header>
@@ -1151,7 +1121,7 @@
               <img class="build-group__icon" src="../assets/vivaldi.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Vivaldi</h3>
-                <p>Portable Vivaldi, built from the official installer behind Vivaldi’s own download link.</p>
+                <p>Tab stacks, Quick Commands, and the side panel are all kept.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/vivaldi/">How to use</a>
             </header>
@@ -1205,7 +1175,7 @@
               <img class="build-group__icon" src="../assets/thorium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Thorium</h3>
-                <p>Portable Thorium, based on the upstream Windows zip.</p>
+                <p>A Chromium fork built for speed; the x64 build uses AVX2.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/thorium/">How to use</a>
             </header>
@@ -1259,7 +1229,7 @@
               <img class="build-group__icon" src="../assets/opera.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Opera</h3>
-                <p>Portable Opera, built from the official offline installer.</p>
+                <p>Sidebar, Workspaces, and the built-in VPN are all there.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/opera/">How to use</a>
             </header>
@@ -1313,7 +1283,7 @@
               <img class="build-group__icon" src="../assets/cse360.png" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>360极速X</h3>
-                <p>Portable 360 极速浏览器 X, with versions tracked through the winget manifest.</p>
+                <p>A dual-engine browser with IE compatibility mode.</p>
               </div>
               <a class="btn btn--soft btn--sm" href="../en/cse360/">How to use</a>
             </header>
@@ -1353,56 +1323,52 @@
 
       <section class="section" id="why">
         <div class="section__head">
-          <h2>Why this portable set is different</h2>
-          <p>Most “green editions” online have unclear provenance. Here, every step is something you can re-check yourself.</p>
+          <h2>Sources and checks</h2>
+          <p>Most green editions online have unclear provenance. Every step here is one you can re-check yourself.</p>
         </div>
         <div class="trust-grid">
           <article class="trust-card">
-            <h3>Installers come straight from official channels</h3>
-            <p>Chrome uses Google’s Omaha update API, Edge uses Microsoft’s CDP feed, Brave / Helium / Thorium ship via upstream GitHub Releases, Vivaldi and Opera come from their official download hosts, and 360 Chrome X follows a winget manifest — no third-party mirrors.</p>
+            <h3>Installers come from the official source</h3>
+            <p>Chrome uses Google’s update API, Edge uses Microsoft’s, Brave / Helium / Thorium come from upstream GitHub Releases, Vivaldi and Opera from their official download hosts, 360 Chrome X through the winget manifest. No third-party mirrors.</p>
           </article>
           <article class="trust-card">
-            <h3>Build stops if hashes don’t match</h3>
-            <p>The upstream SHA256 is recorded first, recomputed while downloading, and the build aborts on mismatch. A doubtful installer never enters the archive.</p>
+            <h3>No match, no build</h3>
+            <p>The SHA256 is computed while downloading, and the build stops if it differs from the upstream value.</p>
           </article>
           <article class="trust-card">
-            <h3>Injection is verified, not assumed</h3>
-            <p>After packaging we parse the PE import table and assert Chrome++’s version.dll is injected as a relative import — not merely “looks successful”.</p>
+            <h3>Injection is verified</h3>
+            <p>After packaging, the PE import table is parsed to confirm version.dll was injected as a relative import.</p>
           </article>
           <article class="trust-card">
-            <h3>Portable mode is smoke-tested</h3>
-            <p>We extract the final archive, launch the browser, and confirm the profile lands inside the unpacked folder. Portability is proven, not claimed.</p>
+            <h3>One launch before release</h3>
+            <p>The finished archive is unpacked and the browser started, to confirm the profile lands in the extraction folder.</p>
           </article>
           <article class="trust-card">
-            <h3>No closed steps</h3>
-            <p>Build scripts, workflows, and full logs live on GitHub. Archive SHA256 values appear in each Release body for independent comparison.</p>
-          </article>
-          <article class="trust-card">
-            <h3>Nothing extra is bundled</h3>
-            <p>Only unpack, integrate Chrome++, inject, compress. No homepage hijack, no preinstalled extensions, no promo payload. Source is line-reviewable.</p>
+            <h3>Source and logs are public</h3>
+            <p>Build scripts, workflows, and every build log are on GitHub. It only unpacks, injects, and compresses — no homepage changes, no extensions installed.</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>Chrome++ extras out of the box</h2>
-          <p>Powered by Bush2021/chrome_plus. These are enabled by default and can be tuned or turned off in chrome++.ini.</p>
+          <h2>Extras on by default</h2>
+          <p>Provided by Chrome++, and each one can be changed or turned off in chrome++.ini.</p>
         </div>
         <ul class="feature-list">
-          <li>Profile and cache live in Data and Cache folders next to the app</li>
+          <li>Profile and cache in the Data and Cache folders next to the app</li>
           <li>Double-click a tab to close it, keeping the last tab open</li>
           <li>Scroll the tab bar while hovering to switch tabs</li>
           <li>Address-bar text and bookmarks open in a new foreground tab</li>
           <li>View saved passwords without typing your Windows login password</li>
-          <li>Right-click close, boss key, translate hotkeys, key mapping, launch/exit hooks (off by default)</li>
+          <li>Right-click close, boss key, hotkey remapping, and other extras (off by default)</li>
         </ul>
       </section>
 
       <section class="section" id="repos">
         <div class="section__head">
           <h2>Project repositories</h2>
-          <p>One repo per browser, all sharing the same portable builder core.</p>
+          <p>One repo per browser, all sharing the same builder core.</p>
         </div>
         <div class="repo-grid">
           <article class="repo-card">
@@ -1413,7 +1379,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Google Chrome. Stable and Beta channels ship in the same Release.</p>
+            <p class="repo-card__summary">Follows Chrome Stable, fine for daily use.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Chrome-Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Chrome-Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1428,7 +1394,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Microsoft Edge on the Stable, Beta, and Dev channels, built from Microsoft’s official offline installers.</p>
+            <p class="repo-card__summary">Built from Microsoft’s offline installer; vertical tabs and Collections are there.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Edge_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Edge_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1443,7 +1409,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Helium tracking upstream Windows x64 stable builds.</p>
+            <p class="repo-card__summary">imputnet/helium stable, with ads and telemetry off by default.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Helium_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Helium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1458,7 +1424,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Brave, repacked straight from the zip on the official GitHub Release.</p>
+            <p class="repo-card__summary">Shields ad and tracker blocking are on by default.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Brave_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Brave_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1473,7 +1439,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Vivaldi, built from the official installer behind Vivaldi’s own download link.</p>
+            <p class="repo-card__summary">Tab stacks, Quick Commands, and the side panel are all kept.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Vivaldi_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Vivaldi_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1488,7 +1454,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Thorium, based on the upstream Windows zip.</p>
+            <p class="repo-card__summary">A Chromium fork built for speed; the x64 build uses AVX2.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Thorium_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Thorium_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1503,7 +1469,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable Opera, built from the official offline installer.</p>
+            <p class="repo-card__summary">Sidebar, Workspaces, and the built-in VPN are all there.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/Opera_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/Opera_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1518,7 +1484,7 @@
                 <p>Piracola</p>
               </div>
             </div>
-            <p class="repo-card__summary">Portable 360 极速浏览器 X, with versions tracked through the winget manifest.</p>
+            <p class="repo-card__summary">A dual-engine browser with IE compatibility mode.</p>
             <div class="repo-card__links">
               <a href="https://github.com/Piracola/CSE360_Portable" target="_blank" rel="noopener">Repo</a>
               <a href="https://github.com/Piracola/CSE360_Portable/releases/latest" target="_blank" rel="noopener">Releases</a>
@@ -1534,52 +1500,40 @@
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>How is this different from the official installer?</summary>
-            <div class="faq__answer"><p>Same engine and features — both come from official packages. Portable builds skip installation: no registry writes, no background updater. Profile and cache live in Data and Cache next to the app. Move the folder freely, or delete it to uninstall cleanly.</p></div>
+            <summary>How is this different from the installed version?</summary>
+            <div class="faq__answer"><p>Same engine and features, both come from the official package. The difference is that the portable build never installs: no registry writes, no background update service, and profile and cache live in Data and Cache next to the app. Copy the whole folder anywhere, or delete it to uninstall.</p></div>
           </details>
           <details class="faq__item">
             <summary>Does it auto-update?</summary>
-            <div class="faq__answer"><p>No. Portable builds don’t register a system updater. This project checks official channels daily with GitHub Actions and publishes new archives to Releases. Download and overwrite manually; keep the Data folder to preserve everything.</p></div>
+            <div class="faq__answer"><p>No. The repo checks for a new official release every day and publishes a new archive when there is one. Keep the Data folder when you overwrite and your data is all still there.</p></div>
           </details>
           <details class="faq__item">
-            <summary>How do I verify a download wasn’t tampered with?</summary>
-            <div class="faq__answer"><p>Each Release body lists filename, size, and SHA256. After download, run certutil -hashfile yourfile.7z SHA256 in PowerShell and compare. Full build logs are public in Actions so you can match the archive to the run that produced it.</p></div>
+            <summary>Where is my data, and how do I move it to another PC?</summary>
+            <div class="faq__answer"><p>In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new PC: bookmarks, passwords, extensions, and sign-ins are all in it, and it runs straight off a USB stick.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Where is my data, and how do I migrate PCs?</summary>
-            <div class="faq__answer"><p>In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new machine — bookmarks, passwords, extensions, and logins come along.</p></div>
+            <summary>Can I put the data folder on another drive?</summary>
+            <div class="faq__answer"><p>Yes. Edit the data_dir and cache_dir lines in chrome++.ini inside the browser folder, then restart. The file is UTF-16, so if you re-save it from Notepad pick Unicode or the change is silently ignored.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Can I move the data folder somewhere else?</summary>
-            <div class="faq__answer"><p>Yes. The location is set by chrome++.ini inside the browser folder — edit the data_dir and cache_dir lines. Both an absolute path and %app% with relative levels work, where %app% is the folder holding the browser executable. Save and restart the browser; the folders are created at the new location. Two caveats: the file is UTF-16 encoded, so if you re-save it from Notepad pick Unicode or the config is silently ignored; and the default path already follows the program around, so you only need to change this to put data outside the program folder (on a larger partition, for example).</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Antivirus flags the file. What now?</summary>
-            <div class="faq__answer"><p>Chrome++ implements portability by injecting version.dll into the browser process (DLL side-loading). Some security tools heuristically flag that. Build scripts, workflows, and logs are public on GitHub; archives come from GitHub Actions with SHA256. You can also build locally from the repo if you prefer.</p></div>
+            <summary>Antivirus or SmartScreen flags the archive. What now?</summary>
+            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>
-            <div class="faq__answer"><p>Most products ship both Windows x64 and ARM64 (Windows on Arm) builds; 360 Chrome X is x64 only, and no 32-bit builds are published. System requirements follow the upstream browsers, which have dropped Windows 7 / 8.1 — use Windows 10 or 11.</p></div>
+            <div class="faq__answer"><p>There are no 32-bit builds. System requirements follow upstream, and every one of them has dropped Windows 7 / 8.1. Use Windows 10 or 11.</p></div>
           </details>
           <details class="faq__item">
             <summary>Can I run it next to an installed browser?</summary>
-            <div class="faq__answer"><p>Yes. Portable builds use an isolated profile directory and can run side by side with an installed copy.</p></div>
+            <div class="faq__answer"><p>Yes. Each keeps its own data.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Is this paid or ad-supported?</summary>
-            <div class="faq__answer"><p>Neither. The pipeline only unpacks, integrates Chrome++, injects, and compresses — no homepage changes, no preinstalled extensions, no bundled promo. Source is MIT-licensed and fully public.</p></div>
+            <summary>Can I sign in and sync?</summary>
+            <div class="faq__answer"><p>Yes, sync works the same as the installed version. A portable folder on a shared PC still holds those credentials, so treat the whole folder as sensitive data.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Windows SmartScreen or Defender flags the download. Is it safe?</summary>
-            <div class="faq__answer"><p>SmartScreen reputation is built per-file over time; brand-new GitHub Release assets often look unknown. Defender may also heuristically flag Chrome++ because it injects version.dll (a side-loading technique). The build scripts, workflows, and full logs are public on GitHub, archives ship from GitHub Actions with SHA256, and you can build locally from source if you prefer. If you still prefer not to run it, skip the download — nothing here is forced.</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Can I sign in to Google or Microsoft and use sync?</summary>
-            <div class="faq__answer"><p>Yes. Profile data lives in the portable Data folder, so bookmarks, passwords, and extensions sync the same way as an installed browser. Remember that a portable profile on a shared or public PC still contains those credentials — treat the folder like any other sensitive data.</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Does it run from a USB drive or another PC?</summary>
-            <div class="faq__answer"><p>Yes. Extract the archive anywhere with write access (USB stick, external disk, another computer). User data stays next to the app. Some security software may still block execution from removable media; if that happens, copy the folder to a local disk first.</p></div>
+            <summary>Is it paid, or ad-supported?</summary>
+            <div class="faq__answer"><p>Neither. The scripts only unpack, inject, and compress, and the source is public under MIT.</p></div>
           </details>
         </div>
       </section>
@@ -1587,8 +1541,8 @@
     <footer class="site-footer">
       <div class="site-footer__inner">
         <div class="site-footer__about">
-          <p class="site-footer__tagline">Open-source automated portable builds of Chromium-family browsers. Browser binaries belong to their vendors; build scripts are MIT licensed.</p>
-          <p class="footer__stamp">Version info updated 2026-11-29</p>
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="footer__stamp">Version data updated 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
           <div>

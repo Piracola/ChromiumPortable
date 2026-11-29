@@ -494,7 +494,7 @@
         "repoLink": "仓库",
         "browsers": "浏览器",
         "upstreamCredits": "上游与致谢",
-        "footerStamp": "版本信息更新于 {date}",
+        "footerStamp": "版本数据更新于 {date}",
         "assetHintSuffix": "版本号_日期.",
         "channel": "渠道"
       },
@@ -504,102 +504,92 @@
       "home": {
         "title": "8 个浏览器便携版下载 — Chrome / Edge / Brave / Vivaldi / Opera · 免安装每日构建",
         "description": "开源可复现的 Chromium 系便携版：Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X 的 Windows x64 / ARM64 免安装版本。集成 Chrome++，每日跟随官方版本自动构建，SHA256 校验并实机验证便携性。",
-        "eyebrow": "Windows x64 / ARM64 · 免安装 · 开源自动构建",
         "h1": "浏览器便携版合集",
-        "lede": "免安装、不写注册表、数据留在自己的文件夹里。由 GitHub Actions 每日跟随官方版本自动构建，构建过程与校验日志全部公开可查。",
+        "lede": "免安装、不写注册表，用户数据和缓存在自己的文件夹里。",
         "stats": [
           {
-            "value": "21",
-            "label": "构建目标",
-            "detail": "8 个浏览器 · Stable / Beta / Dev"
+            "value": "8",
+            "label": "个浏览器",
+            "detail": "共 21 个压缩包，含 ARM64"
           },
           {
             "value": "每日",
-            "label": "自动跟随上游",
-            "detail": "官方一发新版即自动打包"
-          },
-          {
-            "value": "SHA256",
-            "label": "全流程校验",
-            "detail": "核对上游哈希，逐字节校验下载"
+            "label": "检查上游",
+            "detail": "官方发版当天出包"
           },
           {
             "value": "实机",
             "label": "启动验证",
-            "detail": "发布前真实启动，确认数据不外泄"
+            "detail": "确认数据落在解压目录"
           }
         ]
       },
       "downloads": {
         "heading": "下载",
-        "description": "选择浏览器、渠道与架构（x64 或 ARM64）。所有压缩包由 GitHub Actions 自动构建并直接发布到对应仓库的 Releases。"
+        "description": "选浏览器、渠道和架构，压缩包都在对应仓库的 Releases 里。"
       },
       "trust": {
-        "heading": "为什么值得用这一份",
-        "description": "网上的「绿色版」大多来路不明。这个项目的每一步都能被你自己复核。",
+        "heading": "来源与校验",
+        "description": "网上的绿色版大多来路不明，这里的每一步你都能自己复核。",
         "items": [
           {
-            "title": "安装包直接来自官方",
-            "body": "Chrome 走 Google Omaha 更新 API，Edge 走微软 CDP 接口，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi 与 Opera 取官方下载站直链，360 极速 X 经 winget 清单跟进，没有第三方中转下载。"
+            "title": "安装包来自官方",
+            "body": "Chrome 走 Google 更新接口，Edge 走微软接口，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi、Opera 取官方下载站，360 极速 X 经 winget 清单。没有第三方中转。"
           },
           {
-            "title": "哈希对得上才继续",
-            "body": "上游给出的 SHA256 会先被记录，下载时边下边算，对不上立刻中止构建，绝不会把一个来路可疑的安装包打进压缩包。"
+            "title": "哈希对不上就不打包",
+            "body": "下载时边下边算 SHA256，和上游给的值不一致就中止。"
           },
           {
-            "title": "注入结果会被验证",
-            "body": "打包完成后会解析 PE 导入表，确认 Chrome++ 的 version.dll 真的以相对路径注入成功，而不是「看起来成功了」。"
+            "title": "注入结果有验证",
+            "body": "打包后解析 PE 导入表，确认 version.dll 真的以相对路径注入成功。"
           },
           {
-            "title": "发布前真的跑一遍",
-            "body": "解压成品压缩包、启动浏览器、确认用户数据目录确实落在解压目录内——便携性是被验证过的，不是声称的。"
+            "title": "发布前启动一次",
+            "body": "解压成品启动浏览器，确认用户数据目录落在解压目录里。"
           },
           {
-            "title": "没有闭源环节",
-            "body": "构建脚本、工作流、每一次构建的完整日志都在 GitHub 上公开，压缩包的 SHA256 写在 Release 正文里，可自行比对。"
-          },
-          {
-            "title": "不夹带任何东西",
-            "body": "只做解包、集成 Chrome++、注入、压缩四件事。不改主页、不装扩展、不加推广，源码可逐行核对。"
+            "title": "源码和日志都公开",
+            "body": "构建脚本、工作流、每次构建的日志都在 GitHub 上。只做解包、注入、压缩，不改主页、不装扩展。"
           }
         ]
       },
       "features": {
-        "heading": "开箱即用的增强",
-        "description": "集成 Bush2021/chrome_plus，以下功能默认启用，都可以在 chrome++.ini 里改或关掉。",
+        "heading": "默认开启的增强",
+        "description": "由 chrome++ 提供，都能在 chrome++.ini 里改或关掉。",
         "items": [
-          "用户数据与缓存存放在程序同级的 Data、Cache 文件夹",
-          "双击关闭标签页，并保留最后一个标签页",
+          "数据与缓存在程序同级的 Data、Cache 文件夹",
+          "双击关闭标签页，保留最后一个标签页",
           "悬停标签栏时用滚轮切换标签页",
-          "地址栏内容与书签在新建前台标签页中打开",
+          "地址栏内容与书签在新建前台标签页打开",
           "免验证系统登录密码即可查看已保存的密码",
-          "右键关闭标签、老板键、翻译快捷键、按键映射、启动与退出钩子等扩展能力（默认未启用）"
+          "右键关标签、老板键、快捷键映射等扩展能力（默认未启用）"
         ]
       },
       "repos": {
         "chrome": {
-          "summary": "Google Chrome 便携版，同一个 Release 下同时维护 Stable 与 Beta 两个渠道。"
+          "summary": "跟随 Chrome 正式版，适合日常用。"
         },
         "edge": {
-          "summary": "Microsoft Edge 便携版，Stable / Beta / Dev 三个渠道，使用微软官方离线安装包构建。"
+          "summary": "用微软官方离线包构建，垂直标签、集锦都在。"
         },
         "helium": {
-          "summary": "Helium 便携版，跟踪上游 Windows x64 正式版构建。"
+          "summary": "imputnet/helium 正式版，默认去广告、去遥测。"
         },
         "brave": {
-          "summary": "Brave 便携版，直接取官方 GitHub Release 的 zip 重打包。"
+          "summary": "Shields 广告拦截与跟踪保护默认开启。"
         },
         "vivaldi": {
-          "summary": "Vivaldi 便携版，用官网下载直链的官方安装包构建。"
+          "summary": "标签堆叠、快捷命令、侧边栏都保留。"
         },
         "thorium": {
-          "summary": "Thorium 便携版，基于上游 Windows zip 构建。"
+          "summary": "面向性能的 Chromium 分支，x64 是 AVX2 构建。"
         },
         "opera": {
-          "summary": "Opera 便携版，用官方离线安装包构建。"
+          "summary": "侧边栏、工作区、内置 VPN 都在。"
         },
         "cse360": {
-          "summary": "360 极速浏览器 X 便携版，版本经 winget 清单跟进。"
+          "summary": "双核浏览器，有 IE 兼容模式。"
         }
       },
       "reposSection": {
@@ -610,112 +600,111 @@
         "chrome-stable": {
           "title": "Chrome 便携版",
           "highlight": "日常使用推荐",
-          "summary": "跟随 Google Chrome 正式版渠道，适合作为主力浏览器长期使用。"
+          "summary": "跟随 Chrome 正式版，适合日常用。"
         },
         "chrome-stable-arm64": {
           "title": "Chrome 便携版 ARM64",
           "highlight": "Windows on Arm 设备",
-          "summary": "面向 Windows on Arm 设备（骁龙 X 这类 ARM64 机器），流程与 x64 版一致，数据目录别共用。"
+          "summary": "Windows on Arm 版本，数据目录别和 x64 共用。"
         },
         "chrome-beta": {
           "title": "Chrome 便携版 Beta",
-          "highlight": "抢先体验新特性",
-          "summary": "跟随 Chrome Beta 渠道，提前几周体验新功能，不建议与 Stable 共用同一份数据目录。"
+          "highlight": "抢先体验",
+          "summary": "比正式版领先约四周，别和 Stable 共用数据目录。"
         },
         "chrome-beta-arm64": {
           "title": "Chrome 便携版 Beta ARM64",
           "highlight": "ARM64 抢先体验",
-          "summary": "Chrome Beta 的 Windows on Arm 构建，比正式版领先约四周，同样别共用数据目录。"
+          "summary": "Beta 的 Windows on Arm 版本。"
         },
         "edge-stable": {
           "title": "Edge 便携版",
           "highlight": "微软生态兼容",
-          "summary": "使用微软官方离线安装包构建，保留 Edge 的垂直标签、集锦等自带能力。"
+          "summary": "垂直标签、集锦等自带功能都在。"
         },
         "edge-stable-arm64": {
           "title": "Edge 便携版 ARM64",
           "highlight": "ARM64 设备专用",
-          "summary": "面向 Windows on Arm，用微软官方 ARM64 离线包构建，垂直标签页、集锦等能力照常可用。"
+          "summary": "Edge 的 Windows on Arm 版本。"
         },
         "helium-stable": {
           "title": "Helium 便携版",
           "highlight": "去广告去遥测",
-          "summary": "基于 imputnet/helium 的正式版构建，一个默认去广告、去遥测的 Chromium 分支。"
+          "summary": "默认去广告、去遥测。"
         },
         "helium-stable-arm64": {
           "title": "Helium 便携版 ARM64",
           "highlight": "ARM64 去广告去遥测",
-          "summary": "Helium 的 Windows on Arm 构建，跟随上游 arm64 正式版，默认去广告、去遥测。"
+          "summary": "Helium 的 Windows on Arm 版本。"
         },
         "edge-beta": {
           "title": "Edge 便携版 Beta",
-          "highlight": "抢先体验新版",
-          "summary": "跟随 Edge Beta 渠道，比正式版领先约四周，不建议与 Stable 共用同一份数据目录。"
+          "highlight": "抢先体验",
+          "summary": "比正式版领先约四周。"
         },
         "edge-beta-arm64": {
           "title": "Edge 便携版 Beta ARM64",
           "highlight": "ARM64 抢先体验",
-          "summary": "Edge Beta 的 Windows on Arm 构建，领先正式版约四周，别和 x64 共用数据目录。"
+          "summary": "Beta 的 Windows on Arm 版本。"
         },
         "edge-dev": {
           "title": "Edge 便携版 Dev",
           "highlight": "每周更新",
-          "summary": "跟随 Edge Dev 渠道，每周更新，稳定性低于 Beta，适合验证网站兼容性。"
+          "summary": "每周更新，拿来测网站兼容性。"
         },
         "edge-dev-arm64": {
           "title": "Edge 便携版 Dev ARM64",
           "highlight": "ARM64 每周更新",
-          "summary": "Edge Dev 的 Windows on Arm 构建，每周更新，只建议拿来测兼容性。"
+          "summary": "Dev 的 Windows on Arm 版本。"
         },
         "brave-stable": {
           "title": "Brave 便携版",
-          "highlight": "默认拦截广告",
-          "summary": "跟随 Brave 正式版渠道，Shields 广告拦截与跟踪保护默认开启。"
+          "highlight": "默认拦广告",
+          "summary": "Shields 拦截默认开启。"
         },
         "brave-stable-arm64": {
           "title": "Brave 便携版 ARM64",
           "highlight": "Windows on Arm",
-          "summary": "面向 Windows on Arm 设备的 Brave 正式版，流程与 x64 一致，数据目录别共用。"
+          "summary": "Brave 的 Windows on Arm 版本。"
         },
         "vivaldi-stable": {
           "title": "Vivaldi 便携版",
           "highlight": "高度可定制",
-          "summary": "跟随 Vivaldi 正式版，标签堆叠、快捷命令、侧边栏这些内置功能都在。"
+          "summary": "标签堆叠、快捷命令、侧边栏都在。"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi 便携版 ARM64",
           "highlight": "ARM64 设备专用",
-          "summary": "Vivaldi 的 Windows on Arm 构建，用官方 arm64 安装包，功能与 x64 一致。"
+          "summary": "Vivaldi 的 Windows on Arm 版本。"
         },
         "thorium-stable": {
           "title": "Thorium 便携版",
           "highlight": "AVX2 · 追求性能",
-          "summary": "x64 版是 AVX2 构建，需要 2013 年后的处理器；跟随上游发布渠道。"
+          "summary": "x64 是 AVX2 构建，需要 2013 年后的处理器。"
         },
         "thorium-stable-arm64": {
           "title": "Thorium 便携版 ARM64",
           "highlight": "ARM64 追求性能",
-          "summary": "Thorium 的 Windows on Arm 构建，跟随上游 arm64 版本。"
+          "summary": "Thorium 的 Windows on Arm 版本。"
         },
         "opera-stable": {
           "title": "Opera 便携版",
           "highlight": "侧边栏与免费 VPN",
-          "summary": "跟随 Opera 正式版，侧边栏、工作区与内置 VPN 保持可用。"
+          "summary": "侧边栏、工作区、内置 VPN 都在。"
         },
         "opera-stable-arm64": {
           "title": "Opera 便携版 ARM64",
           "highlight": "ARM64 设备专用",
-          "summary": "Opera 的 Windows on Arm 版本，用官方 arm64 离线安装包构建。"
+          "summary": "Opera 的 Windows on Arm 版本。"
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X 便携版",
           "highlight": "双核兼容",
-          "summary": "x64 正式版，版本跟着 winget 清单走，官方发版后通常滞后数天到数周。"
+          "summary": "版本跟 winget 清单走，官方发版后一般滞后几天到几周。"
         }
       },
       "pageChrome": {
-        "eyebrow": "{upstream} · Windows x64 / ARM64 · 免安装",
-        "downloadsNote": "压缩包直接来自 {repo} 仓库的 Releases，附带 SHA256 校验值。"
+        "downloadsNote": "压缩包来自 {repo} 的 Releases，附 SHA256。"
       },
       "pages": {
         "chrome": {
@@ -723,14 +712,14 @@
           "title": "Chrome 便携版下载 — 免安装绿色版，集成 Chrome++，每日自动构建",
           "description": "Google Chrome 便携版（绿色免安装版）下载，Windows x64 / ARM64，Stable 与 Beta 双渠道，集成 Chrome++，数据保存在程序同级目录，每日自动跟随官方版本并提供 SHA256 校验。",
           "h1": "Chrome 便携版",
-          "lede": "Google Chrome 的免安装版本。解压即用，不写注册表，用户数据与缓存都留在程序同级目录，删掉文件夹就等于卸载干净。",
+          "lede": "Google Chrome 的免安装版本。解压即用，数据留在自己的文件夹里，删掉文件夹就是卸载。",
           "upstream": "Google Chrome",
-          "upstreamNote": "安装包来自 Google Omaha 官方更新接口，版本号与 Chrome 官方 Stable / Beta 分支完全一致。",
+          "upstreamNote": "版本号与 Chrome 官方 Stable / Beta 渠道一致。",
           "sections": [
             {
               "heading": "和安装版有什么区别",
               "paragraphs": [
-                "功能上没有区别，同一个官方安装包解包而来，浏览器内核、扩展生态、账号同步都一样。差别在于它不进行「安装」这个动作："
+                "功能上没有区别，同一个官方安装包解出来的，内核、扩展生态、账号同步都一样。差别在于它不做「安装」这个动作："
               ],
               "list": [
                 "不写注册表，不注册系统服务，不创建后台自动更新任务",
@@ -744,13 +733,12 @@
               "heading": "选 Stable 还是 Beta",
               "paragraphs": [
                 "日常使用选 Stable，也就是文件名里带 stable 的那个压缩包。Beta 渠道比正式版领先大约四周，用来提前体验新功能或验证网站兼容性。",
-                "两个渠道发布在同一个 GitHub Release 下，可以同时下载。但不建议让 Stable 和 Beta 交替读写同一份 Data 目录——Chrome 的用户数据格式在版本回退时可能读不出来，表现为闪退或无法启动。真要两个都用，就解压到两个互不相干的目录。"
+                "两个渠道在同一条 Release 下，可以同时下。但别让 Stable 和 Beta 交替读写同一份 Data 目录，版本回退时 Chrome 可能读不出旧数据，表现是闪退或起不来。两个都要就解压到两个目录。"
               ]
             },
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载对应渠道的 7z 压缩包。",
                 "解压到任意位置，比如 D:\\PortableApps\\ 或者 U 盘。",
                 "双击目录里的「开始.bat」创建桌面快捷方式，也可以直接运行 Chrome\\chrome.exe。",
                 "首次启动后会在 Chrome 文件夹同级生成 Data 和 Cache 两个目录，你的所有数据都在里面。"
@@ -777,9 +765,9 @@
           "title": "Edge 便携版下载 — 免安装绿色版，集成 Chrome++，每日自动构建",
           "description": "Microsoft Edge 便携版（绿色免安装版）下载，Windows x64 / ARM64 Stable 渠道，集成 Chrome++，数据保存在程序同级目录，使用微软官方离线安装包每日自动构建并提供 SHA256 校验。",
           "h1": "Edge 便携版",
-          "lede": "Microsoft Edge 的免安装版本，用微软官方离线安装包构建。适合想要 Edge 的兼容性和自带功能，又不希望它把自己写进系统的人。",
+          "lede": "用微软官方离线包构建的 Edge。想用它的兼容性和自带功能，又不想让它写进系统时用这个。",
           "upstream": "Microsoft Edge",
-          "upstreamNote": "安装包来自微软官方 CDP 接口，Stable / Beta / Dev 三个渠道各自按 app_id 取包，版本号与对应官方渠道一致。",
+          "upstreamNote": "版本号与微软对应渠道一致。",
           "sections": [
             {
               "heading": "为什么要一个便携版 Edge",
@@ -797,7 +785,6 @@
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载 Edge_Portable_Win64 开头的 7z 压缩包。",
                 "解压到任意位置。",
                 "双击「开始.bat」生成快捷方式，或直接运行 Microsoft\\Edge\\Application 下版本目录里的 msedge.exe。",
                 "首次启动后会在解压根目录生成 Data 和 Cache 目录，所有数据都在里面。"
@@ -824,9 +811,9 @@
           "title": "Helium 便携版下载 — 去广告去遥测的 Chromium 分支，免安装绿色版",
           "description": "Helium 浏览器便携版（绿色免安装版）下载，Windows x64 / ARM64，集成 Chrome++，基于 imputnet/helium 上游正式版构建，每日自动跟随并提供 SHA256 校验。",
           "h1": "Helium 便携版",
-          "lede": "Helium 是一个默认去广告、去遥测的 Chromium 分支。这里提供它的 Windows x64 免安装版本。",
+          "lede": "默认去广告、去遥测的 Chromium 分支，Windows x64 / ARM64 免安装版。",
           "upstream": "Helium",
-          "upstreamNote": "跟踪 imputnet/helium-windows 的官方正式版 Release。",
+          "upstreamNote": "跟随 imputnet/helium-windows 的正式版。",
           "sections": [
             {
               "heading": "Helium 是什么",
@@ -839,13 +826,12 @@
               "heading": "版本与更新",
               "paragraphs": [
                 "上游目前只发布正式版 Release，本仓库每天检查并自动打包最新版本。每个上游版本都会创建一条新的 GitHub Release，历史构建可回溯下载。",
-                "更新时关掉浏览器，备份与旧版 Helium 文件夹同级（解压根目录下）的 Data 目录，删除旧文件夹，把新版解压到同一目录，再把 Data 放回新版 Helium 文件夹旁边。"
+                "更新时关掉浏览器，备份解压根目录的 Data 目录，删掉旧文件夹，把新版解压到同一位置，再把 Data 放回去。"
               ]
             },
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载需要的压缩包。",
                 "解压到任意位置。",
                 "双击「开始.bat」创建桌面快捷方式，或直接运行 Helium\\chrome.exe。",
                 "用户数据与缓存会生成在与 Helium 文件夹同级的 Data 和 Cache 目录（解压根目录下）。"
@@ -865,9 +851,9 @@
           "title": "Brave 便携版下载 — 免安装绿色版，集成 Chrome++，每日自动构建",
           "description": "Brave 浏览器便携版（绿色免安装版）下载，Windows x64 / ARM64，直接取官方 GitHub Release 的 zip 构建，Shields 拦截默认开启，集成 Chrome++，每日自动跟随并提供 SHA256 校验。",
           "h1": "Brave 便携版",
-          "lede": "Brave 的免安装版本，直接由官方发布的 zip 重打包。解压即用，不写注册表，广告拦截配置跟着文件夹一起走。",
+          "lede": "官方 zip 重打包的 Brave，解压即用，广告拦截配置跟着文件夹走。",
           "upstream": "Brave",
-          "upstreamNote": "安装包取自 brave/brave-browser 官方 GitHub Release，版本号与 Brave 正式版一致。",
+          "upstreamNote": "版本号与 Brave 官方正式版一致。",
           "sections": [
             {
               "heading": "Brave 是什么",
@@ -888,7 +874,6 @@
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载对应架构的 7z 压缩包。",
                 "解压到任意位置，比如 D:\\PortableApps\\ 或者 U 盘。",
                 "双击目录里的「开始.bat」创建桌面快捷方式，也可以直接运行 Brave\\brave.exe。",
                 "首次启动后会在 Brave 文件夹同级生成 Data 和 Cache，数据都在里面。"
@@ -905,9 +890,9 @@
           "title": "Vivaldi 便携版下载 — 免安装绿色版，集成 Chrome++，每日自动构建",
           "description": "Vivaldi 浏览器便携版（绿色免安装版）下载，Windows x64 / ARM64，用官网官方安装包构建，集成 Chrome++，数据保存在程序同级目录，每日自动跟随并提供 SHA256 校验。",
           "h1": "Vivaldi 便携版",
-          "lede": "Vivaldi 的免安装版本，用官方安装包构建。标签堆叠、快捷命令、侧边栏这些内置功能都在，数据留在自己的文件夹里。",
+          "lede": "用官方安装包构建的 Vivaldi，标签堆叠、快捷命令、侧边栏都在。",
           "upstream": "Vivaldi",
-          "upstreamNote": "安装包取自 vivaldi.com 官方下载直链，跟随正式版渠道。",
+          "upstreamNote": "包取自 vivaldi.com 官方下载直链，跟随正式版。",
           "sections": [
             {
               "heading": "Vivaldi 的特点",
@@ -928,7 +913,6 @@
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载对应架构的 7z 压缩包。",
                 "解压到任意位置。",
                 "双击「开始.bat」创建快捷方式，或直接运行 Vivaldi\\vivaldi.exe。",
                 "首次启动后会自动生成 Data 和 Cache 目录。"
@@ -945,9 +929,9 @@
           "title": "Thorium 便携版下载 — 免安装绿色版，集成 Chrome++，跟随上游构建",
           "description": "Thorium 浏览器便携版（绿色免安装版）下载，Windows x64（AVX2）/ ARM64，基于上游 Windows zip 构建，集成 Chrome++，数据保存在程序同级目录并提供 SHA256 校验。",
           "h1": "Thorium 便携版",
-          "lede": "Thorium 是面向性能的 Chromium 分支，编译时打开了上游默认关闭的优化开关。这里提供它的 Windows 免安装版本。",
+          "lede": "面向性能的 Chromium 分支，编译时打开了上游默认关闭的优化开关。",
           "upstream": "Thorium",
-          "upstreamNote": "基于上游发布的 Windows zip（x64 为 AVX2 构建，ARM64 为 arm64 构建）。",
+          "upstreamNote": "x64 为 AVX2 构建，ARM64 为 arm64 构建。",
           "sections": [
             {
               "heading": "Thorium 是什么",
@@ -960,13 +944,12 @@
               "heading": "关于 AVX2",
               "paragraphs": [
                 "x64 版用的是 AVX2 构建，需要 2013 年之后的 Intel / AMD 处理器。更老的机器（只支持 SSE3 / SSE4）请到上游仓库下载对应版本自行构建，这里不提供。",
-                "上游目前由社区代管发布，构建跟随其最新正式版；上游切回原维护者后跟着改配置即可，不需要重装。"
+                "上游目前由社区代管发布，这里跟着它的最新正式版走。"
               ]
             },
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载对应架构的 7z 压缩包。",
                 "解压到任意位置。",
                 "双击「开始.bat」创建快捷方式，或直接运行 Thorium\\thorium.exe。",
                 "首次启动后会在 Thorium 文件夹同级生成 Data 和 Cache。"
@@ -983,9 +966,9 @@
           "title": "Opera 便携版下载 — 免安装绿色版，集成 Chrome++，每日自动构建",
           "description": "Opera 浏览器便携版（绿色免安装版）下载，Windows x64 / ARM64，用官方离线安装包构建，集成 Chrome++，侧边栏与内置 VPN 保持可用，数据保存在程序同级目录。",
           "h1": "Opera 便携版",
-          "lede": "Opera 的免安装版本，用官方离线包构建。侧边栏、工作区和内置 VPN 都在，数据留在自己的文件夹里。",
+          "lede": "用官方离线包构建的 Opera，侧边栏、工作区、内置 VPN 都在。",
           "upstream": "Opera",
-          "upstreamNote": "安装包取自 ftp.opera.com 的官方离线包，版本号与 Opera 正式版一致。",
+          "upstreamNote": "包取自 ftp.opera.com 官方离线包，跟随正式版。",
           "sections": [
             {
               "heading": "Opera 自带的东西",
@@ -1006,7 +989,6 @@
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载对应架构的 7z 压缩包。",
                 "解压到任意位置。",
                 "双击「开始.bat」创建快捷方式，或直接运行 Opera\\opera.exe。",
                 "首次启动后会自动生成 Data 和 Cache 目录。"
@@ -1023,9 +1005,9 @@
           "title": "360 极速浏览器 X 便携版下载 — 免安装绿色版，双核兼容",
           "description": "360 极速浏览器 X 便携版（绿色免安装版）下载，Windows x64，用官方安装包构建，集成 Chrome++，数据保存在程序同级目录，版本经 winget 清单跟进。",
           "h1": "360 极速浏览器 X 便携版",
-          "lede": "360 极速浏览器 X 的免安装版本，用官方安装包构建。适合需要 IE 兼容模式访问老旧内网系统的场景。",
+          "lede": "360 极速浏览器 X 的免安装版本。需要 IE 兼容模式访问老旧内网系统时用它。",
           "upstream": "360 极速浏览器 X",
-          "upstreamNote": "版本与安装包由 winget 清单 360.360Chrome.X 提供，官方发版后需等清单更新，通常滞后数天到数周。",
+          "upstreamNote": "版本和安装包由 winget 清单 360.360Chrome.X 提供，官方发版后要等清单更新。",
           "sections": [
             {
               "heading": "适合什么场景",
@@ -1044,7 +1026,6 @@
             {
               "heading": "怎么用",
               "steps": [
-                "从 Releases 页面下载 7z 压缩包（目前只有 x64）。",
                 "解压到任意位置。",
                 "双击「开始.bat」创建快捷方式，或直接运行 360ChromeX 目录里的主程序。",
                 "首次启动后会在程序文件夹同级生成 Data 和 Cache。"
@@ -1061,52 +1042,40 @@
         "heading": "常见问题",
         "shared": [
           {
-            "q": "便携版和官方安装版有什么区别？",
-            "a": "内核和功能完全一样，都来自官方安装包。区别是便携版不执行安装：不写注册表、不注册后台更新服务，用户数据与缓存保存在程序同级的 Data、Cache 文件夹里。整个目录可以随意搬动或拷进 U 盘，删除文件夹就等于卸载干净。"
+            "q": "便携版和安装版有什么区别？",
+            "a": "内核和功能一样，都来自官方安装包。区别是便携版不安装：不写注册表、不注册后台更新服务，数据和缓存放程序同级的 Data、Cache 里。整个目录可以拷走，删掉文件夹就是卸载。"
           },
           {
             "q": "会自动更新吗？",
-            "a": "不会。便携版不注册系统更新服务，所以不会在后台自己升级。本项目每天用 GitHub Actions 检查官方是否发布新版本，有就自动构建并发布到 Releases，你手动下载覆盖即可，更新时保留 Data 目录就能留住全部数据。"
+            "a": "不会。仓库每天检查官方有没有新版，有就发新压缩包；覆盖时留着 Data 目录，数据都在。"
           },
           {
-            "q": "怎么确认下载的文件没被篡改？",
-            "a": "每个 Release 的正文里都有一张校验表，列出每个压缩包的文件名、体积和 SHA256。下载后在 PowerShell 里执行 certutil -hashfile 文件名.7z SHA256，把输出和表里的值比对一致即可。构建全过程的日志也公开在 Actions 里，可以核对压缩包确实由那次构建产出。"
+            "q": "数据存在哪，换电脑怎么带走？",
+            "a": "存在浏览器文件夹同级的 Data（缓存在 Cache）。整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都在里面，放 U 盘上也能直接跑。"
           },
           {
-            "q": "用户数据保存在哪里？换电脑怎么迁移？",
-            "a": "保存在浏览器文件夹同级的 Data 目录（缓存在 Cache 目录）。迁移时把整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都会跟着走，不需要重新配置。"
+            "q": "能把数据目录放到别的盘吗？",
+            "a": "可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。"
           },
           {
-            "q": "可以把数据目录改到别的位置吗？",
-            "a": "可以。数据目录的位置由浏览器文件夹里的 chrome++.ini 决定，修改 data_dir 和 cache_dir 两行即可（值可以写绝对路径，也可以用 %app% 加相对层数，%app% 代表浏览器主程序所在目录）。改完保存后重启浏览器生效，目录会按新位置自动创建。注意两点：一、这个文件是 UTF-16 编码，用记事本另存为时请把编码选成 Unicode，否则浏览器读不到配置、配置会静默失效；二、数据目录是跟着程序走的相对关系，直接搬动整个文件夹不需要改这里，只有想把数据放到程序外面（比如放在空间更大的分区）时才需要改。"
+            "q": "杀毒软件或 SmartScreen 报警怎么办？",
+            "a": "Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。"
           },
           {
-            "q": "杀毒软件报毒怎么办？",
-            "a": "Chrome++ 的便携化依靠把 version.dll 注入到浏览器进程来实现，这属于 DLL 劫持技术，部分安全软件会因此产生启发式误报。本项目的构建脚本、工作流和每次构建的完整日志都在 GitHub 上公开，压缩包由 GitHub Actions 直接产出并附带 SHA256，你可以自行核对来源；介意的话也可以按仓库说明在本地自行构建。"
+            "q": "支持 32 位和 Windows 7 吗？",
+            "a": "没有 32 位构建。系统要求跟随上游，各家都已停止支持 Windows 7 / 8.1，建议 Windows 10 或 11。"
           },
           {
-            "q": "支持 32 位系统吗？支持 Windows 7 吗？",
-            "a": "主流产品都提供 Windows x64 与 ARM64（Windows on Arm）两套构建，360 极速浏览器 X 只有 x64；没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。"
+            "q": "能和已安装的浏览器同时用吗？",
+            "a": "可以，各用各的数据。"
           },
           {
-            "q": "可以和已经安装的浏览器同时用吗？",
-            "a": "可以。便携版有自己独立的数据目录，和系统里安装的版本互不干扰，两者能同时运行。"
+            "q": "能登录账号同步吗？",
+            "a": "可以，同步行为和安装版一致。公用电脑上的便携目录里同样存着这些凭据，整个文件夹要当敏感数据保管。"
           },
           {
-            "q": "这个项目收费或者带广告吗？",
-            "a": "不收费也不带任何推广。构建脚本只做解包、集成 Chrome++、注入、压缩四件事，不改主页、不预装扩展、不夹带任何私货，源码遵循 MIT 许可证并全部公开。"
-          },
-          {
-            "q": "Windows SmartScreen 或 Defender 提示风险，还能用吗？",
-            "a": "SmartScreen 的信誉是按文件慢慢积累的，GitHub Release 上刚发布的资源经常显示「未知」。Defender 也可能因为 Chrome++ 注入 version.dll（一种 DLL 侧加载手法）而启发式误报。本项目的构建脚本、工作流和完整日志都在 GitHub 公开，压缩包由 GitHub Actions 产出并附带 SHA256；介意的话可以按仓库说明本地自行构建。仍不放心就不要下载，这里不强迫任何人使用。"
-          },
-          {
-            "q": "可以登录 Google / Microsoft 账号并使用同步吗？",
-            "a": "可以。用户数据在便携目录的 Data 文件夹里，书签、密码、扩展的同步行为和安装版一致。注意：放在公用或共享电脑上的便携配置目录里同样含有这些凭据，请像对待其他敏感数据一样保管整个文件夹。"
-          },
-          {
-            "q": "能放在 U 盘或拷到另一台电脑用吗？",
-            "a": "可以。解压到任何有写入权限的位置（U 盘、移动硬盘、另一台电脑）即可，数据都在程序同级目录。部分安全软件可能拦截可移动介质上的可执行文件；若被拦，先把文件夹拷到本地磁盘再运行。"
+            "q": "收费或者带广告吗？",
+            "a": "都不。脚本只做解包、注入、压缩，源码 MIT 公开。"
           }
         ]
       },
@@ -1132,9 +1101,9 @@
       },
       "verify": {
         "heading": "校验下载的文件",
-        "description": "每个 Release 正文里都列出了压缩包的 SHA256。下载后在 PowerShell 里跑一行命令，把结果和 Release 里的值比对，一致就说明文件和构建产出完全一致，中途没有被替换或损坏。",
+        "description": "Release 正文里有每个压缩包的 SHA256。下载后在 PowerShell 跑一行，和表里的值对上就说明文件没被改过。",
         "command": "certutil -hashfile .\\{asset} SHA256",
-        "note": "构建日志也公开在 GitHub Actions 里，可以核对这个压缩包确实由那一次构建产出。"
+        "note": "构建日志在 Actions 里，可以核对压缩包确实出自那次构建。"
       }
     },
     "en": {
@@ -1168,7 +1137,7 @@
         "repoLink": "Repo",
         "browsers": "Browsers",
         "upstreamCredits": "Upstream & credits",
-        "footerStamp": "Version info updated {date}",
+        "footerStamp": "Version data updated {date}",
         "assetHintSuffix": "version_date.",
         "channel": "Channel"
       },
@@ -1178,218 +1147,207 @@
       "home": {
         "title": "8 Portable Browsers to Download — Chrome / Edge / Brave / Vivaldi / Opera · No Install, Daily Builds",
         "description": "Open-source, reproducible portable builds of Chromium-family browsers: Chrome, Edge, Helium, Brave, Vivaldi, Thorium, Opera, and 360 极速浏览器 X for Windows x64 / ARM64. No installer, no registry writes. Chrome++ integrated, rebuilt daily from the official packages, with SHA256 checks and a real launch test to confirm portability.",
-        "eyebrow": "Windows x64 / ARM64 · No install · Open-source automated builds",
         "h1": "Portable Browser Builds",
-        "lede": "Unzip and run. No installer, no registry writes — your profile stays next to the app. Rebuilt daily from official packages via GitHub Actions, with public logs and checksums.",
+        "lede": "No install, no registry writes, and profile and cache stay in their own folder.",
         "stats": [
           {
-            "value": "21",
-            "label": "Build targets",
-            "detail": "8 browsers · Stable / Beta / Dev"
+            "value": "8",
+            "label": "Browsers",
+            "detail": "21 archives in total, ARM64 included"
           },
           {
             "value": "Daily",
-            "label": "Tracks upstream",
-            "detail": "Repackaged as soon as official builds ship"
+            "label": "Upstream checks",
+            "detail": "Repackaged the day upstream ships"
           },
           {
-            "value": "SHA256",
-            "label": "End-to-end checks",
-            "detail": "Upstream hashes cross-checked, downloads verified byte by byte"
-          },
-          {
-            "value": "Smoke",
-            "label": "Launch test",
-            "detail": "Real browser start before publish confirms data stays in the folder"
+            "value": "Real launch",
+            "label": "Startup test",
+            "detail": "Confirms data lands in the unzipped folder"
           }
         ]
       },
       "downloads": {
         "heading": "Downloads",
-        "description": "Pick a browser, channel and architecture (x64 or ARM64). Every archive is built by GitHub Actions and published straight to that browser’s Releases page."
+        "description": "Pick a browser, channel, and architecture. Every archive is in that browser’s Releases."
       },
       "trust": {
-        "heading": "Why this portable set is different",
-        "description": "Most “green editions” online have unclear provenance. Here, every step is something you can re-check yourself.",
+        "heading": "Sources and checks",
+        "description": "Most green editions online have unclear provenance. Every step here is one you can re-check yourself.",
         "items": [
           {
-            "title": "Installers come straight from official channels",
-            "body": "Chrome uses Google’s Omaha update API, Edge uses Microsoft’s CDP feed, Brave / Helium / Thorium ship via upstream GitHub Releases, Vivaldi and Opera come from their official download hosts, and 360 Chrome X follows a winget manifest — no third-party mirrors."
+            "title": "Installers come from the official source",
+            "body": "Chrome uses Google’s update API, Edge uses Microsoft’s, Brave / Helium / Thorium come from upstream GitHub Releases, Vivaldi and Opera from their official download hosts, 360 Chrome X through the winget manifest. No third-party mirrors."
           },
           {
-            "title": "Build stops if hashes don’t match",
-            "body": "The upstream SHA256 is recorded first, recomputed while downloading, and the build aborts on mismatch. A doubtful installer never enters the archive."
+            "title": "No match, no build",
+            "body": "The SHA256 is computed while downloading, and the build stops if it differs from the upstream value."
           },
           {
-            "title": "Injection is verified, not assumed",
-            "body": "After packaging we parse the PE import table and assert Chrome++’s version.dll is injected as a relative import — not merely “looks successful”."
+            "title": "Injection is verified",
+            "body": "After packaging, the PE import table is parsed to confirm version.dll was injected as a relative import."
           },
           {
-            "title": "Portable mode is smoke-tested",
-            "body": "We extract the final archive, launch the browser, and confirm the profile lands inside the unpacked folder. Portability is proven, not claimed."
+            "title": "One launch before release",
+            "body": "The finished archive is unpacked and the browser started, to confirm the profile lands in the extraction folder."
           },
           {
-            "title": "No closed steps",
-            "body": "Build scripts, workflows, and full logs live on GitHub. Archive SHA256 values appear in each Release body for independent comparison."
-          },
-          {
-            "title": "Nothing extra is bundled",
-            "body": "Only unpack, integrate Chrome++, inject, compress. No homepage hijack, no preinstalled extensions, no promo payload. Source is line-reviewable."
+            "title": "Source and logs are public",
+            "body": "Build scripts, workflows, and every build log are on GitHub. It only unpacks, injects, and compresses — no homepage changes, no extensions installed."
           }
         ]
       },
       "features": {
-        "heading": "Chrome++ extras out of the box",
-        "description": "Powered by Bush2021/chrome_plus. These are enabled by default and can be tuned or turned off in chrome++.ini.",
+        "heading": "Extras on by default",
+        "description": "Provided by Chrome++, and each one can be changed or turned off in chrome++.ini.",
         "items": [
-          "Profile and cache live in Data and Cache folders next to the app",
+          "Profile and cache in the Data and Cache folders next to the app",
           "Double-click a tab to close it, keeping the last tab open",
           "Scroll the tab bar while hovering to switch tabs",
           "Address-bar text and bookmarks open in a new foreground tab",
           "View saved passwords without typing your Windows login password",
-          "Right-click close, boss key, translate hotkeys, key mapping, launch/exit hooks (off by default)"
+          "Right-click close, boss key, hotkey remapping, and other extras (off by default)"
         ]
       },
       "repos": {
         "chrome": {
-          "summary": "Portable Google Chrome. Stable and Beta channels ship in the same Release."
+          "summary": "Follows Chrome Stable, fine for daily use."
         },
         "edge": {
-          "summary": "Portable Microsoft Edge on the Stable, Beta, and Dev channels, built from Microsoft’s official offline installers."
+          "summary": "Built from Microsoft’s offline installer; vertical tabs and Collections are there."
         },
         "helium": {
-          "summary": "Portable Helium tracking upstream Windows x64 stable builds."
+          "summary": "imputnet/helium stable, with ads and telemetry off by default."
         },
         "brave": {
-          "summary": "Portable Brave, repacked straight from the zip on the official GitHub Release."
+          "summary": "Shields ad and tracker blocking are on by default."
         },
         "vivaldi": {
-          "summary": "Portable Vivaldi, built from the official installer behind Vivaldi’s own download link."
+          "summary": "Tab stacks, Quick Commands, and the side panel are all kept."
         },
         "thorium": {
-          "summary": "Portable Thorium, based on the upstream Windows zip."
+          "summary": "A Chromium fork built for speed; the x64 build uses AVX2."
         },
         "opera": {
-          "summary": "Portable Opera, built from the official offline installer."
+          "summary": "Sidebar, Workspaces, and the built-in VPN are all there."
         },
         "cse360": {
-          "summary": "Portable 360 极速浏览器 X, with versions tracked through the winget manifest."
+          "summary": "A dual-engine browser with IE compatibility mode."
         }
       },
       "reposSection": {
         "heading": "Project repositories",
-        "description": "One repo per browser, all sharing the same portable builder core."
+        "description": "One repo per browser, all sharing the same builder core."
       },
       "builds": {
         "chrome-stable": {
           "title": "Chrome Portable",
           "highlight": "Recommended daily driver",
-          "summary": "Follows the Google Chrome Stable channel — a solid long-term default browser."
+          "summary": "Follows Chrome Stable, fine for daily use."
         },
         "chrome-stable-arm64": {
           "title": "Chrome Portable ARM64",
           "highlight": "Windows on Arm PCs",
-          "summary": "Built for Windows on Arm PCs (Snapdragon X and friends); same pipeline as x64, keep the Data folders apart."
+          "summary": "The Windows on Arm build; don’t share a Data folder with x64."
         },
         "chrome-beta": {
           "title": "Chrome Portable Beta",
-          "highlight": "Try features early",
-          "summary": "Follows Chrome Beta, about four weeks ahead of Stable. Don’t share one Data folder with Stable."
+          "highlight": "Early access",
+          "summary": "About four weeks ahead of Stable; don’t share a Data folder with Stable."
         },
         "chrome-beta-arm64": {
           "title": "Chrome Portable Beta ARM64",
-          "highlight": "Early access on Arm",
-          "summary": "Chrome Beta for Windows on Arm, about four weeks ahead of Stable; keep it off the x64 Data folder."
+          "highlight": "ARM64 early access",
+          "summary": "The Windows on Arm build of Beta."
         },
         "edge-stable": {
           "title": "Edge Portable",
           "highlight": "Microsoft ecosystem",
-          "summary": "Built from Microsoft’s official offline installer, keeping vertical tabs, Collections, and other Edge features."
+          "summary": "Vertical tabs, Collections, and other built-in features are there."
         },
         "edge-stable-arm64": {
           "title": "Edge Portable ARM64",
           "highlight": "For ARM64 PCs",
-          "summary": "Portable Edge for Windows on Arm, built from Microsoft’s ARM64 offline installer; Edge features intact."
+          "summary": "The Windows on Arm build of Edge."
         },
         "helium-stable": {
           "title": "Helium Portable",
-          "highlight": "Ad-blocked, de-Googled",
-          "summary": "Stable builds of imputnet/helium — a Chromium fork that blocks ads and strips Google telemetry by default."
+          "highlight": "No ads, no telemetry",
+          "summary": "Ads and telemetry off by default."
         },
         "helium-stable-arm64": {
           "title": "Helium Portable ARM64",
-          "highlight": "Ad-blocked on Arm",
-          "summary": "The Windows on Arm build of Helium, tracking upstream arm64 stable; ads and telemetry stripped by default."
+          "highlight": "ARM64, no ads, no telemetry",
+          "summary": "The Windows on Arm build of Helium."
         },
         "edge-beta": {
           "title": "Edge Portable Beta",
-          "highlight": "Try new versions early",
-          "summary": "Follows the Edge Beta channel, about four weeks ahead of Stable. Don’t share one Data folder with Stable."
+          "highlight": "Early access",
+          "summary": "About four weeks ahead of Stable."
         },
         "edge-beta-arm64": {
           "title": "Edge Portable Beta ARM64",
           "highlight": "Early access on Arm",
-          "summary": "Edge Beta for Windows on Arm, about four weeks ahead of Stable; keep it off the x64 Data folder."
+          "summary": "The Windows on Arm build of Beta."
         },
         "edge-dev": {
           "title": "Edge Portable Dev",
           "highlight": "Weekly updates",
-          "summary": "Follows the Edge Dev channel with weekly updates. Less stable than Beta; best for checking site compatibility."
+          "summary": "Weekly updates, for testing site compatibility."
         },
         "edge-dev-arm64": {
           "title": "Edge Portable Dev ARM64",
           "highlight": "Weekly updates on Arm",
-          "summary": "Edge Dev for Windows on Arm with weekly updates; only worth using for compatibility testing."
+          "summary": "The Windows on Arm build of Dev."
         },
         "brave-stable": {
           "title": "Brave Portable",
           "highlight": "Ads blocked by default",
-          "summary": "Follows the Brave Stable channel, with Shields ad and tracker blocking on by default."
+          "summary": "Shields blocking on by default."
         },
         "brave-stable-arm64": {
           "title": "Brave Portable ARM64",
           "highlight": "Windows on Arm",
-          "summary": "Brave Stable for Windows on Arm devices; same pipeline as x64, keep the Data folders apart."
+          "summary": "The Windows on Arm build of Brave."
         },
         "vivaldi-stable": {
           "title": "Vivaldi Portable",
           "highlight": "Highly configurable",
-          "summary": "Follows Vivaldi Stable, with tab stacks, Quick Commands, and the side panel all intact."
+          "summary": "Tab stacks, Quick Commands, and the side panel are all kept."
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi Portable ARM64",
           "highlight": "For ARM64 PCs",
-          "summary": "Vivaldi for Windows on Arm, built from the official arm64 installer; features match x64."
+          "summary": "The Windows on Arm build of Vivaldi."
         },
         "thorium-stable": {
           "title": "Thorium Portable",
           "highlight": "AVX2 · Built for speed",
-          "summary": "The x64 build uses AVX2 and needs a processor from 2013 or later; follows the upstream release channel."
+          "summary": "The x64 build uses AVX2 and needs a processor from 2013 or later."
         },
         "thorium-stable-arm64": {
           "title": "Thorium Portable ARM64",
           "highlight": "Built for speed on Arm",
-          "summary": "Thorium for Windows on Arm, tracking the upstream arm64 builds."
+          "summary": "The Windows on Arm build of Thorium."
         },
         "opera-stable": {
           "title": "Opera Portable",
           "highlight": "Sidebar and free VPN",
-          "summary": "Follows Opera Stable; the sidebar, Workspaces, and built-in VPN keep working."
+          "summary": "Sidebar, Workspaces, and the built-in VPN are all there."
         },
         "opera-stable-arm64": {
           "title": "Opera Portable ARM64",
           "highlight": "For ARM64 PCs",
-          "summary": "Opera for Windows on Arm, built from the official arm64 offline installer."
+          "summary": "The Windows on Arm build of Opera."
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X Portable",
           "highlight": "Dual-engine compatibility",
-          "summary": "The x64 stable build; versions follow the winget manifest, usually a few days to a few weeks behind the official release."
+          "summary": "Versions follow the winget manifest, usually a few days to a few weeks behind."
         }
       },
       "pageChrome": {
-        "eyebrow": "{upstream} · Windows x64 / ARM64 · Portable",
-        "downloadsNote": "Archives come straight from the {repo} Releases, each with a SHA256 checksum."
+        "downloadsNote": "Archives come from the {repo} Releases, each with a SHA256."
       },
       "pages": {
         "chrome": {
@@ -1397,14 +1355,14 @@
           "title": "Chrome Portable Download — No Install, Chrome++ Integrated, Daily Builds",
           "description": "Download Google Chrome Portable for Windows x64 / ARM64. Stable and Beta channels, Chrome++ enhancements, profile stored next to the app, rebuilt daily from official packages with SHA256 checks.",
           "h1": "Chrome Portable",
-          "lede": "Google Chrome without an installer. Unzip and run — no registry writes. Profile and cache stay next to the app; delete the folder to uninstall cleanly.",
+          "lede": "Google Chrome without an installer. Unzip and run, the profile stays in its own folder, and deleting the folder is the uninstall.",
           "upstream": "Google Chrome",
-          "upstreamNote": "Installers come from Google’s Omaha update API. Versions match official Chrome Stable / Beta exactly.",
+          "upstreamNote": "Version numbers match the official Chrome Stable / Beta channels.",
           "sections": [
             {
               "heading": "How it differs from the installed version",
               "paragraphs": [
-                "Same engine and features — this is the official package, unpacked. Account sync and extensions work as usual. The difference is that nothing is “installed”:"
+                "No difference in features: it comes out of the same official package, with the same engine, extension ecosystem, and account sync. The difference is that it never runs an install step:"
               ],
               "list": [
                 "No registry writes, no system services, no background auto-update tasks",
@@ -1417,14 +1375,13 @@
             {
               "heading": "Stable or Beta?",
               "paragraphs": [
-                "For daily use, pick Stable (the archive with stable in the filename). Beta runs about four weeks ahead of Stable for trying features or checking site compatibility.",
-                "Both ship in the same GitHub Release. Avoid pointing Stable and Beta at one Data folder — profile formats can break when you roll back. If you need both, extract them into separate folders."
+                "For daily use pick Stable, the archive with stable in the filename. Beta runs about four weeks ahead and is for trying features early or checking site compatibility.",
+                "Both channels sit under one Release, so you can download both. But don’t let Stable and Beta read and write the same Data folder: when a version rolls back, Chrome may fail to read the old data and crash or refuse to start. Need both, extract them into two folders."
               ]
             },
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive for your channel from Releases.",
                 "Extract anywhere, e.g. D:\\PortableApps\\ or a USB drive.",
                 "Double-click 开始.bat to create a desktop shortcut, or run Chrome\\chrome.exe directly.",
                 "On first launch, Data and Cache folders appear next to Chrome. That’s where everything lives."
@@ -1451,9 +1408,9 @@
           "title": "Edge Portable Download — No Install Windows Edition, Daily Builds",
           "description": "Download Microsoft Edge Portable for Windows x64 / ARM64 Stable. Built from Microsoft’s offline installer, Chrome++ integrated, profile next to the app, rebuilt daily with SHA256 verification.",
           "h1": "Edge Portable",
-          "lede": "Microsoft Edge without an installer, built from Microsoft’s offline package. For people who want Edge compatibility and built-in features without letting it take over the system.",
+          "lede": "Edge built from Microsoft’s official offline package. For when you want its compatibility and built-in features without letting it write into the system.",
           "upstream": "Microsoft Edge",
-          "upstreamNote": "Installers come from Microsoft’s official CDP feed; Stable, Beta, and Dev each resolve through their own app_id and match that channel.",
+          "upstreamNote": "Version numbers match the corresponding Microsoft channels.",
           "sections": [
             {
               "heading": "Why a portable Edge?",
@@ -1471,7 +1428,6 @@
             {
               "heading": "How to use",
               "steps": [
-                "Download the Edge_Portable_Win64 7z archive from Releases.",
                 "Extract anywhere.",
                 "Double-click 开始.bat to create the shortcut, or run msedge.exe inside the version folder under Microsoft\\Edge\\Application.",
                 "Data and Cache appear in the extraction root on first launch."
@@ -1498,9 +1454,9 @@
           "title": "Helium Portable Download — Ad-free Chromium, No Install, Daily Builds",
           "description": "Download Helium browser Portable for Windows x64 / ARM64. Chrome++ integrated, built from imputnet/helium stable releases with daily rebuilds and SHA256 verification.",
           "h1": "Helium Portable",
-          "lede": "Helium is a Chromium fork that blocks ads and strips telemetry by default. This is its Windows x64 portable build.",
+          "lede": "A Chromium fork with ads and telemetry off by default, as a no-install Windows x64 / ARM64 build.",
           "upstream": "Helium",
-          "upstreamNote": "Tracks imputnet/helium-windows official stable Releases.",
+          "upstreamNote": "Follows the stable releases of imputnet/helium-windows.",
           "sections": [
             {
               "heading": "What is Helium?",
@@ -1513,13 +1469,12 @@
               "heading": "Versions and updates",
               "paragraphs": [
                 "Upstream currently publishes stable Releases only. This repo checks daily and packages the latest version. Every upstream version gets its own GitHub Release, so older builds stay downloadable.",
-                "To update: quit the browser, back up the Data folder next to the old Helium folder, delete the old folder, extract the new one to the same place, then restore Data next to it."
+                "To update, quit the browser, back up the Data folder in the extraction root, delete the old folder, extract the new build to the same place, then put Data back."
               ]
             },
             {
               "heading": "How to use",
               "steps": [
-                "Download the archive you need from Releases.",
                 "Extract anywhere.",
                 "Double-click 开始.bat for a shortcut, or run Helium\\chrome.exe.",
                 "Profile and cache appear in Data and Cache next to the Helium folder (in the extraction root)."
@@ -1539,9 +1494,9 @@
           "title": "Brave Portable Download — No Install, Chrome++ Integrated, Daily Builds",
           "description": "Download Brave browser Portable for Windows x64 / ARM64. Repacked straight from the zip on the official GitHub Release, Shields blocking on by default, Chrome++ integrated, rebuilt daily with SHA256 checks.",
           "h1": "Brave Portable",
-          "lede": "Brave without an installer, repacked straight from the official zip. Unzip and run — no registry writes, and the ad-blocking setup travels with the folder.",
+          "lede": "Brave repacked from the official zip. Unzip and run, and the ad-blocking setup travels with the folder.",
           "upstream": "Brave",
-          "upstreamNote": "Packages come from the official brave/brave-browser GitHub Release. Versions match Brave Stable exactly.",
+          "upstreamNote": "Version numbers match the official Brave Stable release.",
           "sections": [
             {
               "heading": "What is Brave?",
@@ -1562,7 +1517,6 @@
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive for your architecture from Releases.",
                 "Extract anywhere, e.g. D:\\PortableApps\\ or a USB drive.",
                 "Double-click 开始.bat in the folder to create a desktop shortcut, or run Brave\\brave.exe directly.",
                 "On first launch, Data and Cache folders appear next to the Brave folder. That’s where everything lives."
@@ -1579,9 +1533,9 @@
           "title": "Vivaldi Portable Download — No Install, Chrome++ Integrated, Daily Builds",
           "description": "Download Vivaldi browser Portable for Windows x64 / ARM64. Built from the official installer on vivaldi.com, Chrome++ integrated, profile stored next to the app, rebuilt daily with SHA256 checks.",
           "h1": "Vivaldi Portable",
-          "lede": "Vivaldi without an installer, built from the official package. Tab stacks, Quick Commands, and the side panel are all intact, and your data stays in its own folder.",
+          "lede": "Vivaldi built from the official installer. Tab stacks, Quick Commands, and the side panel are all there.",
           "upstream": "Vivaldi",
-          "upstreamNote": "Installers come from Vivaldi’s official download link on vivaldi.com, following the Stable channel.",
+          "upstreamNote": "Packages come from the official download link on vivaldi.com, following Stable.",
           "sections": [
             {
               "heading": "What Vivaldi brings",
@@ -1602,7 +1556,6 @@
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive for your architecture from Releases.",
                 "Extract anywhere.",
                 "Double-click 开始.bat to create the shortcut, or run Vivaldi\\vivaldi.exe directly.",
                 "Data and Cache folders are created on first launch."
@@ -1619,9 +1572,9 @@
           "title": "Thorium Portable Download — No Install, Chrome++ Integrated, Built from Upstream",
           "description": "Download Thorium browser Portable for Windows x64 (AVX2) / ARM64. Built from the upstream Windows zip, Chrome++ integrated, profile kept next to the app, with SHA256 verification.",
           "h1": "Thorium Portable",
-          "lede": "Thorium is a Chromium fork aimed at performance, compiled with optimization switches that upstream leaves off. This is its Windows no-install build.",
+          "lede": "A Chromium fork aimed at speed, compiled with optimization switches upstream leaves off.",
           "upstream": "Thorium",
-          "upstreamNote": "Built from the upstream Windows zip (the x64 build uses AVX2, the ARM64 build targets arm64).",
+          "upstreamNote": "The x64 build uses AVX2, the ARM64 build targets arm64.",
           "sections": [
             {
               "heading": "What is Thorium?",
@@ -1634,13 +1587,12 @@
               "heading": "About AVX2",
               "paragraphs": [
                 "The x64 build uses AVX2 and needs an Intel or AMD processor from 2013 or later. On older machines (SSE3 / SSE4 only), get the matching version from the upstream repo and build it yourself — it isn’t offered here.",
-                "Upstream releases are currently community-maintained, and these builds follow its latest stable. If upstream returns to the original maintainer, only the config needs to change; no reinstall is needed."
+                "Upstream releases are community-maintained for now, and these builds follow its latest stable."
               ]
             },
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive for your architecture from Releases.",
                 "Extract anywhere.",
                 "Double-click 开始.bat to create the shortcut, or run Thorium\\thorium.exe directly.",
                 "On first launch, Data and Cache appear next to the Thorium folder."
@@ -1657,9 +1609,9 @@
           "title": "Opera Portable Download — No Install, Chrome++ Integrated, Daily Builds",
           "description": "Download Opera browser Portable for Windows x64 / ARM64. Built from the official offline installer, Chrome++ integrated, sidebar and built-in VPN intact, profile kept next to the app.",
           "h1": "Opera Portable",
-          "lede": "Opera without an installer, built from the official offline package. The sidebar, Workspaces, and built-in VPN are all there, and your data stays in its own folder.",
+          "lede": "Opera built from the official offline package. Sidebar, Workspaces, and the built-in VPN are all there.",
           "upstream": "Opera",
-          "upstreamNote": "Installers come from the official offline packages on ftp.opera.com. Versions match Opera Stable exactly.",
+          "upstreamNote": "Packages come from the official offline installers on ftp.opera.com, following Stable.",
           "sections": [
             {
               "heading": "What Opera ships with",
@@ -1680,7 +1632,6 @@
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive for your architecture from Releases.",
                 "Extract anywhere.",
                 "Double-click 开始.bat to create the shortcut, or run Opera\\opera.exe directly.",
                 "Data and Cache folders are created on first launch."
@@ -1697,9 +1648,9 @@
           "title": "360 极速浏览器 X Portable Download — No Install, Dual Engine",
           "description": "Download 360 极速浏览器 X Portable for Windows x64. Built from the official installer, Chrome++ integrated, profile kept next to the app, with versions tracked through the winget manifest.",
           "h1": "360 极速浏览器 X Portable",
-          "lede": "360 极速浏览器 X without an installer, built from the official package. Made for cases where IE compatibility mode is needed to reach old intranet systems.",
+          "lede": "360 极速浏览器 X without an installer. For cases where IE compatibility mode is needed to reach old intranet systems.",
           "upstream": "360 极速浏览器 X",
-          "upstreamNote": "Versions and installers come from the winget manifest 360.360Chrome.X. After an official release the manifest has to catch up, usually a few days to a few weeks behind.",
+          "upstreamNote": "Version and installer come from the winget manifest 360.360Chrome.X; after an official release the manifest has to catch up.",
           "sections": [
             {
               "heading": "Where it fits",
@@ -1718,7 +1669,6 @@
             {
               "heading": "How to use",
               "steps": [
-                "Download the 7z archive from Releases (x64 only for now).",
                 "Extract anywhere.",
                 "Double-click 开始.bat to create the shortcut, or run the main executable inside the 360ChromeX folder.",
                 "On first launch, Data and Cache appear next to the program folder."
@@ -1735,57 +1685,45 @@
         "heading": "FAQ",
         "shared": [
           {
-            "q": "How is this different from the official installer?",
-            "a": "Same engine and features — both come from official packages. Portable builds skip installation: no registry writes, no background updater. Profile and cache live in Data and Cache next to the app. Move the folder freely, or delete it to uninstall cleanly."
+            "q": "How is this different from the installed version?",
+            "a": "Same engine and features, both come from the official package. The difference is that the portable build never installs: no registry writes, no background update service, and profile and cache live in Data and Cache next to the app. Copy the whole folder anywhere, or delete it to uninstall."
           },
           {
             "q": "Does it auto-update?",
-            "a": "No. Portable builds don’t register a system updater. This project checks official channels daily with GitHub Actions and publishes new archives to Releases. Download and overwrite manually; keep the Data folder to preserve everything."
+            "a": "No. The repo checks for a new official release every day and publishes a new archive when there is one. Keep the Data folder when you overwrite and your data is all still there."
           },
           {
-            "q": "How do I verify a download wasn’t tampered with?",
-            "a": "Each Release body lists filename, size, and SHA256. After download, run certutil -hashfile yourfile.7z SHA256 in PowerShell and compare. Full build logs are public in Actions so you can match the archive to the run that produced it."
+            "q": "Where is my data, and how do I move it to another PC?",
+            "a": "In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new PC: bookmarks, passwords, extensions, and sign-ins are all in it, and it runs straight off a USB stick."
           },
           {
-            "q": "Where is my data, and how do I migrate PCs?",
-            "a": "In the Data folder next to the browser (cache in Cache). Copy the whole folder to the new machine — bookmarks, passwords, extensions, and logins come along."
+            "q": "Can I put the data folder on another drive?",
+            "a": "Yes. Edit the data_dir and cache_dir lines in chrome++.ini inside the browser folder, then restart. The file is UTF-16, so if you re-save it from Notepad pick Unicode or the change is silently ignored."
           },
           {
-            "q": "Can I move the data folder somewhere else?",
-            "a": "Yes. The location is set by chrome++.ini inside the browser folder — edit the data_dir and cache_dir lines. Both an absolute path and %app% with relative levels work, where %app% is the folder holding the browser executable. Save and restart the browser; the folders are created at the new location. Two caveats: the file is UTF-16 encoded, so if you re-save it from Notepad pick Unicode or the config is silently ignored; and the default path already follows the program around, so you only need to change this to put data outside the program folder (on a larger partition, for example)."
-          },
-          {
-            "q": "Antivirus flags the file. What now?",
-            "a": "Chrome++ implements portability by injecting version.dll into the browser process (DLL side-loading). Some security tools heuristically flag that. Build scripts, workflows, and logs are public on GitHub; archives come from GitHub Actions with SHA256. You can also build locally from the repo if you prefer."
+            "q": "Antivirus or SmartScreen flags the archive. What now?",
+            "a": "Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally."
           },
           {
             "q": "Is 32-bit or Windows 7 supported?",
-            "a": "Most products ship both Windows x64 and ARM64 (Windows on Arm) builds; 360 Chrome X is x64 only, and no 32-bit builds are published. System requirements follow the upstream browsers, which have dropped Windows 7 / 8.1 — use Windows 10 or 11."
+            "a": "There are no 32-bit builds. System requirements follow upstream, and every one of them has dropped Windows 7 / 8.1. Use Windows 10 or 11."
           },
           {
             "q": "Can I run it next to an installed browser?",
-            "a": "Yes. Portable builds use an isolated profile directory and can run side by side with an installed copy."
+            "a": "Yes. Each keeps its own data."
           },
           {
-            "q": "Is this paid or ad-supported?",
-            "a": "Neither. The pipeline only unpacks, integrates Chrome++, injects, and compresses — no homepage changes, no preinstalled extensions, no bundled promo. Source is MIT-licensed and fully public."
+            "q": "Can I sign in and sync?",
+            "a": "Yes, sync works the same as the installed version. A portable folder on a shared PC still holds those credentials, so treat the whole folder as sensitive data."
           },
           {
-            "q": "Windows SmartScreen or Defender flags the download. Is it safe?",
-            "a": "SmartScreen reputation is built per-file over time; brand-new GitHub Release assets often look unknown. Defender may also heuristically flag Chrome++ because it injects version.dll (a side-loading technique). The build scripts, workflows, and full logs are public on GitHub, archives ship from GitHub Actions with SHA256, and you can build locally from source if you prefer. If you still prefer not to run it, skip the download — nothing here is forced."
-          },
-          {
-            "q": "Can I sign in to Google or Microsoft and use sync?",
-            "a": "Yes. Profile data lives in the portable Data folder, so bookmarks, passwords, and extensions sync the same way as an installed browser. Remember that a portable profile on a shared or public PC still contains those credentials — treat the folder like any other sensitive data."
-          },
-          {
-            "q": "Does it run from a USB drive or another PC?",
-            "a": "Yes. Extract the archive anywhere with write access (USB stick, external disk, another computer). User data stays next to the app. Some security software may still block execution from removable media; if that happens, copy the folder to a local disk first."
+            "q": "Is it paid, or ad-supported?",
+            "a": "Neither. The scripts only unpack, inject, and compress, and the source is public under MIT."
           }
         ]
       },
       "footer": {
-        "tagline": "Open-source automated portable builds of Chromium-family browsers. Browser binaries belong to their vendors; build scripts are MIT licensed.",
+        "tagline": "An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.",
         "credits": [
           {
             "label": "Portability layer",
@@ -1806,9 +1744,9 @@
       },
       "verify": {
         "heading": "Verify your download",
-        "description": "Every Release lists the SHA256 of each archive. Run one PowerShell command after download and compare — a match means the file is byte-identical to the build output.",
+        "description": "The Release body lists the SHA256 of every archive. Run one line in PowerShell after downloading; if it matches the table, the file was not changed.",
         "command": "certutil -hashfile .\\{asset} SHA256",
-        "note": "Build logs are public on GitHub Actions, so you can confirm the archive came from that exact run."
+        "note": "Build logs are in Actions, so you can check that the archive came from that build."
       }
     },
     "zh-TW": {
@@ -1842,7 +1780,7 @@
         "repoLink": "倉庫",
         "browsers": "瀏覽器",
         "upstreamCredits": "上游與致謝",
-        "footerStamp": "版本資訊更新於 {date}",
+        "footerStamp": "版本資料更新於 {date}",
         "assetHintSuffix": "版本號_日期.",
         "channel": "通道"
       },
@@ -1852,102 +1790,92 @@
       "home": {
         "title": "8 個瀏覽器可攜版下載 — Chrome / Edge / Brave / Vivaldi / Opera · 免安裝每日建置",
         "description": "開源可重現的 Chromium 系可攜版：Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 極速瀏覽器 X 的 Windows x64 / ARM64 免安裝版本。整合 Chrome++，每日跟隨官方版本自動建置，SHA256 校驗並實機驗證可攜性。",
-        "eyebrow": "Windows x64 / ARM64 · 免安裝 · 開源自動建置",
         "h1": "瀏覽器可攜版合輯",
-        "lede": "免安裝、不寫登錄檔、資料留在自己的資料夾裡。由 GitHub Actions 每日跟隨官方版本自動建置，建置過程與校驗日誌全部公開可查。",
+        "lede": "免安裝、不寫登錄檔，使用者資料和快取在自己的資料夾裡。",
         "stats": [
           {
-            "value": "21",
-            "label": "建置目標",
-            "detail": "8 個瀏覽器 · Stable / Beta / Dev"
+            "value": "8",
+            "label": "個瀏覽器",
+            "detail": "共 21 個壓縮檔，含 ARM64"
           },
           {
             "value": "每日",
-            "label": "自動跟隨上游",
-            "detail": "官方一發新版即自動打包"
-          },
-          {
-            "value": "SHA256",
-            "label": "全流程校驗",
-            "detail": "核對上游雜湊，逐位元組校驗下載"
+            "label": "檢查上游",
+            "detail": "官方發佈當天出包"
           },
           {
             "value": "實機",
             "label": "啟動驗證",
-            "detail": "發佈前真實啟動，確認資料不外洩"
+            "detail": "確認資料落在解壓目錄"
           }
         ]
       },
       "downloads": {
         "heading": "下載",
-        "description": "選擇瀏覽器、通道與架構（x64 或 ARM64）。所有壓縮檔由 GitHub Actions 自動建置並直接發佈到對應倉庫的 Releases。"
+        "description": "選瀏覽器、通道和架構，壓縮檔都在對應倉庫的 Releases 裡。"
       },
       "trust": {
-        "heading": "為什麼值得用這一份",
-        "description": "網路上的「綠色版」大多來路不明。這個專案的每一步都能被你自己覆核。",
+        "heading": "來源與驗證",
+        "description": "網路上的綠色版大多來路不明，這裡的每一步你都能自己覆核。",
         "items": [
           {
-            "title": "安裝檔直接來自官方",
-            "body": "Chrome 走 Google Omaha 更新 API，Edge 走微軟 CDP 介面，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi 與 Opera 取官方下載站直連，360 極速瀏覽器 X 經 winget 清單跟進，沒有第三方中轉下載。"
+            "title": "安裝檔來自官方",
+            "body": "Chrome 走 Google 更新介面，Edge 走微軟介面，Brave / Helium / Thorium 取上游 GitHub Release，Vivaldi、Opera 取官方下載站，360 極速 X 經 winget 清單。沒有第三方中轉。"
           },
           {
-            "title": "雜湊對得上才繼續",
-            "body": "上游給出的 SHA256 會先被記錄，下載時邊下邊算，對不上立刻中止建置，絕不會把一個來路可疑的安裝檔打進壓縮檔。"
+            "title": "雜湊對不上就不打包",
+            "body": "下載時邊下邊算 SHA256，和上游給的值不一致就中止。"
           },
           {
-            "title": "注入結果會被驗證",
-            "body": "打包完成後會解析 PE 匯入表，確認 Chrome++ 的 version.dll 真的以相對路徑注入成功，而不是「看起來成功了」。"
+            "title": "注入結果有驗證",
+            "body": "打包後解析 PE 匯入表，確認 version.dll 真的以相對路徑注入成功。"
           },
           {
-            "title": "發佈前真的跑一遍",
-            "body": "解壓縮成品壓縮檔、啟動瀏覽器、確認使用者資料目錄確實落在解壓縮目錄內——可攜性是被驗證過的，不是宣稱的。"
+            "title": "發佈前啟動一次",
+            "body": "解壓成品啟動瀏覽器，確認使用者資料目錄落在解壓目錄裡。"
           },
           {
-            "title": "沒有閉源環節",
-            "body": "建置腳本、工作流程、每一次建置的完整日誌都在 GitHub 上公開，壓縮檔的 SHA256 寫在 Release 內文裡，可自行比對。"
-          },
-          {
-            "title": "不夾帶任何東西",
-            "body": "只做解包、整合 Chrome++、注入、壓縮四件事。不改首頁、不裝擴充、不加推廣，原始碼可逐行核對。"
+            "title": "原始碼和日誌都公開",
+            "body": "建置腳本、工作流程、每次建置的日誌都在 GitHub 上。只做解包、注入、壓縮，不改首頁、不裝擴充功能。"
           }
         ]
       },
       "features": {
-        "heading": "開箱即用的增強",
-        "description": "整合 Bush2021/chrome_plus，以下功能預設啟用，都可以在 chrome++.ini 裡改或關掉。",
+        "heading": "預設開啟的增強",
+        "description": "由 chrome++ 提供，都能在 chrome++.ini 裡改或關掉。",
         "items": [
-          "使用者資料與快取存放在程式同級的 Data、Cache 資料夾",
-          "連按兩下關閉分頁，並保留最後一個分頁",
-          "滑鼠停留在標籤列時用滾輪切換分頁",
+          "資料與快取在程式同級的 Data、Cache 資料夾",
+          "連按兩下關閉分頁，保留最後一個分頁",
+          "滑鼠停在分頁列時用滾輪切換分頁",
           "網址列內容與書籤在新建前景分頁中開啟",
           "免驗證系統登入密碼即可檢視已儲存的密碼",
-          "右鍵關閉分頁、老闆鍵、翻譯快速鍵、按鍵映射、啟動與結束鉤子等擴充能力（預設未啟用）"
+          "右鍵關閉分頁、老闆鍵、快速鍵對應等擴充能力（預設未啟用）"
         ]
       },
       "repos": {
         "chrome": {
-          "summary": "Google Chrome 可攜版，同一個 Release 下同時維護 Stable 與 Beta 兩個通道。"
+          "summary": "跟隨 Chrome 正式版，適合日常使用。"
         },
         "edge": {
-          "summary": "Microsoft Edge 可攜版，Stable / Beta / Dev 三個通道，使用微軟官方離線安裝檔建置。"
+          "summary": "用微軟官方離線包建置，垂直分頁、集錦都在。"
         },
         "helium": {
-          "summary": "Helium 可攜版，追蹤上游 Windows x64 正式版建置。"
+          "summary": "imputnet/helium 正式版，預設去廣告、去遙測。"
         },
         "brave": {
-          "summary": "Brave 可攜版，直接取官方 GitHub Release 的 zip 重新打包。"
+          "summary": "Shields 廣告攔截與追蹤保護預設開啟。"
         },
         "vivaldi": {
-          "summary": "Vivaldi 可攜版，用官網下載直連的官方安裝檔建置。"
+          "summary": "分頁堆疊、快速指令、側邊欄都保留。"
         },
         "thorium": {
-          "summary": "Thorium 可攜版，基於上游 Windows zip 建置。"
+          "summary": "面向效能的 Chromium 分支，x64 是 AVX2 建置。"
         },
         "opera": {
-          "summary": "Opera 可攜版，用官方離線安裝檔建置。"
+          "summary": "側邊欄、工作區、內建 VPN 都在。"
         },
         "cse360": {
-          "summary": "360 極速瀏覽器 X 可攜版，版本經 winget 清單跟進。"
+          "summary": "雙核瀏覽器，有 IE 相容模式。"
         }
       },
       "reposSection": {
@@ -1958,112 +1886,111 @@
         "chrome-stable": {
           "title": "Chrome 可攜版",
           "highlight": "日常使用推薦",
-          "summary": "跟隨 Google Chrome 正式版通道，適合作為主力瀏覽器長期使用。"
+          "summary": "跟隨 Chrome 正式版，適合日常使用。"
         },
         "chrome-stable-arm64": {
           "title": "Chrome 可攜版 ARM64",
           "highlight": "Windows on Arm 裝置",
-          "summary": "針對 Windows on Arm 裝置（Snapdragon X 這類 ARM64 機器），流程與 x64 版一致，資料目錄別共用。"
+          "summary": "Windows on Arm 版本，資料目錄別和 x64 共用。"
         },
         "chrome-beta": {
           "title": "Chrome 可攜版 Beta",
-          "highlight": "搶先體驗新特性",
-          "summary": "跟隨 Chrome Beta 通道，提前幾週體驗新功能，不建議與 Stable 共用同一份資料目錄。"
+          "highlight": "搶先體驗",
+          "summary": "比正式版領先約四週，別和 Stable 共用資料目錄。"
         },
         "chrome-beta-arm64": {
           "title": "Chrome 可攜版 Beta ARM64",
           "highlight": "ARM64 搶先體驗",
-          "summary": "Chrome Beta 的 Windows on Arm 建置，比正式版領先約四週，同樣別共用資料目錄。"
+          "summary": "Beta 的 Windows on Arm 版本。"
         },
         "edge-stable": {
           "title": "Edge 可攜版",
           "highlight": "微軟生態相容",
-          "summary": "使用微軟官方離線安裝檔建置，保留 Edge 的垂直標籤頁、集錦等內建能力。"
+          "summary": "垂直分頁、集錦等內建功能都在。"
         },
         "edge-stable-arm64": {
           "title": "Edge 可攜版 ARM64",
           "highlight": "ARM64 裝置專用",
-          "summary": "針對 Windows on Arm，使用微軟官方 ARM64 離線安裝檔建置，垂直標籤頁、集錦等能力照常可用。"
+          "summary": "Edge 的 Windows on Arm 版本。"
         },
         "helium-stable": {
           "title": "Helium 可攜版",
           "highlight": "去廣告去遙測",
-          "summary": "基於 imputnet/helium 的正式版建置，一個預設去廣告、去遙測的 Chromium 分支。"
+          "summary": "預設去廣告、去遙測。"
         },
         "helium-stable-arm64": {
           "title": "Helium 可攜版 ARM64",
           "highlight": "ARM64 去廣告去遙測",
-          "summary": "Helium 的 Windows on Arm 建置，跟隨上游 arm64 正式版，預設去廣告、去遙測。"
+          "summary": "Helium 的 Windows on Arm 版本。"
         },
         "edge-beta": {
           "title": "Edge 可攜版 Beta",
-          "highlight": "搶先體驗新版",
-          "summary": "跟隨 Edge Beta 通道，比正式版領先約四週，不建議與 Stable 共用同一份資料目錄。"
+          "highlight": "搶先體驗",
+          "summary": "比正式版領先約四週。"
         },
         "edge-beta-arm64": {
           "title": "Edge 可攜版 Beta ARM64",
           "highlight": "ARM64 搶先體驗",
-          "summary": "Edge Beta 的 Windows on Arm 建置，領先正式版約四週，別和 x64 共用資料目錄。"
+          "summary": "Beta 的 Windows on Arm 版本。"
         },
         "edge-dev": {
           "title": "Edge 可攜版 Dev",
           "highlight": "每週更新",
-          "summary": "跟隨 Edge Dev 通道，每週更新，穩定性低於 Beta，適合驗證網站相容性。"
+          "summary": "每週更新，拿來測試網站相容性。"
         },
         "edge-dev-arm64": {
           "title": "Edge 可攜版 Dev ARM64",
           "highlight": "ARM64 每週更新",
-          "summary": "Edge Dev 的 Windows on Arm 建置，每週更新，只建議拿來測試相容性。"
+          "summary": "Dev 的 Windows on Arm 版本。"
         },
         "brave-stable": {
           "title": "Brave 可攜版",
-          "highlight": "預設攔截廣告",
-          "summary": "跟隨 Brave 正式版通道，Shields 廣告攔截與追蹤保護預設開啟。"
+          "highlight": "預設攔廣告",
+          "summary": "Shields 攔截預設開啟。"
         },
         "brave-stable-arm64": {
           "title": "Brave 可攜版 ARM64",
           "highlight": "Windows on Arm",
-          "summary": "面向 Windows on Arm 裝置的 Brave 正式版，流程與 x64 一致，資料目錄別共用。"
+          "summary": "Brave 的 Windows on Arm 版本。"
         },
         "vivaldi-stable": {
           "title": "Vivaldi 可攜版",
           "highlight": "高度可自訂",
-          "summary": "跟隨 Vivaldi 正式版，標籤堆疊、快速指令、側邊欄這些內建功能都在。"
+          "summary": "分頁堆疊、快速指令、側邊欄都在。"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi 可攜版 ARM64",
           "highlight": "ARM64 裝置專用",
-          "summary": "Vivaldi 的 Windows on Arm 建置，用官方 arm64 安裝檔，功能與 x64 一致。"
+          "summary": "Vivaldi 的 Windows on Arm 版本。"
         },
         "thorium-stable": {
           "title": "Thorium 可攜版",
           "highlight": "AVX2 · 追求效能",
-          "summary": "x64 版是 AVX2 建置，需要 2013 年後的處理器；跟隨上游發佈通道。"
+          "summary": "x64 是 AVX2 建置，需要 2013 年後的處理器。"
         },
         "thorium-stable-arm64": {
           "title": "Thorium 可攜版 ARM64",
           "highlight": "ARM64 追求效能",
-          "summary": "Thorium 的 Windows on Arm 建置，跟隨上游 arm64 版本。"
+          "summary": "Thorium 的 Windows on Arm 版本。"
         },
         "opera-stable": {
           "title": "Opera 可攜版",
           "highlight": "側邊欄與免費 VPN",
-          "summary": "跟隨 Opera 正式版，側邊欄、工作區與內建 VPN 保持可用。"
+          "summary": "側邊欄、工作區、內建 VPN 都在。"
         },
         "opera-stable-arm64": {
           "title": "Opera 可攜版 ARM64",
           "highlight": "ARM64 裝置專用",
-          "summary": "Opera 的 Windows on Arm 版本，用官方 arm64 離線安裝檔建置。"
+          "summary": "Opera 的 Windows on Arm 版本。"
         },
         "cse360-stable": {
           "title": "360 極速瀏覽器 X 可攜版",
           "highlight": "雙核相容",
-          "summary": "x64 正式版，版本跟著 winget 清單走，官方發佈後通常滯後數天到數週。"
+          "summary": "版本跟 winget 清單走，官方發佈後通常落後幾天到數週。"
         }
       },
       "pageChrome": {
-        "eyebrow": "{upstream} · Windows x64 / ARM64 · 免安裝",
-        "downloadsNote": "壓縮檔直接來自 {repo} 倉庫的 Releases，附帶 SHA256 校驗值。"
+        "downloadsNote": "壓縮檔來自 {repo} 的 Releases，附 SHA256。"
       },
       "pages": {
         "chrome": {
@@ -2071,14 +1998,14 @@
           "title": "Chrome 可攜版下載 — 免安裝綠色版，整合 Chrome++，每日自動建置",
           "description": "Google Chrome 可攜版（綠色免安裝版）下載，Windows x64 / ARM64，Stable 與 Beta 雙通道，整合 Chrome++，資料保存在程式同級目錄，每日自動跟隨官方版本並提供 SHA256 校驗。",
           "h1": "Chrome 可攜版",
-          "lede": "Google Chrome 的免安裝版本。解壓縮即用，不寫登錄檔，使用者資料與快取都留在程式同級目錄，刪掉資料夾就等於解除安裝乾淨。",
+          "lede": "Google Chrome 的免安裝版本。解壓即用，資料留在自己的資料夾裡，刪掉資料夾就是解除安裝。",
           "upstream": "Google Chrome",
-          "upstreamNote": "安裝檔來自 Google Omaha 官方更新介面，版本號與 Chrome 官方 Stable / Beta 分支完全一致。",
+          "upstreamNote": "版本號與 Chrome 官方 Stable / Beta 通道一致。",
           "sections": [
             {
               "heading": "和安裝版有什麼差別",
               "paragraphs": [
-                "功能上沒有差別，同一個官方安裝檔解包而來，瀏覽器核心、擴充生態、帳號同步都一樣。差別在於它不進行「安裝」這個動作："
+                "功能上沒有差別，同一個官方安裝包解出來的，核心、擴充生態、帳號同步都一樣。差別在於它不做「安裝」這個動作："
               ],
               "list": [
                 "不寫登錄檔，不註冊系統服務，不建立背景自動更新工作",
@@ -2092,13 +2019,12 @@
               "heading": "選 Stable 還是 Beta",
               "paragraphs": [
                 "日常使用選 Stable，也就是檔名裡帶 stable 的那個壓縮檔。Beta 通道比正式版領先大約四周，用來提前體驗新功能或驗證網站相容性。",
-                "兩個通道發佈在同一個 GitHub Release 下，可以同時下載。但不建議讓 Stable 與 Beta 交替讀寫同一份 Data 目錄——Chrome 的使用者資料格式在版本回退時可能讀不出來，表現為閃退或無法啟動。真要兩個都用，就解壓縮到兩個互不相干的目錄。"
+                "兩個通道在同一條 Release 下，可以同時下載。但別讓 Stable 和 Beta 交替讀寫同一份 Data 目錄，版本回退時 Chrome 可能讀不出舊資料，表現是閃退或開不起來。兩個都要就解壓到兩個目錄。"
               ]
             },
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載對應通道的 7z 壓縮檔。",
                 "解壓縮到任意位置，例如 D:\\PortableApps\\ 或 USB 隨身碟。",
                 "連按兩下目錄裡的「開始.bat」建立桌面捷徑，也可以直接執行 Chrome\\chrome.exe。",
                 "首次啟動後會在 Chrome 資料夾同級產生 Data 與 Cache 兩個目錄，你的所有資料都在裡面。"
@@ -2125,9 +2051,9 @@
           "title": "Edge 可攜版下載 — 免安裝綠色版，整合 Chrome++，每日自動建置",
           "description": "Microsoft Edge 可攜版（綠色免安裝版）下載，Windows x64 / ARM64 Stable 通道，整合 Chrome++，資料保存在程式同級目錄，使用微軟官方離線安裝檔每日自動建置並提供 SHA256 校驗。",
           "h1": "Edge 可攜版",
-          "lede": "Microsoft Edge 的免安裝版本，用微軟官方離線安裝檔建置。適合想要 Edge 的相容性和內建功能，又不希望它把自己寫進系統的人。",
+          "lede": "用微軟官方離線包建置的 Edge。想用它的相容性和內建功能，又不想讓它寫進系統時用這個。",
           "upstream": "Microsoft Edge",
-          "upstreamNote": "安裝檔來自微軟官方 CDP 介面，Stable / Beta / Dev 三個頻道各自按 app_id 取包，版本號與對應官方頻道一致。",
+          "upstreamNote": "版本號與微軟對應通道一致。",
           "sections": [
             {
               "heading": "為什麼要一個可攜版 Edge",
@@ -2139,13 +2065,12 @@
                 "使用者資料與快取保存在解壓根目錄的 Data 與 Cache 目錄",
                 "不寫登錄檔、不註冊更新服務，刪除資料夾即解除安裝",
                 "適合放在 USB 隨身碟裡，或在公司電腦上用一份不受管控原則影響的瀏覽器設定",
-                "垂直標籤頁、集錦、Copilot 等 Edge 內建功能保持可用"
+                "垂直分頁、集錦、Copilot 等 Edge 內建功能保持可用"
               ]
             },
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載 Edge_Portable_Win64 開頭的 7z 壓縮檔。",
                 "解壓縮到任意位置。",
                 "連按兩下「開始.bat」建立捷徑，或直接執行 Microsoft\\Edge\\Application 下版本目錄裡的 msedge.exe。",
                 "首次啟動後會在解壓根目錄產生 Data 與 Cache 目錄，所有資料都在裡面。"
@@ -2172,9 +2097,9 @@
           "title": "Helium 可攜版下載 — 去廣告去遙測的 Chromium 分支，免安裝綠色版",
           "description": "Helium 瀏覽器可攜版（綠色免安裝版）下載，Windows x64 / ARM64，整合 Chrome++，基於 imputnet/helium 上游正式版建置，每日自動跟隨並提供 SHA256 校驗。",
           "h1": "Helium 可攜版",
-          "lede": "Helium 是一個預設去廣告、去遙測的 Chromium 分支。這裡提供它的 Windows x64 免安裝版本。",
+          "lede": "預設去廣告、去遙測的 Chromium 分支，Windows x64 / ARM64 免安裝版。",
           "upstream": "Helium",
-          "upstreamNote": "追蹤 imputnet/helium-windows 的官方正式版 Release。",
+          "upstreamNote": "跟隨 imputnet/helium-windows 的正式版。",
           "sections": [
             {
               "heading": "Helium 是什麼",
@@ -2187,20 +2112,12 @@
               "heading": "版本與更新",
               "paragraphs": [
                 "上游目前只發佈正式版 Release，本倉庫每天檢查並自動打包最新版本。每個上游版本都會建立一條新的 GitHub Release，歷史建置可回溯下載。",
-                "更新時關閉瀏覽器，備份與舊版 Helium 資料夾同級（解壓根目錄下）的 Data 目錄，刪除舊資料夾，把新版解壓到同一目錄，再把 Data 放回新版 Helium 資料夾旁邊。"
-              ]
-            },
-            {
-              "heading": "正式版和預先發行版",
-              "paragraphs": [
-                "檔名不帶 Preview 的是正式版，日常使用選它。帶 Preview 的是上游最新預先發行版本，用來提前驗證上游改動，穩定性沒有保證。",
-                "兩個包放在同一個 GitHub Release 下。如果某次只有正式版更新、預先發行版沒動，建置流程會自動把上一版的預先發行壓縮檔保留在新 Release 裡，所以你總能在最新一條 Release 裡同時拿到兩個包。"
+                "更新時關掉瀏覽器，備份解壓根目錄的 Data 目錄，刪掉舊資料夾，把新版解壓到同一位置，再把 Data 放回去。"
               ]
             },
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載需要的壓縮檔。",
                 "解壓縮到任意位置。",
                 "連按兩下「開始.bat」建立桌面捷徑，或直接執行 Helium\\chrome.exe。",
                 "使用者資料與快取會產生在與 Helium 資料夾同級的 Data 與 Cache 目錄（解壓根目錄下）。"
@@ -2220,15 +2137,15 @@
           "title": "Brave 可攜版下載 — 免安裝綠色版，整合 Chrome++，每日自動建置",
           "description": "Brave 瀏覽器可攜版（綠色免安裝版）下載，Windows x64 / ARM64，直接取官方 GitHub Release 的 zip 建置，Shields 攔截預設開啟，整合 Chrome++，每日自動跟隨並提供 SHA256 校驗。",
           "h1": "Brave 可攜版",
-          "lede": "Brave 的免安裝版本，直接由官方發佈的 zip 重新打包。解壓縮即用，不寫登錄檔，廣告攔截設定跟著資料夾一起走。",
+          "lede": "官方 zip 重新打包的 Brave，解壓即用，廣告攔截設定跟著資料夾走。",
           "upstream": "Brave",
-          "upstreamNote": "安裝檔取自 brave/brave-browser 官方 GitHub Release，版本號與 Brave 正式版一致。",
+          "upstreamNote": "版本號與 Brave 官方正式版一致。",
           "sections": [
             {
               "heading": "Brave 是什麼",
               "paragraphs": [
                 "Brave 基於 Chromium，把廣告與追蹤腳本攔截做成預設行為：內建的 Shields 會在每個網站上攔第三方追蹤、指紋腳本和大多數廣告，不需要額外裝擴充功能，也不依賴訂閱清單以外的雲端判斷。",
-                "它同時保留完整的 Chromium 擴充生態，Chrome 商店裡的擴充功能可以直接裝。Tor 隱私視窗和 Brave Rewards 也都在，前者用洋蔥路由開啟標籤頁，後者預設關閉、不影響日常使用。"
+                "它同時保留完整的 Chromium 擴充生態，Chrome 商店裡的擴充功能可以直接裝。Tor 隱私視窗和 Brave Rewards 也都在，前者用洋蔥路由開啟分頁，後者預設關閉、不影響日常使用。"
               ]
             },
             {
@@ -2243,7 +2160,6 @@
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載對應架構的 7z 壓縮檔。",
                 "解壓縮到任意位置，例如 D:\\PortableApps\\ 或 USB 隨身碟。",
                 "連按兩下目錄裡的「开始.bat」建立桌面捷徑，也可以直接執行 Brave\\brave.exe。",
                 "首次啟動後會在 Brave 資料夾同級產生 Data 和 Cache，資料都在裡面。"
@@ -2260,9 +2176,9 @@
           "title": "Vivaldi 可攜版下載 — 免安裝綠色版，整合 Chrome++，每日自動建置",
           "description": "Vivaldi 瀏覽器可攜版（綠色免安裝版）下載，Windows x64 / ARM64，用官網官方安裝檔建置，整合 Chrome++，資料保存在程式同級目錄，每日自動跟隨並提供 SHA256 校驗。",
           "h1": "Vivaldi 可攜版",
-          "lede": "Vivaldi 的免安裝版本，用官方安裝檔建置。標籤堆疊、快速指令、側邊欄這些內建功能都在，資料留在自己的資料夾裡。",
+          "lede": "用官方安裝檔建置的 Vivaldi，分頁堆疊、快速指令、側邊欄都在。",
           "upstream": "Vivaldi",
-          "upstreamNote": "安裝檔取自 vivaldi.com 的官方下載直連，跟隨正式版通道。",
+          "upstreamNote": "安裝檔取自 vivaldi.com 官方下載直連，跟隨正式版。",
           "sections": [
             {
               "heading": "Vivaldi 的特色",
@@ -2283,7 +2199,6 @@
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載對應架構的 7z 壓縮檔。",
                 "解壓縮到任意位置。",
                 "連按兩下「开始.bat」建立捷徑，或直接執行 Vivaldi\\vivaldi.exe。",
                 "首次啟動後會自動產生 Data 和 Cache 目錄。"
@@ -2300,9 +2215,9 @@
           "title": "Thorium 可攜版下載 — 免安裝綠色版，整合 Chrome++，跟隨上游建置",
           "description": "Thorium 瀏覽器可攜版（綠色免安裝版）下載，Windows x64（AVX2）/ ARM64，基於上游 Windows zip 建置，整合 Chrome++，資料保存在程式同級目錄並提供 SHA256 校驗。",
           "h1": "Thorium 可攜版",
-          "lede": "Thorium 是面向效能的 Chromium 分支，編譯時打開了上游預設關閉的最佳化開關。這裡提供它的 Windows 免安裝版本。",
+          "lede": "面向效能的 Chromium 分支，編譯時打開了上游預設關閉的最佳化開關。",
           "upstream": "Thorium",
-          "upstreamNote": "基於上游發佈的 Windows zip（x64 為 AVX2 建置，ARM64 為 arm64 建置）。",
+          "upstreamNote": "x64 為 AVX2 建置，ARM64 為 arm64 建置。",
           "sections": [
             {
               "heading": "Thorium 是什麼",
@@ -2315,13 +2230,12 @@
               "heading": "關於 AVX2",
               "paragraphs": [
                 "x64 版用的是 AVX2 建置，需要 2013 年之後的 Intel / AMD 處理器。更舊的機器（只支援 SSE3 / SSE4）請到上游倉庫下載對應版本自行建置，這裡不提供。",
-                "上游目前由社群代管發佈，建置跟隨其最新正式版；上游切回原維護者後照著改設定即可，不需要重新安裝。"
+                "上游目前由社群代管發佈，這裡跟著它的最新正式版走。"
               ]
             },
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載對應架構的 7z 壓縮檔。",
                 "解壓縮到任意位置。",
                 "連按兩下「开始.bat」建立捷徑，或直接執行 Thorium\\thorium.exe。",
                 "首次啟動後會在 Thorium 資料夾同級產生 Data 和 Cache。"
@@ -2338,14 +2252,14 @@
           "title": "Opera 可攜版下載 — 免安裝綠色版，整合 Chrome++，每日自動建置",
           "description": "Opera 瀏覽器可攜版（綠色免安裝版）下載，Windows x64 / ARM64，用官方離線安裝檔建置，整合 Chrome++，側邊欄與內建 VPN 保持可用，資料保存在程式同級目錄。",
           "h1": "Opera 可攜版",
-          "lede": "Opera 的免安裝版本，用官方離線安裝檔建置。側邊欄、工作區和內建 VPN 都在，資料留在自己的資料夾裡。",
+          "lede": "用官方離線包建置的 Opera，側邊欄、工作區、內建 VPN 都在。",
           "upstream": "Opera",
-          "upstreamNote": "安裝檔取自 ftp.opera.com 的官方離線安裝檔，版本號與 Opera 正式版一致。",
+          "upstreamNote": "安裝檔取自 ftp.opera.com 官方離線包，跟隨正式版。",
           "sections": [
             {
               "heading": "Opera 內建的東西",
               "paragraphs": [
-                "Opera 基於 Chromium，但在介面層加了自己的東西：可收合的側邊欄能掛 WhatsApp、Telegram、網頁面板，工作區（Workspaces）把標籤頁分組隔開，影片彈出視窗讓影片脫離標籤頁獨立播放。",
+                "Opera 基於 Chromium，但在介面層加了自己的東西：可收合的側邊欄能掛 WhatsApp、Telegram、網頁面板，工作區（Workspaces）把分頁分組隔開，影片彈出視窗讓影片脫離分頁獨立播放。",
                 "它還有一個免費的內建 VPN，本質是瀏覽器代理而非完整 VPN，用來繞過地域限制或公共 Wi-Fi 下的嗅探夠用，但不要當成隱私工具。"
               ]
             },
@@ -2361,7 +2275,6 @@
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載對應架構的 7z 壓縮檔。",
                 "解壓縮到任意位置。",
                 "連按兩下「开始.bat」建立捷徑，或直接執行 Opera\\opera.exe。",
                 "首次啟動後會自動產生 Data 和 Cache 目錄。"
@@ -2378,9 +2291,9 @@
           "title": "360 極速瀏覽器 X 可攜版下載 — 免安裝綠色版，雙核相容",
           "description": "360 極速瀏覽器 X 可攜版（綠色免安裝版）下載，Windows x64，用官方安裝檔建置，整合 Chrome++，資料保存在程式同級目錄，版本經 winget 清單跟進。",
           "h1": "360 極速瀏覽器 X 可攜版",
-          "lede": "360 極速瀏覽器 X 的免安裝版本，用官方安裝檔建置。適合需要 IE 相容模式存取老舊內網系統的場景。",
+          "lede": "360 極速瀏覽器 X 的免安裝版本。需要 IE 相容模式存取老舊內網系統時用它。",
           "upstream": "360 極速瀏覽器 X",
-          "upstreamNote": "版本與安裝檔由 winget 清單 360.360Chrome.X 提供，官方發佈後需等清單更新，通常滯後數天到數週。",
+          "upstreamNote": "版本和安裝檔由 winget 清單 360.360Chrome.X 提供，官方發佈後要等清單更新。",
           "sections": [
             {
               "heading": "適合什麼場景",
@@ -2399,7 +2312,6 @@
             {
               "heading": "怎麼用",
               "steps": [
-                "從 Releases 頁面下載 7z 壓縮檔（目前只有 x64）。",
                 "解壓縮到任意位置。",
                 "連按兩下「开始.bat」建立捷徑，或直接執行 360ChromeX 目錄裡的主程式。",
                 "首次啟動後會在程式資料夾同級產生 Data 和 Cache。"
@@ -2416,52 +2328,40 @@
         "heading": "常見問題",
         "shared": [
           {
-            "q": "可攜版和官方安裝版有什麼差別？",
-            "a": "核心和功能完全一樣，都來自官方安裝檔。差別是可攜版不執行安裝：不寫登錄檔、不註冊背景更新服務，使用者資料與快取保存在程式同級的 Data、Cache 資料夾裡。整個目錄可以隨意搬動或拷進 USB 隨身碟，刪除資料夾就等於解除安裝乾淨。"
+            "q": "可攜版和安裝版有什麼差別？",
+            "a": "核心和功能一樣，都來自官方安裝檔。差別是可攜版不執行安裝：不寫登錄檔、不註冊背景更新服務，資料和快取放在程式同級的 Data、Cache 裡。整個目錄可以拷走，刪掉資料夾就是解除安裝。"
           },
           {
             "q": "會自動更新嗎？",
-            "a": "不會。可攜版不註冊系統更新服務，所以不會在背景自己升級。本專案每天用 GitHub Actions 檢查官方是否發佈新版本，有就自動建置並發佈到 Releases，你手動下載覆蓋即可，更新時保留 Data 目錄就能留住全部資料。"
+            "a": "不會。倉庫每天檢查官方有沒有新版，有就發新壓縮檔；覆蓋時留著 Data 目錄，資料都在。"
           },
           {
-            "q": "怎麼確認下載的檔案沒被竄改？",
-            "a": "每個 Release 的內文裡都有一張校驗表，列出每個壓縮檔的檔名、大小和 SHA256。下載後在 PowerShell 裡執行 certutil -hashfile 檔名.7z SHA256，把輸出和表裡的值比對一致即可。建置全過程的日誌也公開在 Actions 裡，可以核對壓縮檔確實由那次建置產出。"
+            "q": "資料存在哪，換電腦怎麼帶走？",
+            "a": "存在瀏覽器資料夾同級的 Data（快取在 Cache）。整個資料夾拷到新電腦就行，書籤、密碼、擴充功能、登入狀態都在裡面，放 USB 隨身碟上也能直接執行。"
           },
           {
-            "q": "使用者資料保存在哪裡？換電腦怎麼遷移？",
-            "a": "保存在瀏覽器資料夾同級的 Data 目錄（快取在 Cache 目錄）。遷移時把整個資料夾拷到新電腦就行，書籤、密碼、擴充、登入狀態都會跟著走，不需要重新設定。"
+            "q": "能把資料目錄放到別的磁碟嗎？",
+            "a": "可以，改瀏覽器資料夾裡 chrome++.ini 的 data_dir 和 cache_dir 兩行，重新啟動後生效。這個檔案是 UTF-16 編碼，用記事本改完要另存為 Unicode，否則不會生效。"
           },
           {
-            "q": "可以把資料目錄改到別的位置嗎？",
-            "a": "可以。資料目錄的位置由瀏覽器資料夾裡的 chrome++.ini 決定，改 data_dir 和 cache_dir 兩行即可（值可以填絕對路徑，也可以用 %app% 加相對層數，%app% 代表瀏覽器主程式所在目錄）。改完存檔後重新啟動瀏覽器就會生效，目錄會依新位置自動建立。注意兩點：一、這個檔案是 UTF-16 編碼，用記事本另存時請把編碼選成 Unicode，否則瀏覽器讀不到設定、設定會靜默失效；二、預設路徑本來就會跟著程式走，所以只有想把資料放到程式外面（例如放在空間比較大的分割區）時才需要改。"
+            "q": "防毒軟體或 SmartScreen 警告怎麼辦？",
+            "a": "Chrome++ 靠注入 version.dll 實現可攜化，屬於 DLL 側載，部分安全軟體會誤報，SmartScreen 對新檔案也常顯示「未知」。腳本、工作流程和每次建置的日誌都在 GitHub 上，壓縮檔帶 SHA256，可以自己核對；介意就在本機自行建置。"
           },
           {
-            "q": "防毒軟體回報病毒怎麼辦？",
-            "a": "Chrome++ 的可攜化依靠把 version.dll 注入到瀏覽器行程來實作，這屬於 DLL 側載技術，部分安全軟體會因此產生啟發式誤報。本專案的建置腳本、工作流程和每次建置的完整日誌都在 GitHub 上公開，壓縮檔由 GitHub Actions 直接產出並附帶 SHA256，你可以自行核對來源；介意的話也可以依倉庫說明在本機自行建置。"
+            "q": "支援 32 位元和 Windows 7 嗎？",
+            "a": "沒有 32 位元建置。系統需求跟隨上游，各家都已停止支援 Windows 7 / 8.1，建議 Windows 10 或 11。"
           },
           {
-            "q": "支援 32 位元系統嗎？支援 Windows 7 嗎？",
-            "a": "主流產品都提供 Windows x64 與 ARM64（Windows on Arm）兩套建置，360 極速瀏覽器 X 只有 x64；沒有 32 位元建置。系統需求跟隨上游瀏覽器本身，目前上游各瀏覽器均已停止支援 Windows 7 / 8.1，建議在 Windows 10 或 Windows 11 上使用。"
+            "q": "能和已安裝的瀏覽器同時使用嗎？",
+            "a": "可以，各用各的資料。"
           },
           {
-            "q": "可以和已經安裝的瀏覽器同時用嗎？",
-            "a": "可以。可攜版有自己獨立的資料目錄，和系統裡安裝的版本互不干擾，兩者能同時執行。"
+            "q": "能登入帳號同步嗎？",
+            "a": "可以，同步行為和安裝版一致。公用電腦上的可攜目錄裡同樣存著這些憑證，整個資料夾要當敏感資料保管。"
           },
           {
-            "q": "這個專案收費或者帶廣告嗎？",
-            "a": "不收費也不帶任何推廣。建置腳本只做解包、整合 Chrome++、注入、壓縮四件事，不改首頁、不預裝擴充、不夾帶任何私貨，原始碼遵循 MIT 授權條款並全部公開。"
-          },
-          {
-            "q": "Windows SmartScreen 或 Defender 提示風險，還能用嗎？",
-            "a": "SmartScreen 的信譽是依檔案慢慢累積的，GitHub Release 上剛發佈的資源經常顯示「未知」。Defender 也可能因為 Chrome++ 注入 version.dll（一種 DLL 側載手法）而啟發式誤報。本專案的建置腳本、工作流程與完整日誌都在 GitHub 公開，壓縮檔由 GitHub Actions 產出並附帶 SHA256；介意的話可以依倉庫說明在本機自行建置。仍不放心就不要下載，這裡不強迫任何人使用。"
-          },
-          {
-            "q": "可以登入 Google / Microsoft 帳號並使用同步嗎？",
-            "a": "可以。使用者資料在可攜目錄的 Data 資料夾裡，書籤、密碼、擴充功能的同步行為和安裝版一致。注意：放在公用或共用電腦上的可攜設定目錄裡同樣含有這些憑證，請像對待其他敏感資料一樣保管整個資料夾。"
-          },
-          {
-            "q": "能放在 USB 隨身碟或拷到另一台電腦用嗎？",
-            "a": "可以。解壓縮到任何有寫入權限的位置（USB 隨身碟、外接硬碟、另一台電腦）即可，資料都在程式同級目錄。部分安全軟體可能攔截可移除式媒體上的可執行檔；若被攔，先把資料夾複製到本機磁碟再執行。"
+            "q": "收費或帶廣告嗎？",
+            "a": "都不。腳本只做解包、注入、壓縮，原始碼 MIT 公開。"
           }
         ]
       },
@@ -2487,9 +2387,9 @@
       },
       "verify": {
         "heading": "校驗下載的檔案",
-        "description": "每個 Release 內文裡都列出了壓縮檔的 SHA256。下載後在 PowerShell 裡跑一行命令，把結果和 Release 裡的值比對，一致就說明檔案和建置產出完全一致，中途沒有被替換或損壞。",
+        "description": "Release 內容裡有每個壓縮檔的 SHA256。下載後在 PowerShell 跑一行，和表裡的值對上就說明檔案沒被改過。",
         "command": "certutil -hashfile .\\{asset} SHA256",
-        "note": "建置日誌也公開在 GitHub Actions 裡，可以核對這個壓縮檔確實由那一次建置產出。"
+        "note": "建置日誌在 Actions 裡，可以核對壓縮檔確實出自那次建置。"
       }
     },
     "ja": {
@@ -2522,7 +2422,7 @@
         },
         "repoLink": "Repo",
         "browsers": "ブラウザー",
-        "upstreamCredits": "上游とクレジット",
+        "upstreamCredits": "上流とクレジット",
         "footerStamp": "バージョン情報の更新日 {date}",
         "assetHintSuffix": "version_date.",
         "channel": "チャンネル"
@@ -2533,218 +2433,207 @@
       "home": {
         "title": "8 ブラウザーのポータブル版ダウンロード — Chrome / Edge / Brave / Vivaldi / Opera · インストール不要・毎日ビルド",
         "description": "オープンソースで再現可能な Chromium 系ポータブル版。Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X の Windows x64 / ARM64 インストール不要版を提供します。Chrome++ を統合し、公式版を毎日追いかけて自動ビルド、SHA256 照合と実機でのポータブル性確認を行います。",
-        "eyebrow": "Windows x64 / ARM64 · インストール不要 · オープンソース自動ビルド",
         "h1": "ポータブル版ブラウザーまとめ",
-        "lede": "展開してすぐ使えます。インストーラーもレジストリ書き込みもなし。プロファイルはアプリの隣に残ります。GitHub Actions が公式版を毎日再パッケージし、ログとチェックサムを公開しています。",
+        "lede": "インストール不要で、レジストリにも書き込みません。データとキャッシュは自分のフォルダーに残ります。",
         "stats": [
           {
-            "value": "21",
-            "label": "ビルド対象",
-            "detail": "8 ブラウザー · Stable / Beta / Dev"
+            "value": "8",
+            "label": "ブラウザー",
+            "detail": "アーカイブは 21 個、ARM64 も含む"
           },
           {
             "value": "毎日",
-            "label": "上游を追跡",
-            "detail": "公式が新版を出したら自動で再パッケージ"
-          },
-          {
-            "value": "SHA256",
-            "label": "一貫した検証",
-            "detail": "上游ハッシュを照合し、ダウンロードをバイト単位で検証"
+            "label": "公式版を確認",
+            "detail": "公式の公開当日にビルド"
           },
           {
             "value": "実機",
-            "label": "起動テスト",
-            "detail": "公開前に実際に起動し、データが外に漏れないことを確認"
+            "label": "起動して確認",
+            "detail": "データが展開先に残るか確認"
           }
         ]
       },
       "downloads": {
         "heading": "ダウンロード",
-        "description": "ブラウザー・チャンネル・アーキテクチャ（x64 / ARM64）を選んでください。すべてのアーカイブは GitHub Actions がビルドし、各リポジトリの Releases に直接公開されます。"
+        "description": "ブラウザー・チャンネル・アーキテクチャーで絞り込めます。アーカイブは各リポジトリの Releases にあります。"
       },
       "trust": {
-        "heading": "このポータブル版が違う理由",
-        "description": "世の中の「グリーン版」の多くは出所が曖昧です。ここではすべての工程を自分で確認できます。",
+        "heading": "入手元と検証",
+        "description": "ネット上の「グリーン版」は出所が分からないものが大半です。ここでは各工程を自分で確認できます。",
         "items": [
           {
-            "title": "インストーラーは公式チャネルから",
-            "body": "Chrome は Google Omaha 更新 API、Edge は Microsoft の CDP、Brave / Helium / Thorium は上游 GitHub Releases、Vivaldi と Opera は公式ダウンロードサイト、360 极速浏览器 X は winget マニフェスト経由で取得。サードパーティのミラーはありません。"
+            "title": "インストーラーは公式から",
+            "body": "Chrome は Google の更新 API、Edge は Microsoft の API、Brave / Helium / Thorium は上流の GitHub Release、Vivaldi と Opera は公式ダウンロードサイト、360 極速 X は winget のマニフェストから取得します。第三者のミラーは経由しません。"
           },
           {
-            "title": "ハッシュが一致しないと停止",
-            "body": "上游の SHA256 を先に記録し、ダウンロード中に再計算、不一致ならビルドを中止します。疑わしいインストーラーがアーカイブに入ることはありません。"
+            "title": "ハッシュが合わないとパッケージしない",
+            "body": "ダウンロードしながら SHA256 を計算し、上流の値と一致しなければ中断します。"
           },
           {
-            "title": "注入結果を検証",
-            "body": "パッケージ後に PE インポートテーブルを解析し、Chrome++ の version.dll が相対パスで注入されたことを確認します。見た目だけで成功とはしません。"
+            "title": "注入結果も検証",
+            "body": "パッケージ後に PE インポートテーブルを解析し、version.dll が相対パスで注入されたことを確認します。"
           },
           {
-            "title": "公開前にスモークテスト",
-            "body": "完成アーカイブを展開し、ブラウザーを起動し、プロファイルが展開フォルダー内に作られることを確認します。ポータブル性は主張ではなく検証済みです。"
+            "title": "公開前に一度起動",
+            "body": "完成したアーカイブを展開して起動し、ユーザーデータが展開先に作られることを確認します。"
           },
           {
-            "title": "閉じた工程なし",
-            "body": "ビルドスクリプト・ワークフロー・完全なログはすべて GitHub に公開。アーカイブの SHA256 は Release 本文に記載され、自分で照合できます。"
-          },
-          {
-            "title": "何も余計なものを同梱しない",
-            "body": "展開・Chrome++ 統合・注入・圧縮のみ。ホームページ改ざんも事前インストール拡張もプロモーションもなし。ソースは行単位でレビューできます。"
+            "title": "ソースとログを公開",
+            "body": "ビルドスクリプト、ワークフロー、毎回のビルドログはすべて GitHub にあります。行うのは展開、注入、圧縮だけで、ホームページの変更も拡張機能の同梱もありません。"
           }
         ]
       },
       "features": {
-        "heading": "すぐに使える Chrome++ 機能",
-        "description": "Bush2021/chrome_plus を統合。以下は既定で有効で、chrome++.ini で調整・無効化できます。",
+        "heading": "既定で有効な機能",
+        "description": "chrome++ によるもので、chrome++.ini で変更または無効にできます。",
         "items": [
-          "プロファイルとキャッシュはアプリ隣の Data / Cache フォルダー",
-          "タブをダブルクリックで閉じる（最後のタブは残す）",
-          "タブバーにホイール操作でタブ切り替え",
-          "アドレスバーの文字列とブックマークを新しい前面タブで開く",
-          "Windows ログインパスワードなしで保存済みパスワードを表示",
-          "右クリックで閉じる・ボスキー・翻訳ショートカット・キー割り当て・起動/終了フック（既定オフ）"
+          "データとキャッシュはプログラムと同じ階層の Data、Cache フォルダー",
+          "タブをダブルクリックで閉じる。最後のタブは残る",
+          "タブバー上でホイールを回すとタブを切り替え",
+          "アドレスバーの内容とブックマークを新しい前面タブで開く",
+          "Windows のログインパスワードの入力なしで保存済みパスワードを表示",
+          "右クリックでタブを閉じる、ボスキー、キー割り当てなどの拡張機能（既定では無効）"
         ]
       },
       "repos": {
         "chrome": {
-          "summary": "ポータブル版 Google Chrome。Stable と Beta を同じ Release で提供。"
+          "summary": "Chrome の正式版を追跡。日常使い向け。"
         },
         "edge": {
-          "summary": "ポータブル版 Microsoft Edge。Stable / Beta / Dev の 3 チャンネルを Microsoft 公式オフラインインストーラーからビルド。"
+          "summary": "Microsoft の公式オフラインインストーラーでビルド。垂直タブ、コレクションもそのまま。"
         },
         "helium": {
-          "summary": "上游 Windows x64 の stable ビルドを追うポータブル版 Helium。"
+          "summary": "imputnet/helium の正式版。既定で広告とテレメトリを削除。"
         },
         "brave": {
-          "summary": "ポータブル版 Brave。公式 GitHub Release の zip をそのまま再パッケージ。"
+          "summary": "Shields による広告ブロックとトラッキング防止が既定で有効。"
         },
         "vivaldi": {
-          "summary": "ポータブル版 Vivaldi。公式サイトのダウンロード直リンクから取った公式インストーラーでビルド。"
+          "summary": "タブスタック、クイックコマンド、サイドバーはそのまま。"
         },
         "thorium": {
-          "summary": "ポータブル版 Thorium。上游の Windows zip からビルド。"
+          "summary": "性能重視の Chromium フォーク。x64 は AVX2 ビルド。"
         },
         "opera": {
-          "summary": "ポータブル版 Opera。公式オフラインインストーラーでビルド。"
+          "summary": "サイドバー、ワークスペース、内蔵 VPN はそのまま。"
         },
         "cse360": {
-          "summary": "ポータブル版 360 极速浏览器 X。バージョンは winget マニフェストで追跡。"
+          "summary": "デュアルコアブラウザー。IE 互換モードあり。"
         }
       },
       "reposSection": {
         "heading": "プロジェクトリポジトリ",
-        "description": "ブラウザーごとに独立したリポジトリ。同じポータブルビルダーコアを共有します。"
+        "description": "ブラウザーごとにリポジトリが分かれていて、ビルドの中核は共通です。"
       },
       "builds": {
         "chrome-stable": {
           "title": "Chrome ポータブル",
           "highlight": "日常利用におすすめ",
-          "summary": "Google Chrome Stable を追跡。メインブラウザーとしての長期利用に適しています。"
+          "summary": "Chrome の正式版を追跡。日常使い向け。"
         },
         "chrome-stable-arm64": {
           "title": "Chrome ポータブル ARM64",
           "highlight": "Windows on Arm 搭載 PC 向け",
-          "summary": "Windows on Arm（Snapdragon X など ARM64 の PC）向け。x64 版と同じ流れで、Data フォルダーは共用しないでください。"
+          "summary": "Windows on Arm 版。Data フォルダーは x64 版と共用しないでください。"
         },
         "chrome-beta": {
           "title": "Chrome ポータブル Beta",
-          "highlight": "新機能を先行体験",
-          "summary": "Chrome Beta を追跡し、Stable より約 4 週間先の機能を試せます。Stable と Data フォルダーを共有しないでください。"
+          "highlight": "先行体験",
+          "summary": "正式版より約 4 週間先行。Stable と Data フォルダーを共用しないでください。"
         },
         "chrome-beta-arm64": {
           "title": "Chrome ポータブル Beta ARM64",
-          "highlight": "Arm で先行体験",
-          "summary": "Chrome Beta の Windows on Arm 向けビルド。Stable より約 4 週間先で、x64 版とは Data フォルダーを分けてください。"
+          "highlight": "ARM64 で先行体験",
+          "summary": "Beta の Windows on Arm 版。"
         },
         "edge-stable": {
           "title": "Edge ポータブル",
           "highlight": "Microsoft エコシステム",
-          "summary": "Microsoft 公式オフラインインストーラーからビルド。垂直タブやコレクションなど Edge 機能はそのまま。"
+          "summary": "垂直タブ、コレクションなどの機能はそのまま。"
         },
         "edge-stable-arm64": {
           "title": "Edge ポータブル ARM64",
           "highlight": "ARM64 PC 向け",
-          "summary": "Windows on Arm 向けのポータブル版 Edge。Microsoft 公式の ARM64 インストーラーからビルド。"
+          "summary": "Edge の Windows on Arm 版。"
         },
         "helium-stable": {
           "title": "Helium ポータブル",
           "highlight": "広告ブロック・テレメトリ除去",
-          "summary": "imputnet/helium の stable ビルド。既定で広告をブロックし Google テレメトリを削った Chromium フォークです。"
+          "summary": "既定で広告とテレメトリを削除。"
         },
         "helium-stable-arm64": {
           "title": "Helium ポータブル ARM64",
           "highlight": "Arm でも広告ブロック",
-          "summary": "Helium の Windows on Arm 向けビルド。上游の arm64 stable を追跡し、既定で広告とテレメトリを削除します。"
+          "summary": "Helium の Windows on Arm 版。"
         },
         "edge-beta": {
           "title": "Edge ポータブル Beta",
-          "highlight": "新機能を先行体験",
-          "summary": "Edge Beta チャンネルを追跡。Stable より約 4 週間先行しており、Stable と同じ Data フォルダーを共用することはおすすめしません。"
+          "highlight": "先行体験",
+          "summary": "正式版より約 4 週間先行。"
         },
         "edge-beta-arm64": {
           "title": "Edge ポータブル Beta ARM64",
           "highlight": "ARM64 で先行体験",
-          "summary": "Edge Beta の Windows on Arm 向けビルド。Stable より約 4 週間先行しており、x64 版と Data フォルダーを共用しないでください。"
+          "summary": "Beta の Windows on Arm 版。"
         },
         "edge-dev": {
           "title": "Edge ポータブル Dev",
           "highlight": "毎週更新",
-          "summary": "Edge Dev チャンネルを追跡し、毎週更新されます。安定性は Beta より低く、サイトの互換性確認向けです。"
+          "summary": "毎週更新。サイトの互換性確認向け。"
         },
         "edge-dev-arm64": {
           "title": "Edge ポータブル Dev ARM64",
           "highlight": "ARM64 で毎週更新",
-          "summary": "Edge Dev の Windows on Arm 向けビルド。毎週更新され、互換性のテストにのみ使うことをおすすめします。"
+          "summary": "Dev の Windows on Arm 版。"
         },
         "brave-stable": {
           "title": "Brave ポータブル",
-          "highlight": "広告ブロックが既定",
-          "summary": "Brave Stable チャンネルを追跡。Shields による広告ブロックとトラッキング防止は既定で有効です。"
+          "highlight": "既定で広告をブロック",
+          "summary": "Shields のブロックが既定で有効。"
         },
         "brave-stable-arm64": {
           "title": "Brave ポータブル ARM64",
           "highlight": "Windows on Arm",
-          "summary": "Windows on Arm 搭載機向けの Brave Stable。手順は x64 版と同じで、Data フォルダーは共用しないでください。"
+          "summary": "Brave の Windows on Arm 版。"
         },
         "vivaldi-stable": {
           "title": "Vivaldi ポータブル",
           "highlight": "カスタマイズ性が高い",
-          "summary": "Vivaldi Stable を追跡。タブスタック、クイックコマンド、サイドバーといった内蔵機能はそのまま使えます。"
+          "summary": "タブスタック、クイックコマンド、サイドバーはそのまま。"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi ポータブル ARM64",
           "highlight": "ARM64 搭載機向け",
-          "summary": "Vivaldi の Windows on Arm 向けビルド。公式の arm64 インストーラーを使い、機能は x64 版と同じです。"
+          "summary": "Vivaldi の Windows on Arm 版。"
         },
         "thorium-stable": {
           "title": "Thorium ポータブル",
           "highlight": "AVX2 · 性能重視",
-          "summary": "x64 版は AVX2 ビルドのため、2013 年以降のプロセッサーが必要です。上游のリリースチャンネルを追跡します。"
+          "summary": "x64 は AVX2 ビルドのため、2013 年以降のプロセッサーが必要です。"
         },
         "thorium-stable-arm64": {
           "title": "Thorium ポータブル ARM64",
           "highlight": "ARM64 で性能重視",
-          "summary": "Thorium の Windows on Arm 向けビルド。上游の arm64 版を追跡します。"
+          "summary": "Thorium の Windows on Arm 版。"
         },
         "opera-stable": {
           "title": "Opera ポータブル",
           "highlight": "サイドバーと無料 VPN",
-          "summary": "Opera Stable を追跡。サイドバー、ワークスペース、内蔵 VPN はそのまま使えます。"
+          "summary": "サイドバー、ワークスペース、内蔵 VPN はそのまま。"
         },
         "opera-stable-arm64": {
           "title": "Opera ポータブル ARM64",
           "highlight": "ARM64 搭載機向け",
-          "summary": "Opera の Windows on Arm 版。公式の arm64 オフラインインストーラーからビルドします。"
+          "summary": "Opera の Windows on Arm 版。"
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X ポータブル",
           "highlight": "デュアルコア互換",
-          "summary": "x64 の Stable 版。バージョンは winget マニフェストに従い、公式リリースから通常は数日から数週間遅れます。"
+          "summary": "バージョンは winget のマニフェストに従うため、公式の公開から数日から数週間遅れます。"
         }
       },
       "pageChrome": {
-        "eyebrow": "{upstream} · Windows x64 / ARM64 · ポータブル",
-        "downloadsNote": "アーカイブは {repo} の Releases から直接提供され、それぞれ SHA256 が付いています。"
+        "downloadsNote": "アーカイブは {repo} の Releases にあり、SHA256 も記載しています。"
       },
       "pages": {
         "chrome": {
@@ -2752,14 +2641,14 @@
           "title": "Chrome ポータブル版ダウンロード — インストール不要・Chrome++ 統合・毎日ビルド",
           "description": "Google Chrome ポータブル版を Windows x64 / ARM64 向けにダウンロード。Stable / Beta、Chrome++ 強化、プロファイルはアプリ隣、公式パッケージから毎日再ビルド、SHA256 検証付き。",
           "h1": "Chrome ポータブル",
-          "lede": "インストーラーなしの Google Chrome。展開してすぐ使え、レジストリも書き込みません。プロファイルとキャッシュはアプリの隣に残り、フォルダーを削除すればクリーンにアンインストールできます。",
+          "lede": "Google Chrome のインストール不要版。展開してすぐ使え、データは自分のフォルダーに残ります。フォルダーを削除すればアンインストールです。",
           "upstream": "Google Chrome",
-          "upstreamNote": "インストーラーは Google Omaha 更新 API から取得。バージョンは公式 Stable / Beta と完全に一致します。",
+          "upstreamNote": "バージョンは Chrome 公式の Stable / Beta と一致します。",
           "sections": [
             {
               "heading": "インストール版との違い",
               "paragraphs": [
-                "エンジンも機能も同じ公式パッケージを展開したものです。同期や拡張もそのまま動きます。違いは「インストール」を行わないこと:"
+                "同じ公式インストーラーから展開したもので、機能に違いはありません。エンジン、拡張機能のエコシステム、アカウント同期も同じです。違いは「インストール」を行わない点にあります:"
               ],
               "list": [
                 "レジストリ書き込み・システムサービス・バックグラウンド自動更新なし",
@@ -2773,13 +2662,12 @@
               "heading": "Stable か Beta か",
               "paragraphs": [
                 "日常利用は Stable（ファイル名に stable が付くもの）を。Beta は Stable より約 4 週間早く、新機能の試用や互換性確認向けです。",
-                "両方とも同じ GitHub Release にあります。ただし Stable と Beta で同じ Data フォルダーを交互に使わないでください。ロールバック時にプロファイル形式が壊れ、クラッシュや起動失敗の原因になります。両方使うなら別フォルダーに展開してください。"
+                "どちらのチャンネルも同じ Release にあり、同時にダウンロードできます。ただし Stable と Beta で同じ Data フォルダーを交互に使わないでください。バージョンを戻すと Chrome が古いデータを読めず、クラッシュや起動失敗の原因になります。両方使うなら別々のフォルダーに展開してください。"
               ]
             },
             {
               "heading": "使い方",
               "steps": [
-                "Releases からチャンネルに対応する 7z をダウンロード。",
                 "任意の場所（例: D:\\PortableApps\\ や USB）に展開。",
                 "開始.bat をダブルクリックしてデスクトップショートカットを作成。または Chrome\\chrome.exe を直接実行。",
                 "初回起動で Chrome 隣に Data と Cache が作られ、データはすべてそこに入ります。"
@@ -2806,9 +2694,9 @@
           "title": "Edge ポータブル版ダウンロード — インストール不要の Windows 版・毎日ビルド",
           "description": "Microsoft Edge ポータブル版を Windows x64 / ARM64 Stable 向けにダウンロード。Microsoft オフラインインストーラーからビルド、Chrome++ 統合、プロファイルはアプリ隣、毎日再ビルドと SHA256 検証付き。",
           "h1": "Edge ポータブル",
-          "lede": "Microsoft のオフラインパッケージから作った、インストーラーなしの Microsoft Edge。Edge の互換性と内蔵機能は欲しいが、システムに食い込ませたくない人向けです。",
+          "lede": "Microsoft の公式オフラインインストーラーでビルドした Edge です。互換性と内蔵機能は使いたいが、システムには入れたくない場合に向いています。",
           "upstream": "Microsoft Edge",
-          "upstreamNote": "インストーラーは Microsoft 公式 CDP フィードから取得。Stable / Beta / Dev はそれぞれ別の app_id で取得し、対応するチャンネルと一致します。",
+          "upstreamNote": "バージョンは Microsoft の各チャンネルと一致します。",
           "sections": [
             {
               "heading": "なぜポータブル Edge なのか",
@@ -2819,14 +2707,13 @@
                 "システム Edge と完全に分離。同時に起動でき、プロファイルも別々",
                 "プロファイルとキャッシュは展開ルートの Data と Cache",
                 "レジストリ書き込みも更新サービスもなし。削除すればアンインストール",
-                "USB や、管理ポリシーの影響を受けないブラウザー設定が必要な業務 PC に最適",
+                "USB メモリーに入れて持ち歩く場合や、管理ポリシーの影響を受けないブラウザー設定が必要な業務 PC に向く",
                 "垂直タブ・コレクション・Copilot など Edge 機能はそのまま利用可能"
               ]
             },
             {
               "heading": "使い方",
               "steps": [
-                "Releases から Edge_Portable_Win64 で始まる 7z をダウンロード。",
                 "任意の場所に展開。",
                 "開始.bat をダブルクリックしてショートカットを作成、または Microsoft\\Edge\\Application 下のバージョンフォルダー内の msedge.exe を実行。",
                 "初回起動で展開ルートに Data と Cache が作られます。"
@@ -2853,9 +2740,9 @@
           "title": "Helium ポータブル版ダウンロード — 広告なし Chromium・インストール不要・毎日ビルド",
           "description": "Helium ブラウザーのポータブル版を Windows x64 / ARM64 向けにダウンロード。Chrome++ 統合、imputnet/helium の stable リリースから毎日再ビルド、SHA256 検証付き。",
           "h1": "Helium ポータブル",
-          "lede": "Helium は既定で広告をブロックしテレメトリを削る Chromium フォークです。ここではその Windows x64 ポータブル版を提供します。",
+          "lede": "既定で広告を止め、テレメトリを削る Chromium フォークです。Windows x64 / ARM64 のインストール不要版です。",
           "upstream": "Helium",
-          "upstreamNote": "imputnet/helium-windows の公式 stable Release を追跡。",
+          "upstreamNote": "imputnet/helium-windows の正式版を追跡しています。",
           "sections": [
             {
               "heading": "Helium とは",
@@ -2867,14 +2754,13 @@
             {
               "heading": "バージョンと更新",
               "paragraphs": [
-                "上游は現在 stable Release のみを公開しています。このリポジトリは毎日確認して最新版をパッケージします。各上游バージョンごとに新しい GitHub Release を作るので、過去のビルドも遡って取得できます。",
-                "更新時はブラウザーを終了し、展開ルートで旧 Helium フォルダーの隣にある Data を退避してから旧フォルダーを削除し、新版を同じ場所に展開して Data を戻してください。"
+                "上流は現在 stable Release のみを公開しています。このリポジトリは毎日確認して最新版をパッケージします。各上流バージョンごとに新しい GitHub Release を作るので、過去のビルドも遡って取得できます。",
+                "更新時はブラウザーを終了し、展開先の Data をバックアップしてから旧フォルダーを削除、新しい版を同じ場所に展開して Data を戻します。"
               ]
             },
             {
               "heading": "使い方",
               "steps": [
-                "必要なアーカイブを Releases からダウンロード。",
                 "任意の場所に展開。",
                 "開始.bat をダブルクリック、または Helium\\chrome.exe を実行。",
                 "プロファイルとキャッシュは展開ルートで Helium フォルダーの隣にある Data と Cache に作られます。"
@@ -2883,7 +2769,7 @@
             {
               "heading": "更新方法",
               "paragraphs": [
-                "ブラウザーを終了し、展開ルートで旧 Helium フォルダーの隣にある Data をバックアップしてから旧フォルダーを削除、新版を展開し Data を戻してください。本リポジトリは上游を毎日追跡し、新版を自動公開します。"
+                "ブラウザーを終了し、展開ルートで旧 Helium フォルダーの隣にある Data をバックアップしてから旧フォルダーを削除、新版を展開し Data を戻してください。本リポジトリは上流を毎日追跡し、新版を自動公開します。"
               ]
             }
           ],
@@ -2894,9 +2780,9 @@
           "title": "Brave ポータブル版ダウンロード — インストール不要・Chrome++ 統合・毎日ビルド",
           "description": "Brave ブラウザーのポータブル版（グリーン・インストール不要版）を Windows x64 / ARM64 向けにダウンロード。公式 GitHub Release の zip から直接ビルド、Shields によるブロックは既定で有効、Chrome++ 統合、毎日自動で追跡し SHA256 検証付き。",
           "h1": "Brave ポータブル",
-          "lede": "インストーラーなしの Brave。公式が公開している zip をそのまま再パッケージしたものです。展開してすぐ使え、レジストリも書き込みません。広告ブロックの設定もフォルダーごと持ち運べます。",
+          "lede": "公式の zip をパッケージし直した Brave です。展開してすぐ使え、広告ブロックの設定もフォルダーごと持ち運べます。",
           "upstream": "Brave",
-          "upstreamNote": "インストーラーは brave/brave-browser の公式 GitHub Release から取得。バージョンは Brave の Stable と完全に一致します。",
+          "upstreamNote": "バージョンは Brave 公式の正式版と一致します。",
           "sections": [
             {
               "heading": "Brave とは",
@@ -2917,7 +2803,6 @@
             {
               "heading": "使い方",
               "steps": [
-                "Releases ページからアーキテクチャーに対応する 7z をダウンロード。",
                 "任意の場所（例: D:\\PortableApps\\ や USB メモリー）に展開。",
                 "フォルダー内の「开始.bat」をダブルクリックしてデスクトップショートカットを作成。Brave\\brave.exe を直接実行してもかまいません。",
                 "初回起動で Brave フォルダー隣に Data と Cache が作られ、データはすべてそこに入ります。"
@@ -2934,9 +2819,9 @@
           "title": "Vivaldi ポータブル版ダウンロード — インストール不要・Chrome++ 統合・毎日ビルド",
           "description": "Vivaldi ブラウザーのポータブル版（グリーン・インストール不要版）を Windows x64 / ARM64 向けにダウンロード。公式サイトのインストーラーからビルド、Chrome++ 統合、データはアプリの隣に保存、毎日自動で追跡し SHA256 検証付き。",
           "h1": "Vivaldi ポータブル",
-          "lede": "インストーラーなしの Vivaldi。公式インストーラーからビルドしています。タブスタック、クイックコマンド、サイドバーといった内蔵機能はそのまま使え、データは自分のフォルダーに残ります。",
+          "lede": "公式インストーラーでビルドした Vivaldi です。タブスタック、クイックコマンド、サイドバーはそのまま使えます。",
           "upstream": "Vivaldi",
-          "upstreamNote": "インストーラーは vivaldi.com の公式ダウンロード直リンクから取得。Stable チャンネルを追跡します。",
+          "upstreamNote": "パッケージは vivaldi.com の公式ダウンロード直リンクから取得し、正式版を追跡しています。",
           "sections": [
             {
               "heading": "Vivaldi の特徴",
@@ -2957,7 +2842,6 @@
             {
               "heading": "使い方",
               "steps": [
-                "Releases ページからアーキテクチャーに対応する 7z をダウンロード。",
                 "任意の場所に展開。",
                 "「开始.bat」をダブルクリックしてショートカットを作成。Vivaldi\\vivaldi.exe を直接実行してもかまいません。",
                 "初回起動で Data と Cache フォルダーが自動的に作られます。"
@@ -2971,12 +2855,12 @@
         },
         "thorium": {
           "navLabel": "Thorium",
-          "title": "Thorium ポータブル版ダウンロード — インストール不要・Chrome++ 統合・上游に追従してビルド",
-          "description": "Thorium ブラウザーのポータブル版（グリーン・インストール不要版）を Windows x64（AVX2）/ ARM64 向けにダウンロード。上游の Windows zip からビルド、Chrome++ 統合、データはアプリの隣に保存、SHA256 検証付き。",
+          "title": "Thorium ポータブル版ダウンロード — インストール不要・Chrome++ 統合・上流に追従してビルド",
+          "description": "Thorium ブラウザーのポータブル版（グリーン・インストール不要版）を Windows x64（AVX2）/ ARM64 向けにダウンロード。上流の Windows zip からビルド、Chrome++ 統合、データはアプリの隣に保存、SHA256 検証付き。",
           "h1": "Thorium ポータブル",
-          "lede": "Thorium は性能重視の Chromium フォークで、ビルド時に上游が既定で切っている最適化を有効にしています。ここではその Windows 向けインストール不要版を提供します。",
+          "lede": "性能重視の Chromium フォークです。上流が既定で無効にしている最適化を有効にしてビルドしています。",
           "upstream": "Thorium",
-          "upstreamNote": "上游が公開している Windows zip がベースです（x64 は AVX2 ビルド、ARM64 は arm64 ビルド）。",
+          "upstreamNote": "x64 は AVX2 ビルド、ARM64 は arm64 ビルドです。",
           "sections": [
             {
               "heading": "Thorium とは",
@@ -2988,14 +2872,13 @@
             {
               "heading": "AVX2 について",
               "paragraphs": [
-                "x64 版は AVX2 ビルドのため、2013 年以降の Intel / AMD プロセッサーが必要です。それより古いマシン（SSE3 / SSE4 のみ対応）は上游リポジトリーから該当バージョンを入手してご自分でビルドしてください。ここでは提供しません。",
-                "上游のリリースは現在コミュニティーが代行しており、ビルドはその最新 Stable を追跡します。上游が元のメンテナーに戻ったら設定を合わせるだけで、入れ直す必要はありません。"
+                "x64 版は AVX2 ビルドのため、2013 年以降の Intel / AMD プロセッサーが必要です。それより古いマシン（SSE3 / SSE4 のみ対応）は上流リポジトリーから該当バージョンを入手してご自分でビルドしてください。ここでは提供しません。",
+                "上流のリリースは現在コミュニティーが代行しており、ここではその最新の正式版を追跡しています。"
               ]
             },
             {
               "heading": "使い方",
               "steps": [
-                "Releases ページからアーキテクチャーに対応する 7z をダウンロード。",
                 "任意の場所に展開。",
                 "「开始.bat」をダブルクリックしてショートカットを作成。Thorium\\thorium.exe を直接実行してもかまいません。",
                 "初回起動で Thorium フォルダー隣に Data と Cache が作られます。"
@@ -3012,9 +2895,9 @@
           "title": "Opera ポータブル版ダウンロード — インストール不要・Chrome++ 統合・毎日ビルド",
           "description": "Opera ブラウザーのポータブル版（グリーン・インストール不要版）を Windows x64 / ARM64 向けにダウンロード。公式オフラインインストーラーからビルド、Chrome++ 統合、サイドバーと内蔵 VPN はそのまま利用可能、データはアプリの隣に保存。",
           "h1": "Opera ポータブル",
-          "lede": "インストーラーなしの Opera。公式オフラインパッケージからビルドしています。サイドバー、ワークスペース、内蔵 VPN はそのまま使え、データは自分のフォルダーに残ります。",
+          "lede": "公式オフラインインストーラーでビルドした Opera です。サイドバー、ワークスペース、内蔵 VPN はそのまま使えます。",
           "upstream": "Opera",
-          "upstreamNote": "インストーラーは ftp.opera.com の公式オフラインパッケージから取得。バージョンは Opera の Stable と完全に一致します。",
+          "upstreamNote": "パッケージは ftp.opera.com の公式オフラインインストーラーから取得し、正式版を追跡しています。",
           "sections": [
             {
               "heading": "Opera に最初から入っているもの",
@@ -3035,7 +2918,6 @@
             {
               "heading": "使い方",
               "steps": [
-                "Releases ページからアーキテクチャーに対応する 7z をダウンロード。",
                 "任意の場所に展開。",
                 "「开始.bat」をダブルクリックしてショートカットを作成。Opera\\opera.exe を直接実行してもかまいません。",
                 "初回起動で Data と Cache フォルダーが自動的に作られます。"
@@ -3052,9 +2934,9 @@
           "title": "360 极速浏览器 X ポータブル版ダウンロード — インストール不要・デュアルコア互換",
           "description": "360 极速浏览器 X のポータブル版（グリーン・インストール不要版）を Windows x64 向けにダウンロード。公式インストーラーからビルド、Chrome++ 統合、データはアプリの隣に保存、バージョンは winget マニフェストで追跡。",
           "h1": "360 极速浏览器 X ポータブル",
-          "lede": "インストーラーなしの 360 极速浏览器 X。公式インストーラーからビルドしています。IE 互換モードで古い社内システムにアクセスする必要がある場面に向いています。",
+          "lede": "360 极速浏览器 X のインストール不要版です。IE 互換モードで古い社内システムに接続するときに使います。",
           "upstream": "360 极速浏览器 X",
-          "upstreamNote": "バージョンとインストーラーは winget マニフェスト 360.360Chrome.X から取得します。公式リリース後はマニフェストの更新待ちになるため、通常は数日から数週間遅れます。",
+          "upstreamNote": "バージョンとインストーラーは winget のマニフェスト 360.360Chrome.X から取得しており、公式の公開後はマニフェストの更新待ちになります。",
           "sections": [
             {
               "heading": "どんな場面に向いているか",
@@ -3073,7 +2955,6 @@
             {
               "heading": "使い方",
               "steps": [
-                "Releases ページから 7z をダウンロード（現時点では x64 のみ）。",
                 "任意の場所に展開。",
                 "「开始.bat」をダブルクリックしてショートカットを作成。360ChromeX フォルダー内の実行ファイルを直接起動してもかまいません。",
                 "初回起動でプログラムフォルダー隣に Data と Cache が作られます。"
@@ -3090,57 +2971,45 @@
         "heading": "よくある質問",
         "shared": [
           {
-            "q": "公式のインストーラー版と何が違いますか？",
-            "a": "エンジンも機能も同じで、どちらも公式パッケージ由来です。ポータブル版はインストールを省き、レジストリ書き込みやバックグラウンド更新も行いません。プロファイルとキャッシュはアプリ隣の Data / Cache に置かれ、フォルダーごと移動でき、削除すればクリーンに消えます。"
+            "q": "インストール版と何が違いますか？",
+            "a": "エンジンも機能も同じで、どちらも公式インストーラーから作ります。ポータブル版はインストールしません。レジストリに書き込まず、バックグラウンドの更新サービスも登録しません。データとキャッシュはプログラムと同じ階層の Data、Cache にあります。フォルダーごと持ち出せて、削除すればアンインストールです。"
           },
           {
-            "q": "自動更新されますか？",
-            "a": "されません。ポータブル版はシステム更新サービスを登録しません。本プロジェクトは GitHub Actions で公式チャネルを毎日確認し、新版があれば Releases に公開します。手動でダウンロードして上書きし、Data を残せばデータも残ります。"
+            "q": "自動で更新されますか？",
+            "a": "いいえ。リポジトリが毎日公式の新版を確認し、あれば新しいアーカイブを公開します。上書きするときに Data を残せば、データもそのまま残ります。"
           },
           {
-            "q": "ダウンロードが改ざんされていないか確認するには？",
-            "a": "各 Release 本文にファイル名・サイズ・SHA256 を記載しています。ダウンロード後に PowerShell で certutil -hashfile ファイル名.7z SHA256 を実行し、値を照合してください。ビルドログも Actions で公開しており、その実行が作ったアーカイブであることを確認できます。"
+            "q": "データはどこにあり、別の PC にどう移せばいいですか？",
+            "a": "ブラウザーのフォルダーと同じ階層の Data にあります（キャッシュは Cache）。フォルダーごと新しい PC にコピーすれば、ブックマーク、パスワード、拡張機能、ログイン状態もそのまま移ります。USB メモリーから直接起動もできます。"
           },
           {
-            "q": "データはどこにありますか？別 PC へ移すには？",
-            "a": "ブラウザーの隣の Data フォルダー（キャッシュは Cache）です。フォルダー全体をコピーすれば、ブックマーク・パスワード・拡張・ログイン状態もそのまま移ります。"
+            "q": "データの保存先を別のドライブにできますか？",
+            "a": "できます。ブラウザーのフォルダーにある chrome++.ini の data_dir と cache_dir の 2 行を書き換え、再起動すると反映されます。このファイルは UTF-16 なので、メモ帳で編集したあとは「Unicode」で保存し直してください。別の形式で保存すると設定が読み込まれません。"
           },
           {
-            "q": "データの保存先を変更できますか？",
-            "a": "できます。保存先はブラウザーフォルダー内の chrome++.ini が決めており、data_dir と cache_dir の 2 行を編集します（絶対パスでも %app% に相対階層を付けた指定でも可。%app% はブラウザー実行ファイルのあるフォルダーを指します）。保存してブラウザーを再起動すれば、新しい場所にフォルダーが自動的に作られます。注意点が 2 つあります。1 つ、このファイルは UTF-16 エンコードです。メモ帳などで保存し直すときは「Unicode」を選んでください。誤ったエンコードだと設定が読み込まれず、静かに無効になります。2 つ、既定のパスはもともとプログラムと一緒に移動するので、プログラムの外（たとえば空き容量の大きいドライブ）にデータを置きたいときだけ変更すれば十分です。"
-          },
-          {
-            "q": "ウイルス対策が検出しました。安全ですか？",
-            "a": "Chrome++ は version.dll をブラウザーに注入（DLL サイドローディング）してポータブル化するため、ヒューリスティックで誤検知されることがあります。ビルドスクリプト・ワークフロー・ログは GitHub で公開、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルビルドも可能です。"
+            "q": "ウイルス対策や SmartScreen が警告を出したときは？",
+            "a": "Chrome++ は version.dll を注入してポータブル化するため（DLL サイドローディング）、一部のセキュリティソフトが誤検知することがあります。SmartScreen も新しいファイルには「不明」と表示することがあります。スクリプト、ワークフロー、ビルドログは GitHub で公開しており、アーカイブには SHA256 が付いています。気になる場合は自分でビルドしてください。"
           },
           {
             "q": "32 ビットや Windows 7 に対応していますか？",
-            "a": "主要な製品は Windows x64 と ARM64（Windows on Arm）の両方を公開しています。360 极速浏览器 X は x64 のみで、32 ビット版はありません。システム要件は上游ブラウザーに従い、各社 Windows 7 / 8.1 のサポートを終了済みです。Windows 10 または 11 を使ってください。"
+            "a": "32 ビット版はありません。対応 OS は上流に従い、各社とも Windows 7 / 8.1 のサポートを終了しています。Windows 10 か 11 を使ってください。"
           },
           {
-            "q": "インストール済みブラウザーと併用できますか？",
-            "a": "できます。ポータブル版は独立したプロファイルディレクトリを使うため、インストール版と干渉せず同時に動かせます。"
+            "q": "インストール済みのブラウザーと同時に使えますか？",
+            "a": "使えます。データはそれぞれ別です。"
           },
           {
-            "q": "有料ですか？広告は付きますか？",
-            "a": "どちらもありません。パイプラインは展開・Chrome++ 統合・注入・圧縮のみで、ホームページ変更も事前インストール拡張もプロモ同梱もしません。ソースは MIT ライセンスで完全に公開されています。"
+            "q": "アカウントにログインして同期できますか？",
+            "a": "できます。同期の動作はインストール版と同じです。共用の PC に置いたポータブルのフォルダーにも認証情報が保存されるため、フォルダーごと機密データとして扱ってください。"
           },
           {
-            "q": "Windows SmartScreen や Defender が警告を出します。安全ですか？",
-            "a": "SmartScreen の評判はファイル単位で時間とともに蓄積されるため、GitHub Release 上の新しい資産はしばしば「不明」と表示されます。また Chrome++ は version.dll を注入する（DLL サイドローディング）ため、Defender のヒューリスティックに反応されることがあります。ビルドスクリプト・ワークフロー・完全なログはすべて GitHub で公開されており、アーカイブは GitHub Actions が SHA256 付きで出荷します。必要ならソースからローカルでビルドできます。不安なら使わないでください。"
-          },
-          {
-            "q": "Google や Microsoft にサインインして同期できますか？",
-            "a": "できます。プロファイルはポータブル版の Data フォルダーに置かれ、ブックマーク・パスワード・拡張機能の同期はインストール版と同じように動きます。共有 PC に置いたポータブルなプロファイルには認証情報も入るため、他の機密データと同じようにフォルダー全体を扱ってください。"
-          },
-          {
-            "q": "USB メモリや別の PC でも動きますか？",
-            "a": "動きます。書き込み可能な場所（USB メモリ、外付けディスク、別の PC）に解凍すれば、ユーザーデータはアプリの隣に残ります。リムーバブルメディア上の実行ファイルをブロックするセキュリティ製品もあります。その場合はフォルダーをローカルディスクにコピーしてから起動してください。"
+            "q": "有料ですか、広告は入りますか？",
+            "a": "どちらもありません。スクリプトが行うのは展開、注入、圧縮だけで、ソースは MIT で公開しています。"
           }
         ]
       },
       "footer": {
-        "tagline": "Chromium 系ブラウザーのオープンソース自動ポータブルビルド。ブラウザー本体の権利は各ベンダーにあり、ビルドスクリプトは MIT ライセンスです。",
+        "tagline": "Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。",
         "credits": [
           {
             "label": "ポータブル化レイヤー",
@@ -3148,7 +3017,7 @@
             "url": "https://github.com/Bush2021/chrome_plus"
           },
           {
-            "label": "Helium 上游",
+            "label": "Helium 上流",
             "name": "imputnet/helium",
             "url": "https://github.com/imputnet/helium"
           },
@@ -3160,10 +3029,10 @@
         ]
       },
       "verify": {
-        "heading": "ダウンロードを検証する",
-        "description": "各 Release にはアーカイブごとの SHA256 が記載されています。ダウンロード後に PowerShell で 1 コマンド実行し、一致すればビルド出力とバイト単位で同一です。",
+        "heading": "ダウンロードしたファイルの検証",
+        "description": "Release の本文にアーカイブごとの SHA256 があります。ダウンロード後に PowerShell で 1 行実行し、値が一致すればファイルは書き換えられていません。",
         "command": "certutil -hashfile .\\{asset} SHA256",
-        "note": "ビルドログは GitHub Actions で公開されており、その実行が作ったアーカイブであることを確認できます。"
+        "note": "ビルドログは Actions にあり、そのアーカイブがそのビルドで作られたことを確認できます。"
       }
     }
   }

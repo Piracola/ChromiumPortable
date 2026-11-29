@@ -162,16 +162,15 @@
       </nav>
 
       <section class="hero hero--page">
-        <p class="eyebrow">Vivaldi · Windows x64 / ARM64 · 免安装</p>
         <h1>Vivaldi 便携版</h1>
-        <p class="hero__lede">Vivaldi 的免安装版本，用官方安装包构建。标签堆叠、快捷命令、侧边栏这些内置功能都在，数据留在自己的文件夹里。</p>
-        <p class="hero__note">安装包取自 vivaldi.com 官方下载直链，跟随正式版渠道。</p>
+        <p class="hero__lede">用官方安装包构建的 Vivaldi，标签堆叠、快捷命令、侧边栏都在。</p>
+        <p class="hero__note">包取自 vivaldi.com 官方下载直链，跟随正式版。</p>
       </section>
 
       <section class="section" id="downloads">
         <div class="section__head">
           <h2>下载</h2>
-          <p>压缩包直接来自 Vivaldi_Portable 仓库的 Releases，附带 SHA256 校验值。</p>
+          <p>压缩包来自 Vivaldi_Portable 的 Releases，附 SHA256。</p>
         </div>
         <div class="build-grid">
           <section class="build-group" data-family="Vivaldi" style="--accent: #ef3939">
@@ -179,7 +178,7 @@
               <img class="build-group__icon" src="../assets/vivaldi.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Vivaldi</h3>
-                <p>Vivaldi 便携版，用官网下载直链的官方安装包构建。</p>
+                <p>标签堆叠、快捷命令、侧边栏都保留。</p>
               </div>
               <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Vivaldi_Portable" target="_blank" rel="noopener">项目仓库</a>
             </header>
@@ -228,8 +227,8 @@
               </table>
             </div>
             <ul class="build-group__notes">
-                <li><strong>Stable · x64</strong>跟随 Vivaldi 正式版，标签堆叠、快捷命令、侧边栏这些内置功能都在。</li>
-                <li><strong>Stable · ARM64</strong>Vivaldi 的 Windows on Arm 构建，用官方 arm64 安装包，功能与 x64 一致。</li>
+                <li><strong>Stable · x64</strong>标签堆叠、快捷命令、侧边栏都在。</li>
+                <li><strong>Stable · ARM64</strong>Vivaldi 的 Windows on Arm 版本。</li>
             </ul>
           </section>
         </div>
@@ -255,7 +254,6 @@
         <h2>怎么用</h2>
         <p>更新时关掉浏览器，备份 Data 目录，用新版替换 Vivaldi 文件夹，再把 Data 放回原位。</p>
         <ol class="prose__steps">
-          <li>从 Releases 页面下载对应架构的 7z 压缩包。</li>
           <li>解压到任意位置。</li>
           <li>双击「开始.bat」创建快捷方式，或直接运行 Vivaldi\vivaldi.exe。</li>
           <li>首次启动后会自动生成 Data 和 Cache 目录。</li>
@@ -265,25 +263,25 @@
       <section class="section" id="verify">
         <div class="section__head">
           <h2>校验下载的文件</h2>
-          <p>每个 Release 正文里都列出了压缩包的 SHA256。下载后在 PowerShell 里跑一行命令，把结果和 Release 里的值比对，一致就说明文件和构建产出完全一致，中途没有被替换或损坏。</p>
+          <p>Release 正文里有每个压缩包的 SHA256。下载后在 PowerShell 跑一行，和表里的值对上就说明文件没被改过。</p>
         </div>
         <pre class="code"><code>certutil -hashfile .\Vivaldi_Portable_x64_版本号_日期.7z SHA256
       certutil -hashfile .\Vivaldi_Portable_arm64_版本号_日期.7z SHA256</code></pre>
-        <p class="note">构建日志也公开在 GitHub Actions 里，可以核对这个压缩包确实由那一次构建产出。</p>
+        <p class="note">构建日志在 Actions 里，可以核对压缩包确实出自那次构建。</p>
       </section>
 
       <section class="section" id="features">
         <div class="section__head">
-          <h2>开箱即用的增强</h2>
-          <p>集成 Bush2021/chrome_plus，以下功能默认启用，都可以在 chrome++.ini 里改或关掉。</p>
+          <h2>默认开启的增强</h2>
+          <p>由 chrome++ 提供，都能在 chrome++.ini 里改或关掉。</p>
         </div>
         <ul class="feature-list">
-          <li>用户数据与缓存存放在程序同级的 Data、Cache 文件夹</li>
-          <li>双击关闭标签页，并保留最后一个标签页</li>
+          <li>数据与缓存在程序同级的 Data、Cache 文件夹</li>
+          <li>双击关闭标签页，保留最后一个标签页</li>
           <li>悬停标签栏时用滚轮切换标签页</li>
-          <li>地址栏内容与书签在新建前台标签页中打开</li>
+          <li>地址栏内容与书签在新建前台标签页打开</li>
           <li>免验证系统登录密码即可查看已保存的密码</li>
-          <li>右键关闭标签、老板键、翻译快捷键、按键映射、启动与退出钩子等扩展能力（默认未启用）</li>
+          <li>右键关标签、老板键、快捷键映射等扩展能力（默认未启用）</li>
         </ul>
       </section>
 
@@ -293,52 +291,40 @@
         </div>
         <div class="faq">
           <details class="faq__item">
-            <summary>便携版和官方安装版有什么区别？</summary>
-            <div class="faq__answer"><p>内核和功能完全一样，都来自官方安装包。区别是便携版不执行安装：不写注册表、不注册后台更新服务，用户数据与缓存保存在程序同级的 Data、Cache 文件夹里。整个目录可以随意搬动或拷进 U 盘，删除文件夹就等于卸载干净。</p></div>
+            <summary>便携版和安装版有什么区别？</summary>
+            <div class="faq__answer"><p>内核和功能一样，都来自官方安装包。区别是便携版不安装：不写注册表、不注册后台更新服务，数据和缓存放程序同级的 Data、Cache 里。整个目录可以拷走，删掉文件夹就是卸载。</p></div>
           </details>
           <details class="faq__item">
             <summary>会自动更新吗？</summary>
-            <div class="faq__answer"><p>不会。便携版不注册系统更新服务，所以不会在后台自己升级。本项目每天用 GitHub Actions 检查官方是否发布新版本，有就自动构建并发布到 Releases，你手动下载覆盖即可，更新时保留 Data 目录就能留住全部数据。</p></div>
+            <div class="faq__answer"><p>不会。仓库每天检查官方有没有新版，有就发新压缩包；覆盖时留着 Data 目录，数据都在。</p></div>
           </details>
           <details class="faq__item">
-            <summary>怎么确认下载的文件没被篡改？</summary>
-            <div class="faq__answer"><p>每个 Release 的正文里都有一张校验表，列出每个压缩包的文件名、体积和 SHA256。下载后在 PowerShell 里执行 certutil -hashfile 文件名.7z SHA256，把输出和表里的值比对一致即可。构建全过程的日志也公开在 Actions 里，可以核对压缩包确实由那次构建产出。</p></div>
+            <summary>数据存在哪，换电脑怎么带走？</summary>
+            <div class="faq__answer"><p>存在浏览器文件夹同级的 Data（缓存在 Cache）。整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都在里面，放 U 盘上也能直接跑。</p></div>
           </details>
           <details class="faq__item">
-            <summary>用户数据保存在哪里？换电脑怎么迁移？</summary>
-            <div class="faq__answer"><p>保存在浏览器文件夹同级的 Data 目录（缓存在 Cache 目录）。迁移时把整个文件夹拷到新电脑就行，书签、密码、扩展、登录状态都会跟着走，不需要重新配置。</p></div>
+            <summary>能把数据目录放到别的盘吗？</summary>
+            <div class="faq__answer"><p>可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以把数据目录改到别的位置吗？</summary>
-            <div class="faq__answer"><p>可以。数据目录的位置由浏览器文件夹里的 chrome++.ini 决定，修改 data_dir 和 cache_dir 两行即可（值可以写绝对路径，也可以用 %app% 加相对层数，%app% 代表浏览器主程序所在目录）。改完保存后重启浏览器生效，目录会按新位置自动创建。注意两点：一、这个文件是 UTF-16 编码，用记事本另存为时请把编码选成 Unicode，否则浏览器读不到配置、配置会静默失效；二、数据目录是跟着程序走的相对关系，直接搬动整个文件夹不需要改这里，只有想把数据放到程序外面（比如放在空间更大的分区）时才需要改。</p></div>
+            <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
+            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
-            <summary>杀毒软件报毒怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 的便携化依靠把 version.dll 注入到浏览器进程来实现，这属于 DLL 劫持技术，部分安全软件会因此产生启发式误报。本项目的构建脚本、工作流和每次构建的完整日志都在 GitHub 上公开，压缩包由 GitHub Actions 直接产出并附带 SHA256，你可以自行核对来源；介意的话也可以按仓库说明在本地自行构建。</p></div>
+            <summary>支持 32 位和 Windows 7 吗？</summary>
+            <div class="faq__answer"><p>没有 32 位构建。系统要求跟随上游，各家都已停止支持 Windows 7 / 8.1，建议 Windows 10 或 11。</p></div>
           </details>
           <details class="faq__item">
-            <summary>支持 32 位系统吗？支持 Windows 7 吗？</summary>
-            <div class="faq__answer"><p>主流产品都提供 Windows x64 与 ARM64（Windows on Arm）两套构建，360 极速浏览器 X 只有 x64；没有 32 位构建。系统要求跟随上游浏览器本身，当前上游各浏览器均已停止支持 Windows 7 / 8.1，建议在 Windows 10 或 Windows 11 上使用。</p></div>
+            <summary>能和已安装的浏览器同时用吗？</summary>
+            <div class="faq__answer"><p>可以，各用各的数据。</p></div>
           </details>
           <details class="faq__item">
-            <summary>可以和已经安装的浏览器同时用吗？</summary>
-            <div class="faq__answer"><p>可以。便携版有自己独立的数据目录，和系统里安装的版本互不干扰，两者能同时运行。</p></div>
+            <summary>能登录账号同步吗？</summary>
+            <div class="faq__answer"><p>可以，同步行为和安装版一致。公用电脑上的便携目录里同样存着这些凭据，整个文件夹要当敏感数据保管。</p></div>
           </details>
           <details class="faq__item">
-            <summary>这个项目收费或者带广告吗？</summary>
-            <div class="faq__answer"><p>不收费也不带任何推广。构建脚本只做解包、集成 Chrome++、注入、压缩四件事，不改主页、不预装扩展、不夹带任何私货，源码遵循 MIT 许可证并全部公开。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>Windows SmartScreen 或 Defender 提示风险，还能用吗？</summary>
-            <div class="faq__answer"><p>SmartScreen 的信誉是按文件慢慢积累的，GitHub Release 上刚发布的资源经常显示「未知」。Defender 也可能因为 Chrome++ 注入 version.dll（一种 DLL 侧加载手法）而启发式误报。本项目的构建脚本、工作流和完整日志都在 GitHub 公开，压缩包由 GitHub Actions 产出并附带 SHA256；介意的话可以按仓库说明本地自行构建。仍不放心就不要下载，这里不强迫任何人使用。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>可以登录 Google / Microsoft 账号并使用同步吗？</summary>
-            <div class="faq__answer"><p>可以。用户数据在便携目录的 Data 文件夹里，书签、密码、扩展的同步行为和安装版一致。注意：放在公用或共享电脑上的便携配置目录里同样含有这些凭据，请像对待其他敏感数据一样保管整个文件夹。</p></div>
-          </details>
-          <details class="faq__item">
-            <summary>能放在 U 盘或拷到另一台电脑用吗？</summary>
-            <div class="faq__answer"><p>可以。解压到任何有写入权限的位置（U 盘、移动硬盘、另一台电脑）即可，数据都在程序同级目录。部分安全软件可能拦截可移动介质上的可执行文件；若被拦，先把文件夹拷到本地磁盘再运行。</p></div>
+            <summary>收费或者带广告吗？</summary>
+            <div class="faq__answer"><p>都不。脚本只做解包、注入、压缩，源码 MIT 公开。</p></div>
           </details>
         </div>
       </section>
@@ -347,7 +333,7 @@
       <div class="site-footer__inner">
         <div class="site-footer__about">
           <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
-          <p class="footer__stamp">版本信息更新于 2026-11-29</p>
+          <p class="footer__stamp">版本数据更新于 2026-11-29</p>
         </div>
         <div class="site-footer__cols">
           <div>

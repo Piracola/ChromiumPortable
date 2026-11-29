@@ -128,24 +128,43 @@
   </head>
   <body>
     <a class="skip-link" href="#main">跳至主要內容</a>
-    <header class="site-header">
+    <header class="site-header" data-header data-stuck="false">
       <div class="site-header__inner">
         <a class="brand" href="../../zh-TW/">
-          <img class="brand__mark" src="../../assets/favicon.svg" alt="" width="30" height="30" />
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
           <span class="brand__text">Chromium 可攜版</span>
         </a>
         <nav class="nav" aria-label="主導覽">
-          <a class="nav__link" href="../../zh-TW/chrome/">Chrome</a>
-          <a class="nav__link" href="../../zh-TW/edge/">Edge</a>
-          <a class="nav__link" href="../../zh-TW/helium/">Helium</a>
-          <a class="nav__link" href="./" aria-current="page">Brave</a>
-          <a class="nav__link" href="../../zh-TW/vivaldi/">Vivaldi</a>
-          <a class="nav__link" href="../../zh-TW/thorium/">Thorium</a>
-          <a class="nav__link" href="../../zh-TW/opera/">Opera</a>
-          <a class="nav__link" href="../../zh-TW/cse360/">360極速X</a>
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <span class="menu__text">Brave</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../zh-TW/chrome/">Chrome</a>
+          <a class="menu__item" style="--i:1" href="../../zh-TW/edge/">Edge</a>
+          <a class="menu__item" style="--i:2" href="../../zh-TW/helium/">Helium</a>
+          <a class="menu__item" style="--i:3" href="./" aria-current="page">Brave</a>
+          <a class="menu__item" style="--i:4" href="../../zh-TW/vivaldi/">Vivaldi</a>
+          <a class="menu__item" style="--i:5" href="../../zh-TW/thorium/">Thorium</a>
+          <a class="menu__item" style="--i:6" href="../../zh-TW/opera/">Opera</a>
+          <a class="menu__item" style="--i:7" href="../../zh-TW/cse360/">360極速X</a>
+            </div>
+          </div>
           <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub</a>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__globe" viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.7 1.7 2.6 3.9 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.3 5.4 8S6.3 3.5 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+              <span class="menu__text">language</span>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../brave/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+            <a class="menu__item" style="--i:1" href="./" lang="zh-TW" hreflang="zh-TW" aria-current="true">繁體中文</a>
+            <a class="menu__item" style="--i:2" href="../../en/brave/" lang="en" hreflang="en">English</a>
+            <a class="menu__item" style="--i:3" href="../../ja/brave/" lang="ja" hreflang="ja">日本語</a>
+            </div>
+          </div>
         </nav>
-        <div class="lang-switch" role="group" aria-label="切換語言"><a class="lang-switch__link" href="../../brave/" lang="zh-CN" hreflang="zh-CN">中</a><a class="lang-switch__link" href="./" lang="zh-TW" hreflang="zh-TW" aria-current="true">繁</a><a class="lang-switch__link" href="../../en/brave/" lang="en" hreflang="en">EN</a><a class="lang-switch__link" href="../../ja/brave/" lang="ja" hreflang="ja">日</a></div>
         <button class="theme-toggle" type="button" data-theme-toggle
           data-label-light="切換到淺色模式" data-label-dark="切換到深色模式"
           aria-label="切換到深色模式">

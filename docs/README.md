@@ -56,7 +56,7 @@ python tools/generate.py --fetch-releases
 
 1. 在 `data/site.json` 的 `repos`、`builds`、`pages` 三处各加一项（`assetPattern` 必须含
    `(?P<version>...)` 分组，且不能和已有目标交叉命中）。
-2. 把图标放进 `assets/`（目前都是 256×256 的单字母方块，品牌色作底）。
+2. 把图标放进 `assets/`（SVG 或 PNG，方形，至少 32×32；用厂商官方 Logo，来源记到下面的图标来源）。
 3. 首页按 `pages` 分组渲染，每组的行数自适应；新增构建目标只要挂到已有 `pageSlug` 上，不挤也不换版式。
 4. 四份 `i18n.<code>` 都要补齐同一批键，少一个键生成器直接抛 `KeyError`。
 5. `python tools/generate.py --fetch-releases` 重新生成，落地页、结构化数据、导航和 sitemap 会自动跟上。
@@ -78,8 +78,11 @@ python tools/generate.py --fetch-releases
 
 ## 图标来源
 
+- `assets/chromium.svg`: Wikimedia Commons, `Chromium_Logo.svg`（The Chromium Authors，BSD / CC BY 2.5），
+  站点头部的品牌标志
 - `assets/chrome.svg`: Wikimedia Commons, Google Chrome icon (February 2022)
 - `assets/edge.svg`: Wikimedia Commons, Microsoft Edge logo (2019)
 - `assets/helium.svg`: `imputnet/helium` 上游仓库的 `product_logo.svg`
-- `assets/brave.svg` / `vivaldi.svg` / `thorium.svg` / `opera.svg` / `cse360.svg`: 自绘的单字母方块，
-  品牌配色取各自官方主色，不使用厂商 Logo（商标边界见 [../NOTICE](../NOTICE)）
+- `assets/brave.svg` / `vivaldi.svg` / `opera.svg`: `alrra/browser-logos`（MIT）整理的官方 Logo
+- `assets/thorium.svg`: `Alex313031/thorium` 上游仓库的 `logos/NEW/product_logo.svg`
+- `assets/cse360.png`: 从 360 极速浏览器 X 主程序 `360chromex.exe` 提取的内嵌图标（32×32）

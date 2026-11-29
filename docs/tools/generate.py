@@ -119,24 +119,6 @@ def hreflang_links(site: dict, locale: dict, slug: str | None) -> str:
     return "\n    ".join(lines)
 
 
-def lang_switch_html(site: dict, locale: dict, slug: str | None) -> str:
-    links = []
-    for other in locales(site):
-        href = rel_between(locale, slug, other, slug)
-        current = ' aria-current="true"' if other["code"] == locale["code"] else ""
-        links.append(
-            f'<a class="lang-switch__link" href="{esc(href)}"'
-            f' lang="{esc(other["htmlLang"])}" hreflang="{esc(other["htmlLang"])}"{current}>'
-            f'{esc(other["shortLabel"])}</a>'
-        )
-    label = t(site, locale["code"])["ui"]["languageSwitcher"]
-    return (
-        f'<div class="lang-switch" role="group" aria-label="{esc(label)}">'
-        + "".join(links)
-        + "</div>"
-    )
-
-
 def arch_label(ui: dict, architecture: str) -> str:
     return (ui.get("archLabels") or {}).get(architecture, architecture)
 
@@ -250,33 +232,51 @@ def fetch_releases(site: dict) -> dict:
 def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
     ui = t(site, code)["ui"]
     rel = rel_to_root(locale, slug)
-    links = []
-    for page in all_pages(site, code):
+    items = []
+    for index, page in enumerate(all_pages(site, code)):
         current = ' aria-current="page"' if slug == page["slug"] else ""
         href = rel_between(locale, slug, locale, page["slug"])
-        links.append(
-            f'<a class="nav__link" href="{esc(href)}"{current}>{esc(page["navLabel"])}</a>'
+        items.append(
+            f'<a class="menu__item" style="--i:{index}" href="{esc(href)}"{current}>'
+            f'{esc(page["navLabel"])}</a>'
         )
-    links.append(
-        f'<a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}"'
-        ' target="_blank" rel="noopener">GitHub</a>'
-    )
+    current_page = next((p for p in all_pages(site, code) if slug == p["slug"]), None)
+    browsers_label = esc(ui["browsers"])
+    if current_page:
+        browsers_label = esc(current_page["navLabel"])
     home_current = ' aria-current="page"' if slug is None else ""
     home_href = rel_between(locale, slug, locale, None)
     brand = t(site, code)["brand"]
     theme_light = esc(ui["themeToLight"])
     theme_dark = esc(ui["themeToDark"])
     return f"""<a class="skip-link" href="#main">{esc(ui["skipToContent"])}</a>
-<header class="site-header">
+<header class="site-header" data-header data-stuck="false">
   <div class="site-header__inner">
     <a class="brand" href="{home_href}"{home_current}>
-      <img class="brand__mark" src="{rel}assets/favicon.svg" alt="" width="30" height="30" />
+      <img class="brand__mark" src="{rel}assets/chromium.svg" alt="" width="28" height="28" />
       <span class="brand__text">{esc(brand)}</span>
     </a>
     <nav class="nav" aria-label="{esc(ui["mainNav"])}">
-      {chr(10).join('      ' + link for link in links).strip()}
+      <div class="menu" data-menu data-open="false">
+        <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+          <span class="menu__text">{browsers_label}</span>
+          <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu__panel">
+      {chr(10).join('      ' + item for item in items).strip()}
+        </div>
+      </div>
+      <a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">GitHub</a>
+      <div class="menu menu--end" data-menu data-open="false">
+        <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+          <svg class="menu__globe" viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.7 1.7 2.6 3.9 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.3 5.4 8S6.3 3.5 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span class="menu__text">language</span>
+        </button>
+        <div class="menu__panel">
+      {indent(lang_items_html(site, locale, slug), 8).strip()}
+        </div>
+      </div>
     </nav>
-    {lang_switch_html(site, locale, slug)}
     <button class="theme-toggle" type="button" data-theme-toggle
       data-label-light="{theme_light}" data-label-dark="{theme_dark}"
       aria-label="{theme_dark}">
@@ -285,6 +285,19 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
     </button>
   </div>
 </header>"""
+
+
+def lang_items_html(site: dict, locale: dict, slug: str | None) -> str:
+    items = []
+    for index, other in enumerate(locales(site)):
+        href = rel_between(locale, slug, other, slug)
+        current = ' aria-current="true"' if other["code"] == locale["code"] else ""
+        items.append(
+            f'<a class="menu__item" style="--i:{index}" href="{esc(href)}"'
+            f' lang="{esc(other["htmlLang"])}" hreflang="{esc(other["htmlLang"])}"{current}>'
+            f'{esc(other["label"])}</a>'
+        )
+    return "\n".join(items)
 
 
 def build_row_html(build: dict, repo: dict, release: dict | None, ui: dict) -> str:

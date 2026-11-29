@@ -50,6 +50,14 @@ GUI `crates/builder-app`：Tauri 2 + WebView2）、7-Zip/`7zr.exe`（外部工�
 - `docs/` — GitHub Pages 下载站；HTML 是生成产物，改 `data/site.json` 后重跑生成器
 - README 仅中英双语；下载站 `docs/` **保持四语**（zh-CN / zh-TW / en / ja）
 - 徽标用 shields `flat-square`，表内数字只出现在徽标里；发布日期与 `docs/data/releases.json` 对齐
+- 独立更新器**在构建期物理删除**（`tools::SELF_UPDATER_FILE_NAMES` / `SELF_UPDATER_DIR_NAMES`，
+  `strip_self_updaters`）：它们是独立进程，不读 `chrome++.ini`，参数屏蔽管不住，跑起来就会替换注入目标或
+  重建程序目录，所以不能像 `forbidden_file_names` 那样只断言（名单重叠时，构建期那条断言已失效，只剩验包期）。
+  目录是整棵删的、里面的 DLL 会连坐，所以目录清单只收产品专属名，不收 `updates` / `updater` 这类泛名——漏删会
+  让断言红，误删没人发现。文件名清单里刻意没有 DLL：内置更新库被主程序静态导入（Helium 的 `WinSparkle.dll`），
+  删了启动崩溃，那类只能继续用 `chrome++.override.ini` 屏蔽
+- 删更新器不改变浏览器版本号，`watch-upstream.yml` 不会因此派发构建：这类引擎级加固要落地到已发布的包，
+  得手动触发一次全量重建
 
 ## 当前状态与下一步
 

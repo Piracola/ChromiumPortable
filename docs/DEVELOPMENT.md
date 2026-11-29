@@ -227,6 +227,29 @@ portable-builder.exe prepare-target --browser brave_stable --output build\select
 
 仅调试时可以使用 `verify --no-smoke` 跳过启动测试，正式发布应保留完整验证。
 
+### 独立更新器
+
+产物里自带的更新器进程（Omaha、EdgeUpdate、Brave/Vivaldi 的 `*Update.exe`、Opera autoupdate、Squirrel 等）在构建期被**物理删除**：`stage_app`
+之后由 `tools::strip_self_updaters` 按引擎内置清单（`SELF_UPDATER_FILE_NAMES` / `SELF_UPDATER_DIR_NAMES`）
+清掉，`complete_build` 与 `verify` 各断言一次（`assert_no_self_updaters`），漏删会直接失败。清单是引擎级的，
+配置层不用重复写。
+
+两点必须知道：
+
+- **配置层的 `forbidden_file_names` 在构建期已经失效**（只要它的名字也在删除清单里）：删除先跑、断言后跑，所以
+  Chrome / Edge 那两组条目在构建期永远不会触发，只剩验包期还生效。想在构建期拦别的东西，就往清单里加别的名字。
+- **目录是整棵删的**，里面的 DLL 会连坐。所以目录清单只放产品专属名字（`GoogleUpdate` / `EdgeUpdate` /
+  `BraveUpdate` / `VivaldiUpdate`），不放 `updates`、`updater` 这类泛名：泛名一旦误删运行期文件，构建是绿的，
+  没人会发现。漏删是可见失败（断言挂），误删是静默失败。
+
+为什么是删除而不是只断言：这些更新器是独立 exe，不读 `chrome++.ini`，参数屏蔽对它无效；它一旦跑起来就会替换注入
+目标或重建整个程序目录，`version.dll` 的导入消失，便携层失效、用户数据静默回到系统目录。文件名清单里刻意没有
+DLL——主程序可能静态导入内置更新库（Helium 的 `WinSparkle.dll`），删了会启动崩溃，这类只能继续靠
+`chrome++/chrome++.override.ini` 把更新地址指向 `https://updates.invalid/` 来屏蔽。
+
+**这条改动不会自动生效到已发布的包**：`watch-upstream.yml` 只在「上游版本变了」时派发构建，删更新器不改版本号。
+要让八个产品线都吃到，需要手动触发一次全量重建（各子仓库 `workflow_dispatch`，或 `build-browser.yml` 逐个跑）。
+
 ## Release 和多目标项目
 
 `archive_name` 应在不同 target 之间保持可区分。如果使用 `release.asset_match`，必须避免多个 target 匹配同一个文件。

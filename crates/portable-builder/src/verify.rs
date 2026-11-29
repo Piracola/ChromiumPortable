@@ -12,8 +12,8 @@ use crate::log_fmt::{info, warn};
 use crate::multi::env_name;
 use crate::pe::{assert_portable_version_import, read_pe_machine};
 use crate::tools::{
-    assert_no_forbidden_files, extract_with_7z, find_7z_tool, find_version_dir, remove_path,
-    sha256_file, SevenZipDownload,
+    assert_no_forbidden_files, assert_no_self_updaters, extract_with_7z, find_7z_tool,
+    find_version_dir, remove_path, sha256_file, SevenZipDownload,
 };
 
 pub const DEFAULT_SMOKE_ARGS: [&str; 6] = [
@@ -427,6 +427,8 @@ pub fn verify_target(
         })
         .unwrap_or_default();
     assert_no_forbidden_files(&extracted_root, &forbidden)?;
+    // 验包是最后一道门：解压树里还有更新器，说明构建期漏删或产物被换过。
+    assert_no_self_updaters(&extracted_root)?;
     assert_target_architecture(target, &app_root, &executable, &injected)?;
 
     if smoke {

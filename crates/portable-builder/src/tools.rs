@@ -481,20 +481,25 @@ pub fn find_version_dir(root: &Path, preferred_version: Option<&str>) -> Option<
     None
 }
 
-/// Windows 上刚解出的 exe 常被杀软/索引器抓着句柄，remove_dir_all 会瞬时
+/// Windows 上刚解出的 exe 常被杀软/索引器抓着句柄，remove_dir_all / remove_file 会瞬时
 /// os error 145/32；重试几轮再放弃。静默吞掉的错误调用方随后 rename/重建会
-/// 把不可删除的残留暴露出来。
+/// 把不可删除的残留暴露出来。文件也走同一套重试：被锁住的恰恰常是刚解出来的 exe。
 pub fn remove_path(path: &Path) {
-    if path.is_dir() {
-        for attempt in 0..4 {
-            match fs::remove_dir_all(path) {
-                Ok(()) => return,
-                Err(_) if attempt < 3 => std::thread::sleep(Duration::from_millis(300)),
-                Err(_) => return,
-            }
+    let directory = path.is_dir();
+    if !directory && !path.exists() {
+        return;
+    }
+    for attempt in 0..4 {
+        let result = if directory {
+            fs::remove_dir_all(path)
+        } else {
+            fs::remove_file(path)
+        };
+        match result {
+            Ok(()) => return,
+            Err(_) if attempt < 3 => std::thread::sleep(Duration::from_millis(300)),
+            Err(_) => return,
         }
-    } else if path.exists() {
-        let _ = fs::remove_file(path);
     }
 }
 
@@ -523,6 +528,121 @@ pub fn assert_no_forbidden_files(root: &Path, forbidden: &[String]) -> Result<()
     matches.sort();
     if !matches.is_empty() {
         bail!("Build contains forbidden file(s): {}", matches.join(", "));
+    }
+    Ok(())
+}
+
+/// 独立更新器的文件名（大小写不敏感）。
+///
+/// 便携层只靠 setdll 把 `version.dll` 写成注入目标的第一条导入项，所以谁改得动那个
+/// 模块或整个程序目录，谁就能把用户数据悄悄顶回系统目录。独立运行的更新器进程
+/// （Omaha / EdgeUpdate / Opera autoupdate / Squirrel）正是这样的改写者，而且它不读
+/// `chrome++.ini`，参数屏蔽对它无效——只能在构建期物理移除。
+///
+/// 清单里刻意没有 DLL：主程序可能静态导入它（Helium 的 `WinSparkle.dll` 就是），删了
+/// 会启动崩溃。这类内置更新库的处置方式仍是参数屏蔽（子仓库的
+/// `chrome++/chrome++.override.ini` 把更新地址指向 `https://updates.invalid/`），
+/// 与这里的删除是两回事。
+/// 清单里宁可多写几个：某个渠道没带这个更新器就是空操作，漏掉一个才是洞。
+pub const SELF_UPDATER_FILE_NAMES: [&str; 13] = [
+    "GoogleUpdate.exe",
+    "GoogleUpdater.exe",
+    "MicrosoftEdgeUpdate.exe",
+    "msedgeupdate.exe",
+    "BraveUpdate.exe",
+    "BraveUpdateOnDemand.exe",
+    "VivaldiUpdate.exe",
+    "opera_autoupdate.exe",
+    "updater.exe",
+    "Update.exe",
+    "Squirrel.exe",
+    "chrome_installer.exe",
+    "slupdate.exe",
+];
+
+/// 独立更新器的目录名（大小写不敏感），命中即整棵删除。
+///
+/// 这里只写**产品专属**名字。`updates` / `updater` 这类泛名看起来更保险，实际风险更大：
+/// 目录是整棵删的，连里面的 DLL 一起没了，而误删不会让构建红——只有用户发现某个功能
+/// 不对。泛名的命中情况没法在本地确认（八条产品线要真跑一遍才知道产物树长什么样），
+/// 所以宁可漏（漏了断言会红、更新器名字按渠道补进清单），不要静默删。
+pub const SELF_UPDATER_DIR_NAMES: [&str; 4] =
+    ["GoogleUpdate", "EdgeUpdate", "BraveUpdate", "VivaldiUpdate"];
+
+fn self_updater_names() -> (Vec<String>, Vec<String>) {
+    (
+        SELF_UPDATER_FILE_NAMES
+            .iter()
+            .map(|name| name.to_lowercase())
+            .collect(),
+        SELF_UPDATER_DIR_NAMES
+            .iter()
+            .map(|name| name.to_lowercase())
+            .collect(),
+    )
+}
+
+fn self_updater_hit(path: &Path, files: &[String], dirs: &[String]) -> bool {
+    let Some(name) = path.file_name().map(|n| n.to_string_lossy().to_lowercase()) else {
+        return false;
+    };
+    (path.is_dir() && dirs.contains(&name)) || (path.is_file() && files.contains(&name))
+}
+
+/// 物理删除产物里的独立更新器，返回被删掉的相对路径。
+///
+/// 只加参数不行：更新器是独立 exe，参数管不到它启动后做的事——它会替换注入目标或
+/// 重建整个程序目录，`version.dll` 的导入当场消失。从深到浅遍历，命中目录整个删掉，
+/// 子项随父目录一起消失（后续条目已不存在，`is_dir`/`is_file` 会自然跳过）。
+pub fn strip_self_updaters(root: &Path) -> Result<Vec<String>> {
+    let (files, dirs) = self_updater_names();
+    let mut entries = walk_entries(root);
+    entries.sort_by_key(|path| std::cmp::Reverse(path.components().count()));
+
+    let mut removed = Vec::new();
+    for entry in entries {
+        if !self_updater_hit(&entry, &files, &dirs) {
+            continue;
+        }
+        let rel = entry
+            .strip_prefix(root)
+            .map(|path| path.to_string_lossy().replace('\\', "/"))
+            .unwrap_or_else(|_| entry.to_string_lossy().into_owned());
+        remove_path(&entry);
+        // remove_path 会静默放弃（文件被占着），所以只按「现在真的不在了」记账，
+        // 否则日志会骗人，排查随机红的时候会被带偏。
+        if entry.exists() {
+            warn(format!("Could not remove bundled self-updater: {rel}"));
+            continue;
+        }
+        info(format!("Removed bundled self-updater: {rel}"));
+        removed.push(rel);
+    }
+    Ok(removed)
+}
+
+/// 断言产物里不再有清单内的独立更新器。
+///
+/// 删除走 `remove_path`，文件被杀软或索引器占着句柄时它会静默放弃，所以构建期（写
+/// 成品目录之前）和验包期（解压之后）各断言一次：漏删必须让构建失败，而不是带着
+/// 更新器发出去。
+pub fn assert_no_self_updaters(root: &Path) -> Result<()> {
+    let (files, dirs) = self_updater_names();
+    let mut matches: Vec<String> = walk_entries(root)
+        .into_iter()
+        .filter(|path| self_updater_hit(path, &files, &dirs))
+        .filter_map(|path| {
+            path.strip_prefix(root)
+                .ok()
+                .map(|rel| rel.to_string_lossy().replace('\\', "/"))
+        })
+        .collect();
+    matches.sort();
+    if !matches.is_empty() {
+        bail!(
+            "Build still contains bundled self-updater(s): {}",
+            matches.join(", ")
+        );
     }
     Ok(())
 }
@@ -872,5 +992,114 @@ mod tests {
             .to_string();
         assert_eq!(err, "Build contains forbidden file(s): sub/Evil.DLL");
         fs::remove_dir_all(&dir).ok();
+    }
+
+    /// 带 pid + 序号的一次性目录，panic 时也会被 Drop 清掉。
+    struct UpdaterTempDir {
+        dir: std::path::PathBuf,
+    }
+
+    impl UpdaterTempDir {
+        fn new(tag: &str) -> Self {
+            static SEQ: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+            let seq = SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let dir =
+                std::env::temp_dir().join(format!("pb-tools-{tag}-{}-{seq}", std::process::id()));
+            remove_path(&dir);
+            fs::create_dir_all(&dir).expect("create temp dir");
+            Self { dir }
+        }
+
+        fn path(&self) -> &Path {
+            &self.dir
+        }
+    }
+
+    impl Drop for UpdaterTempDir {
+        fn drop(&mut self) {
+            remove_path(&self.dir);
+        }
+    }
+
+    #[test]
+    fn strip_self_updaters_removes_hits_and_keeps_the_rest() {
+        let guard = UpdaterTempDir::new("updaters-strip");
+        let dir = guard.path();
+        let version_dir = dir.join("100.0.0.0");
+        let update_dir = dir.join("GoogleUpdate").join("1.3.36.288");
+        fs::create_dir_all(&version_dir).unwrap();
+        fs::create_dir_all(&update_dir).unwrap();
+        fs::write(version_dir.join("GoogleUpdater.exe"), b"x").unwrap();
+        fs::write(version_dir.join("updater.exe"), b"x").unwrap();
+        fs::write(update_dir.join("goopdate.dll"), b"x").unwrap();
+        // 名字像更新器但不该动的：内置更新库是 DLL，删了主程序启动就崩。
+        fs::write(version_dir.join("WinSparkle.dll"), b"x").unwrap();
+        fs::write(version_dir.join("chrome.exe"), b"x").unwrap();
+
+        let removed = strip_self_updaters(dir).unwrap();
+        assert_eq!(removed.len(), 3, "{removed:?}");
+        assert!(removed.contains(&"100.0.0.0/updater.exe".to_string()));
+        assert!(!version_dir.join("GoogleUpdater.exe").exists());
+        assert!(!version_dir.join("updater.exe").exists());
+        assert!(!dir.join("GoogleUpdate").exists());
+        assert!(version_dir.join("WinSparkle.dll").is_file());
+        assert!(version_dir.join("chrome.exe").is_file());
+        assert_no_self_updaters(dir).unwrap();
+    }
+
+    #[test]
+    fn assert_no_self_updaters_reports_relative_paths_case_insensitively() {
+        let guard = UpdaterTempDir::new("updaters-assert");
+        let dir = guard.path();
+        let nested = dir.join("Microsoft").join("Edge").join("Application");
+        fs::create_dir_all(nested.join("assets")).unwrap();
+        fs::create_dir_all(nested.join("EdgeUpdate")).unwrap();
+        fs::write(nested.join("SQUIRREL.EXE"), b"x").unwrap();
+        fs::write(nested.join("assets").join("keep.txt"), b"x").unwrap();
+
+        let err = assert_no_self_updaters(dir).unwrap_err().to_string();
+        assert_eq!(
+            err,
+            "Build still contains bundled self-updater(s): \
+             Microsoft/Edge/Application/EdgeUpdate, Microsoft/Edge/Application/SQUIRREL.EXE"
+        );
+
+        remove_path(&nested.join("EdgeUpdate"));
+        fs::remove_file(nested.join("SQUIRREL.EXE")).unwrap();
+        assert_no_self_updaters(dir).unwrap();
+        assert!(nested.join("assets").join("keep.txt").is_file());
+    }
+
+    /// 这对函数的验收条件：`remove_path` 删不掉时，断言必须红。
+    ///
+    /// 只有独占句柄能模拟那种情形——std 默认带 `FILE_SHARE_DELETE`，普通 `File::open`
+    /// 挡不住删除。
+    #[test]
+    #[cfg(windows)]
+    fn assert_no_self_updaters_catches_a_file_that_could_not_be_removed() {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        let guard = UpdaterTempDir::new("updaters-locked");
+        let target = guard.path().join("updater.exe");
+        fs::write(&target, b"x").unwrap();
+        let held = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(&target)
+            .unwrap();
+
+        let removed = strip_self_updaters(guard.path()).unwrap();
+        assert!(
+            removed.is_empty(),
+            "删不掉的不该出现在 removed 里: {removed:?}"
+        );
+        let err = assert_no_self_updaters(guard.path())
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("updater.exe"), "{err}");
+
+        drop(held);
+        assert_eq!(strip_self_updaters(guard.path()).unwrap().len(), 1);
+        assert_no_self_updaters(guard.path()).unwrap();
     }
 }

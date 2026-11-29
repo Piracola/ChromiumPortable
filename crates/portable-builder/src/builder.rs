@@ -10,9 +10,9 @@ use crate::ini_overlay::{merge_ini, parse_overrides, read_ini_text, write_ini_te
 use crate::log_fmt::{info, warn};
 use crate::pe::assert_portable_version_import;
 use crate::tools::{
-    assert_no_forbidden_files, download_file, extract_with_7z, find_7z_tool, find_child_dir,
-    find_child_file, find_version_dir, human_size, remove_path, sha256_file, verify_file_digest,
-    SevenZipDownload,
+    assert_no_forbidden_files, assert_no_self_updaters, download_file, extract_with_7z,
+    find_7z_tool, find_child_dir, find_child_file, find_version_dir, human_size, remove_path,
+    sha256_file, strip_self_updaters, verify_file_digest, SevenZipDownload,
 };
 
 pub fn format_value(template: &str, context: &[(String, String)]) -> Result<String> {
@@ -1095,6 +1095,9 @@ pub fn complete_build(
     }
 
     let mut staged = stage_app(target, workdir, prepared)?;
+    // 独立更新器必须物理删除：它们是独立进程，不读 chrome++.ini，参数屏蔽管不到；
+    // 只要跑起来就会替换注入目标或重建程序目录，便携层当场失效。
+    strip_self_updaters(&staged.stage_dir)?;
     copy_chrome_plus(target, workdir, &mut staged, builder_dir)?;
     inject_dll(target, &mut staged)?;
     let forbidden = target
@@ -1109,6 +1112,8 @@ pub fn complete_build(
         })
         .unwrap_or_default();
     assert_no_forbidden_files(&staged.stage_dir, &forbidden)?;
+    // 删除走 remove_path，句柄被占用时会静默放弃——漏删必须让构建失败。
+    assert_no_self_updaters(&staged.stage_dir)?;
     let final_app_dir = finalize(target, workdir, &staged)?;
 
     let mut env_values = vec![

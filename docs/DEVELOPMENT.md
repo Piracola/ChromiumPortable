@@ -86,9 +86,32 @@ workflow 的版本检查运行在 Linux，只有需要重新构建时才启动 W
 
 ## Provider
 
-核心内置 `direct`、`google_omaha`、`microsoft_edge` 和 `script` provider。特殊浏览器推荐使用 `script`，由子仓库脚本查询版本和下载地址。
+核心内置六种 provider：
 
-脚本向标准输出返回 JSON：
+| 类型 | 取包方式 | 用于 |
+| --- | --- | --- |
+| `google_omaha` | Google Omaha 更新 API | Chrome（Stable / Beta，x64 / ARM64） |
+| `microsoft_edge` | 微软 CDP 接口，`app_id` 决定渠道 | Edge（Stable / Beta / Dev） |
+| `github_release` | 上游仓库 Release 资产，按 `asset_pattern` 选包并读资产 digest | Helium、Brave、Thorium |
+| `page_regex` | 抓一个页面（HTML、目录列表或 GitHub API 列表），正则出全部版本号取最大的那个，再按模板拼下载地址 | Vivaldi、Opera、360 极速浏览器 X |
+| `direct` | 固定 `url`，或本地 `path` / 已解压目录 | 手动投放安装包 |
+| `script` | 子仓库脚本返回 JSON | 需要自定义逻辑的临时 target |
+
+`page_regex` 最少三个键：`url`、`version_regex`（一个捕获组）、`package_url_template`。可选的 `sha256_url_template` 会再抓一次页面取 64 位十六进制摘要：
+
+```json
+{
+  "type": "page_regex",
+  "url": "https://ftp.opera.com/pub/opera/desktop/",
+  "version_regex": "(\\d+\\.\\d+\\.\\d+\\.\\d+)/",
+  "package_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe",
+  "sha256_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe.sha256sum"
+}
+```
+
+版本按点分段转数字比较，不按字典序：`141.0.6089.33` 大于 `99.0.4788.9`；页面里同时挂着旧版（Vivaldi 还留着 Windows 7 的 5.6）时取最大值正好是对的。没写 `sha256_url_template` 就不核对上游哈希，发布时只给本仓库产物的 SHA256——Vivaldi 与 360 属于这种情况。
+
+`script` provider 的脚本向标准输出返回 JSON：
 
 ```json
 {
@@ -122,23 +145,20 @@ fork 用户无需额外 secret 即可对公开上游使用；请自行评估再�
 
 ### 在线 target（catalog）
 
-产品 target 用内置 provider，不需要安装包，`check` 自己去上游取最新版本：
+catalog 里的 target 都自己解析上游，不需要提前准备安装包，`check` 直接问上游最新版本：
 
 | target | 浏览器 | provider |
 | --- | --- | --- |
-| `chrome_stable` / `chrome_beta` | Chrome | `google_omaha` |
-| `edge_stable` | Edge | `microsoft_edge` |
+| `chrome_stable` / `chrome_beta`（含 arm64） | Chrome | `google_omaha` |
+| `edge_stable` / `edge_beta` / `edge_dev` | Edge | `microsoft_edge`（按 `app_id` 分渠道） |
 | `helium_stable` | Helium | `github_release`（`imputnet/helium-windows`） |
+| `brave_stable` | Brave | `github_release`（`brave/brave-browser`） |
+| `thorium_stable` | Thorium | `github_release`（`gz83/thorium`） |
+| `vivaldi_stable` | Vivaldi | `page_regex`（`vivaldi.com/download`） |
+| `opera_stable` | Opera | `page_regex`（`ftp.opera.com`，注入目标是 `opera_elf.dll`） |
+| `cse360_stable` | 360 极速浏览器 X | `page_regex`（winget 清单 `360.360Chrome.X`） |
 
-非产品 target（`Unofficial` 发布用）不再解析上游，改为 `direct` provider：必须用 `package_url` 或 `package_path` 指定安装包，否则 `check` 会直接报 `direct provider requires 'url' or 'path'`。
-
-| target | 浏览器 |
-| --- | --- |
-| `brave_stable` | Brave |
-| `vivaldi_stable` | Vivaldi |
-| `opera_stable` | Opera |
-| `thorium_stable` | Thorium |
-| `cse360_stable` | 360 极速浏览器 X |
+这几个 target 在 catalog 里保持 `product: false`，走 `Unofficial` 发布口径；正式产品线在各自子仓库（`Brave_Portable`、`Vivaldi_Portable`、`Thorium_Portable`、`Opera_Portable`、`CSE360_Portable`），那边的 archive 命名与发行说明和 catalog 不同，改的时候两边都要看。
 
 图形构建器：`builder-app.exe`（Release 下载或 `cargo run -p builder-app`；来源三选一：本机安装包 / 整个文件夹 / 在线目标，架构与是否打包 7z 在选项区）。
 安装包请放入专用目录 `installers\`（GUI 默认识别该目录；`bin\` 仍是开发用回归样本，不是用户投放目录）。

@@ -16,13 +16,19 @@ pub fn expected_hex_digest(value: Option<&str>) -> Option<String> {
 }
 
 fn pick_release<'a>(releases: &'a [Value], channel: &str) -> Result<&'a Value> {
+    // Draft releases are visible to authenticated callers only; a maintainer's PAT
+    // in CI would otherwise let an unpublished nightly pass as the newest build.
+    let published: Vec<&Value> = releases
+        .iter()
+        .filter(|release| !release.get("draft").and_then(Value::as_bool).unwrap_or(false))
+        .collect();
     match channel {
-        "latest" => releases.first().ok_or_else(|| {
+        "latest" => published.first().copied().ok_or_else(|| {
             anyhow::anyhow!("No releases found in repository.")
         }),
         "stable" | "prerelease" => {
             let want = channel == "prerelease";
-            for release in releases {
+            for release in published {
                 if release.get("prerelease").and_then(Value::as_bool).unwrap_or(false) == want {
                     return Ok(release);
                 }
@@ -229,6 +235,30 @@ mod tests {
 
         let release = pick_release(&releases, "prerelease").unwrap();
         assert_eq!(release["tag_name"], json!("v0.20.0-beta.1"));
+    }
+
+    #[test]
+    fn draft_release_is_never_picked() {
+        let mut draft = helium_release(
+            false,
+            "v1.102.48",
+            "helium_1.102.48_x64-windows.zip",
+            Some("sha256:aa"),
+        );
+        draft["draft"] = json!(true);
+        let releases = vec![
+            draft,
+            helium_release(
+                false,
+                "v1.100.59",
+                "helium_1.100.59_x64-windows.zip",
+                Some("sha256:bb"),
+            ),
+        ];
+        let release = pick_release(&releases, "stable").unwrap();
+        assert_eq!(release["tag_name"], json!("v1.100.59"));
+        let release = pick_release(&releases, "latest").unwrap();
+        assert_eq!(release["tag_name"], json!("v1.100.59"));
     }
 
     #[test]

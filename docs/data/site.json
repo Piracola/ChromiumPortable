@@ -120,7 +120,7 @@
       "url": "https://github.com/Piracola/CSE360_Portable",
       "releasesUrl": "https://github.com/Piracola/CSE360_Portable/releases/latest",
       "workflowUrl": "https://github.com/Piracola/CSE360_Portable/actions/workflows/build.yml",
-      "icon": "assets/cse360.svg",
+      "icon": "assets/cse360.png",
       "accent": "#1ea34a"
     }
   ],
@@ -416,7 +416,7 @@
       "architecture": "x64",
       "assetHint": "360csex_Portable_…7z",
       "accent": "#1ea34a",
-      "icon": "assets/cse360.svg",
+      "icon": "assets/cse360.png",
       "assetPattern": "^360csex_Portable_(?P<version>[\\d.]+)_"
     }
   ],

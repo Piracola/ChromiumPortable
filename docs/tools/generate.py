@@ -911,7 +911,7 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
           <h2>{esc(content["downloads"]["heading"])}</h2>
           <p>{esc(downloads_note)}</p>
         </div>
-        <div class="build-grid build-grid--page">
+        <div class="build-grid">
 {group}
         </div>
       </section>

@@ -323,7 +323,6 @@ main {
 }
 
 .section__head {
-  max-width: 62ch;
   margin-bottom: 28px;
 }
 
@@ -359,14 +358,12 @@ main {
 }
 
 .hero__lede {
-  max-width: 58ch;
   margin-top: 20px;
   color: var(--text-2);
   font-size: clamp(1rem, 1.5vw, 1.12rem);
 }
 
 .hero__note {
-  max-width: 62ch;
   margin-top: 14px;
   padding-left: 14px;
   border-left: 2px solid var(--accent-line);
@@ -516,12 +513,8 @@ main {
 
 .build-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
-  gap: 18px;
-}
-
-.build-grid--page {
   grid-template-columns: 1fr;
+  gap: 18px;
 }
 
 .build-group {
@@ -529,7 +522,7 @@ main {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -541,6 +534,7 @@ main {
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
+  border-radius: 0;
   background: linear-gradient(
     90deg,
     var(--accent),
@@ -649,10 +643,12 @@ main {
 }
 
 .dl-table__action {
+  width: 1%;
   text-align: right;
+  white-space: nowrap;
 }
 
-.dl-table__action .btn {
+.dl-table__action .btn + .btn {
   margin-left: 6px;
 }
 
@@ -823,7 +819,6 @@ main {
 }
 
 .prose {
-  max-width: 68ch;
   margin-top: var(--section-gap);
 }
 
@@ -900,7 +895,6 @@ main {
 }
 
 .code {
-  max-width: 68ch;
   margin: 0;
   padding: 16px 18px;
   border: 1px solid var(--border);
@@ -920,7 +914,6 @@ main {
 
 
 .faq {
-  max-width: 76ch;
   border-top: 1px solid var(--border);
 }
 

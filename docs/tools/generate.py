@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -45,6 +46,15 @@ def short_date(stamp: str | None) -> str:
     if not stamp:
         return "—"
     return stamp[:10]
+
+
+def asset_version(name: str) -> str:
+    """内容哈希做缓存键：发布站按文件缓存 10 分钟，改了样式必须让 URL 跟着变。"""
+    return hashlib.sha1((DOCS / name).read_bytes()).hexdigest()[:8]
+
+
+STYLE_VER = asset_version("styles.css")
+SCRIPT_VER = asset_version("app.js")
 
 
 def indent(block: str, spaces: int) -> str:
@@ -679,7 +689,7 @@ def head_html(
     <meta name="twitter:title" content="{esc(title)}" />
     <meta name="twitter:description" content="{esc(description)}" />
     <meta name="twitter:image" content="{esc(og_image)}" />
-    <link rel="stylesheet" href="{rel}styles.css" />
+    <link rel="stylesheet" href="{rel}styles.css?v={STYLE_VER}" />
     <script>
       (function () {{
         try {{
@@ -850,7 +860,7 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
       {indent(faq_html(site, code, open_first=True), 6).strip()}
     </main>
     {indent(footer_html(site, locale, code, slug, releases.get("fetchedAt", "")), 4).strip()}
-    <script src="{rel}app.js" defer></script>
+    <script src="{rel}app.js?v={SCRIPT_VER}" defer></script>
   </body>
 </html>
 """
@@ -935,7 +945,7 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
       {indent(faq_html(site, code, open_first=False), 6).strip()}
     </main>
     {indent(footer_html(site, locale, code, slug, releases.get("fetchedAt", "")), 4).strip()}
-    <script src="{rel}app.js" defer></script>
+    <script src="{rel}app.js?v={SCRIPT_VER}" defer></script>
   </body>
 </html>
 """

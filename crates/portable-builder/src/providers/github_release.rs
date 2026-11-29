@@ -20,7 +20,12 @@ fn pick_release<'a>(releases: &'a [Value], channel: &str) -> Result<&'a Value> {
     // in CI would otherwise let an unpublished nightly pass as the newest build.
     let published: Vec<&Value> = releases
         .iter()
-        .filter(|release| !release.get("draft").and_then(Value::as_bool).unwrap_or(false))
+        .filter(|release| {
+            !release
+                .get("draft")
+                .and_then(Value::as_bool)
+                .unwrap_or(false)
+        })
         .collect();
     match channel {
         "latest" => published.first().copied().ok_or_else(|| {

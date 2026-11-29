@@ -79,7 +79,9 @@ fn fetch_text(url: &str, verify_ssl: bool, config: &Value) -> Result<String> {
         .map(|headers| {
             headers
                 .iter()
-                .filter_map(|(name, value)| value.as_str().map(|text| (name.clone(), text.to_string())))
+                .filter_map(|(name, value)| {
+                    value.as_str().map(|text| (name.clone(), text.to_string()))
+                })
                 .collect()
         })
         .unwrap_or_default();
@@ -176,10 +178,7 @@ mod tests {
             url_tail("https://downloads.vivaldi.com/stable/Vivaldi.8.3.4191.47.x64.exe"),
             "Vivaldi.8.3.4191.47.x64.exe"
         );
-        assert_eq!(
-            url_tail("https://example.invalid/a/b.exe?token=1"),
-            "b.exe"
-        );
+        assert_eq!(url_tail("https://example.invalid/a/b.exe?token=1"), "b.exe");
     }
 
     #[test]
@@ -187,7 +186,10 @@ mod tests {
         let err = get_package(&json!({})).unwrap_err();
         assert_eq!(err.to_string(), "page_regex provider requires 'url'");
         let err = get_package(&json!({ "url": "https://example.invalid/" })).unwrap_err();
-        assert_eq!(err.to_string(), "page_regex provider requires 'version_regex'");
+        assert_eq!(
+            err.to_string(),
+            "page_regex provider requires 'version_regex'"
+        );
         let err = get_package(&json!({
             "url": "https://example.invalid/",
             "version_regex": "v(\\d+)",

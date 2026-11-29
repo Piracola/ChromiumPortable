@@ -9,6 +9,11 @@ DEFAULT_CHILD_WORKFLOWS = [
     {"repository": "Piracola/Chrome-Portable", "workflow": "build.yml", "ref": "main"},
     {"repository": "Piracola/Edge_Portable", "workflow": "build.yml", "ref": "main"},
     {"repository": "Piracola/Helium_Portable", "workflow": "build.yml", "ref": "main"},
+    {"repository": "Piracola/Brave_Portable", "workflow": "build.yml", "ref": "main"},
+    {"repository": "Piracola/Vivaldi_Portable", "workflow": "build.yml", "ref": "main"},
+    {"repository": "Piracola/Thorium_Portable", "workflow": "build.yml", "ref": "main"},
+    {"repository": "Piracola/Opera_Portable", "workflow": "build.yml", "ref": "main"},
+    {"repository": "Piracola/CSE360_Portable", "workflow": "build.yml", "ref": "main"},
 ]
 
 

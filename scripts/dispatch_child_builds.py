@@ -62,13 +62,26 @@ def main():
     workflows = load_child_workflows()
     builder_ref = os.getenv("BUILDER_REF", "").strip()
     inputs = {"builder_ref": builder_ref} if builder_ref else None
+    failures = []
     for item in workflows:
         repository = item["repository"]
         workflow = item.get("workflow", "build.yml")
         ref = item.get("ref", "main")
-        dispatch(token, repository, workflow, ref, inputs=inputs)
+        # 一个仓库没有授权（403）不该连坐后面的仓库：逐个记下，最后一起报。
+        try:
+            dispatch(token, repository, workflow, ref, inputs=inputs)
+        except Exception as exc:  # noqa: BLE001 - report every child, then fail once
+            failures.append(f"{repository}: {exc}")
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            continue
         suffix = f" with builder-ref {builder_ref}" if builder_ref else ""
         print(f"[INFO] Dispatched {repository}/{workflow} on {ref}{suffix}")
+
+    if failures:
+        raise RuntimeError(
+            f"{len(failures)} of {len(workflows)} child dispatches failed:\n"
+            + "\n".join(f"  - {line}" for line in failures)
+        )
 
 
 if __name__ == "__main__":

@@ -14,7 +14,8 @@
         "htmlLang": "zh-CN",
         "ogLocale": "zh_CN",
         "label": "简体中文",
-        "shortLabel": "中"
+        "shortLabel": "中",
+        "flag": "assets/flags/cn.svg"
       },
       {
         "code": "zh-TW",
@@ -22,7 +23,8 @@
         "htmlLang": "zh-TW",
         "ogLocale": "zh_TW",
         "label": "繁體中文",
-        "shortLabel": "繁"
+        "shortLabel": "繁",
+        "flag": "assets/flags/tw.svg"
       },
       {
         "code": "en",
@@ -30,7 +32,8 @@
         "htmlLang": "en",
         "ogLocale": "en_US",
         "label": "English",
-        "shortLabel": "EN"
+        "shortLabel": "EN",
+        "flag": "assets/flags/us.svg"
       },
       {
         "code": "ja",
@@ -38,7 +41,8 @@
         "htmlLang": "ja",
         "ogLocale": "ja_JP",
         "label": "日本語",
-        "shortLabel": "日"
+        "shortLabel": "日",
+        "flag": "assets/flags/jp.svg"
       }
     ]
   },
@@ -500,10 +504,10 @@
         "itemListName": "可下载的便携版构建"
       },
       "home": {
-        "title": "8 个浏览器便携版下载 — Chrome / Edge / Brave / Vivaldi / Opera · 免安装每日构建",
+        "title": "便携浏览器合集 — Chrome / Edge / Brave / Vivaldi / Opera · 免安装每日构建",
         "description": "开源可复现的 Chromium 系便携版：Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X 的 Windows x64 / ARM64 免安装版本。集成 Chrome++，每日跟随官方版本自动构建，SHA256 校验并实机验证便携性。",
-        "h1": "浏览器便携版合集",
-        "lede": "免安装、不写注册表，用户数据和缓存在自己的文件夹里。",
+        "h1": "便携浏览器合集",
+        "lede": "免安装、无残留，数据和缓存在自定义文件夹中，目前支持 {browsers} 个浏览器。",
         "stats": [
           {
             "value": "8",
@@ -565,30 +569,14 @@
         ]
       },
       "repos": {
-        "chrome": {
-          "summary": "跟随 Chrome 正式版，适合日常用。"
-        },
-        "edge": {
-          "summary": "用微软官方离线包构建，垂直标签、集锦都在。"
-        },
-        "helium": {
-          "summary": "imputnet/helium 正式版，默认去广告、去遥测。"
-        },
-        "brave": {
-          "summary": "Shields 广告拦截与跟踪保护默认开启。"
-        },
-        "vivaldi": {
-          "summary": "标签堆叠、快捷命令、侧边栏都保留。"
-        },
-        "thorium": {
-          "summary": "面向性能的 Chromium 分支，x64 是 AVX2 构建。"
-        },
-        "opera": {
-          "summary": "侧边栏、工作区、内置 VPN 都在。"
-        },
-        "cse360": {
-          "summary": "双核浏览器，有 IE 兼容模式。"
-        }
+        "chrome": {},
+        "edge": {},
+        "helium": {},
+        "brave": {},
+        "vivaldi": {},
+        "thorium": {},
+        "opera": {},
+        "cse360": {}
       },
       "reposSection": {
         "heading": "项目仓库",
@@ -597,108 +585,87 @@
       "builds": {
         "chrome-stable": {
           "title": "Chrome 便携版",
-          "highlight": "日常使用推荐",
-          "summary": "跟随 Chrome 正式版，适合日常用。"
+          "highlight": "日常使用推荐"
         },
         "chrome-stable-arm64": {
           "title": "Chrome 便携版 ARM64",
-          "highlight": "Windows on Arm 设备",
-          "summary": "Windows on Arm 版本，数据目录别和 x64 共用。"
+          "highlight": "Windows on Arm 设备"
         },
         "chrome-beta": {
           "title": "Chrome 便携版 Beta",
-          "highlight": "抢先体验",
-          "summary": "比正式版领先约四周，别和 Stable 共用数据目录。"
+          "highlight": "抢先体验"
         },
         "chrome-beta-arm64": {
           "title": "Chrome 便携版 Beta ARM64",
-          "highlight": "ARM64 抢先体验",
-          "summary": "Beta 的 Windows on Arm 版本。"
+          "highlight": "ARM64 抢先体验"
         },
         "edge-stable": {
           "title": "Edge 便携版",
-          "highlight": "微软生态兼容",
-          "summary": "垂直标签、集锦等自带功能都在。"
+          "highlight": "微软生态兼容"
         },
         "edge-stable-arm64": {
           "title": "Edge 便携版 ARM64",
-          "highlight": "ARM64 设备专用",
-          "summary": "Edge 的 Windows on Arm 版本。"
+          "highlight": "ARM64 设备专用"
         },
         "helium-stable": {
           "title": "Helium 便携版",
-          "highlight": "去广告去遥测",
-          "summary": "默认去广告、去遥测。"
+          "highlight": "去广告去遥测"
         },
         "helium-stable-arm64": {
           "title": "Helium 便携版 ARM64",
-          "highlight": "ARM64 去广告去遥测",
-          "summary": "Helium 的 Windows on Arm 版本。"
+          "highlight": "ARM64 去广告去遥测"
         },
         "edge-beta": {
           "title": "Edge 便携版 Beta",
-          "highlight": "抢先体验",
-          "summary": "比正式版领先约四周。"
+          "highlight": "抢先体验"
         },
         "edge-beta-arm64": {
           "title": "Edge 便携版 Beta ARM64",
-          "highlight": "ARM64 抢先体验",
-          "summary": "Beta 的 Windows on Arm 版本。"
+          "highlight": "ARM64 抢先体验"
         },
         "edge-dev": {
           "title": "Edge 便携版 Dev",
-          "highlight": "每周更新",
-          "summary": "每周更新，拿来测网站兼容性。"
+          "highlight": "每周更新"
         },
         "edge-dev-arm64": {
           "title": "Edge 便携版 Dev ARM64",
-          "highlight": "ARM64 每周更新",
-          "summary": "Dev 的 Windows on Arm 版本。"
+          "highlight": "ARM64 每周更新"
         },
         "brave-stable": {
           "title": "Brave 便携版",
-          "highlight": "默认拦广告",
-          "summary": "Shields 拦截默认开启。"
+          "highlight": "默认拦广告"
         },
         "brave-stable-arm64": {
           "title": "Brave 便携版 ARM64",
-          "highlight": "Windows on Arm",
-          "summary": "Brave 的 Windows on Arm 版本。"
+          "highlight": "Windows on Arm"
         },
         "vivaldi-stable": {
           "title": "Vivaldi 便携版",
-          "highlight": "高度可定制",
-          "summary": "标签堆叠、快捷命令、侧边栏都在。"
+          "highlight": "高度可定制"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi 便携版 ARM64",
-          "highlight": "ARM64 设备专用",
-          "summary": "Vivaldi 的 Windows on Arm 版本。"
+          "highlight": "ARM64 设备专用"
         },
         "thorium-stable": {
           "title": "Thorium 便携版",
-          "highlight": "AVX2 · 追求性能",
-          "summary": "x64 是 AVX2 构建，需要 2013 年后的处理器。"
+          "highlight": "AVX2 · 追求性能"
         },
         "thorium-stable-arm64": {
           "title": "Thorium 便携版 ARM64",
-          "highlight": "ARM64 追求性能",
-          "summary": "Thorium 的 Windows on Arm 版本。"
+          "highlight": "ARM64 追求性能"
         },
         "opera-stable": {
           "title": "Opera 便携版",
-          "highlight": "侧边栏与免费 VPN",
-          "summary": "侧边栏、工作区、内置 VPN 都在。"
+          "highlight": "侧边栏与免费 VPN"
         },
         "opera-stable-arm64": {
           "title": "Opera 便携版 ARM64",
-          "highlight": "ARM64 设备专用",
-          "summary": "Opera 的 Windows on Arm 版本。"
+          "highlight": "ARM64 设备专用"
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X 便携版",
-          "highlight": "双核兼容",
-          "summary": "版本跟 winget 清单走，官方发版后一般滞后几天到几周。"
+          "highlight": "双核兼容"
         }
       },
       "pageChrome": {
@@ -1079,6 +1046,7 @@
       },
       "footer": {
         "tagline": "开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。",
+        "note": "Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。",
         "credits": [
           {
             "label": "便携化组件",
@@ -1141,10 +1109,10 @@
         "itemListName": "Portable browser builds available for download"
       },
       "home": {
-        "title": "8 Portable Browsers to Download — Chrome / Edge / Brave / Vivaldi / Opera · No Install, Daily Builds",
+        "title": "Portable browsers, collected — Chrome / Edge / Brave / Vivaldi / Opera · No Install, Daily Builds",
         "description": "Open-source, reproducible portable builds of Chromium-family browsers: Chrome, Edge, Helium, Brave, Vivaldi, Thorium, Opera, and 360 极速浏览器 X for Windows x64 / ARM64. No installer, no registry writes. Chrome++ integrated, rebuilt daily from the official packages, with SHA256 checks and a real launch test to confirm portability.",
-        "h1": "Portable Browser Builds",
-        "lede": "No install, no registry writes, and profile and cache stay in their own folder.",
+        "h1": "Portable browsers, collected",
+        "lede": "No install, no leftovers — profile and cache live in a folder you choose. {browsers} browsers to pick from.",
         "stats": [
           {
             "value": "8",
@@ -1206,30 +1174,14 @@
         ]
       },
       "repos": {
-        "chrome": {
-          "summary": "Follows Chrome Stable, fine for daily use."
-        },
-        "edge": {
-          "summary": "Built from Microsoft’s offline installer; vertical tabs and Collections are there."
-        },
-        "helium": {
-          "summary": "imputnet/helium stable, with ads and telemetry off by default."
-        },
-        "brave": {
-          "summary": "Shields ad and tracker blocking are on by default."
-        },
-        "vivaldi": {
-          "summary": "Tab stacks, Quick Commands, and the side panel are all kept."
-        },
-        "thorium": {
-          "summary": "A Chromium fork built for speed; the x64 build uses AVX2."
-        },
-        "opera": {
-          "summary": "Sidebar, Workspaces, and the built-in VPN are all there."
-        },
-        "cse360": {
-          "summary": "A dual-engine browser with IE compatibility mode."
-        }
+        "chrome": {},
+        "edge": {},
+        "helium": {},
+        "brave": {},
+        "vivaldi": {},
+        "thorium": {},
+        "opera": {},
+        "cse360": {}
       },
       "reposSection": {
         "heading": "Project repositories",
@@ -1238,108 +1190,87 @@
       "builds": {
         "chrome-stable": {
           "title": "Chrome Portable",
-          "highlight": "Recommended daily driver",
-          "summary": "Follows Chrome Stable, fine for daily use."
+          "highlight": "Recommended daily driver"
         },
         "chrome-stable-arm64": {
           "title": "Chrome Portable ARM64",
-          "highlight": "Windows on Arm PCs",
-          "summary": "The Windows on Arm build; don’t share a Data folder with x64."
+          "highlight": "Windows on Arm PCs"
         },
         "chrome-beta": {
           "title": "Chrome Portable Beta",
-          "highlight": "Early access",
-          "summary": "About four weeks ahead of Stable; don’t share a Data folder with Stable."
+          "highlight": "Early access"
         },
         "chrome-beta-arm64": {
           "title": "Chrome Portable Beta ARM64",
-          "highlight": "ARM64 early access",
-          "summary": "The Windows on Arm build of Beta."
+          "highlight": "ARM64 early access"
         },
         "edge-stable": {
           "title": "Edge Portable",
-          "highlight": "Microsoft ecosystem",
-          "summary": "Vertical tabs, Collections, and other built-in features are there."
+          "highlight": "Microsoft ecosystem"
         },
         "edge-stable-arm64": {
           "title": "Edge Portable ARM64",
-          "highlight": "For ARM64 PCs",
-          "summary": "The Windows on Arm build of Edge."
+          "highlight": "For ARM64 PCs"
         },
         "helium-stable": {
           "title": "Helium Portable",
-          "highlight": "No ads, no telemetry",
-          "summary": "Ads and telemetry off by default."
+          "highlight": "No ads, no telemetry"
         },
         "helium-stable-arm64": {
           "title": "Helium Portable ARM64",
-          "highlight": "ARM64, no ads, no telemetry",
-          "summary": "The Windows on Arm build of Helium."
+          "highlight": "ARM64, no ads, no telemetry"
         },
         "edge-beta": {
           "title": "Edge Portable Beta",
-          "highlight": "Early access",
-          "summary": "About four weeks ahead of Stable."
+          "highlight": "Early access"
         },
         "edge-beta-arm64": {
           "title": "Edge Portable Beta ARM64",
-          "highlight": "Early access on Arm",
-          "summary": "The Windows on Arm build of Beta."
+          "highlight": "Early access on Arm"
         },
         "edge-dev": {
           "title": "Edge Portable Dev",
-          "highlight": "Weekly updates",
-          "summary": "Weekly updates, for testing site compatibility."
+          "highlight": "Weekly updates"
         },
         "edge-dev-arm64": {
           "title": "Edge Portable Dev ARM64",
-          "highlight": "Weekly updates on Arm",
-          "summary": "The Windows on Arm build of Dev."
+          "highlight": "Weekly updates on Arm"
         },
         "brave-stable": {
           "title": "Brave Portable",
-          "highlight": "Ads blocked by default",
-          "summary": "Shields blocking on by default."
+          "highlight": "Ads blocked by default"
         },
         "brave-stable-arm64": {
           "title": "Brave Portable ARM64",
-          "highlight": "Windows on Arm",
-          "summary": "The Windows on Arm build of Brave."
+          "highlight": "Windows on Arm"
         },
         "vivaldi-stable": {
           "title": "Vivaldi Portable",
-          "highlight": "Highly configurable",
-          "summary": "Tab stacks, Quick Commands, and the side panel are all kept."
+          "highlight": "Highly configurable"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi Portable ARM64",
-          "highlight": "For ARM64 PCs",
-          "summary": "The Windows on Arm build of Vivaldi."
+          "highlight": "For ARM64 PCs"
         },
         "thorium-stable": {
           "title": "Thorium Portable",
-          "highlight": "AVX2 · Built for speed",
-          "summary": "The x64 build uses AVX2 and needs a processor from 2013 or later."
+          "highlight": "AVX2 · Built for speed"
         },
         "thorium-stable-arm64": {
           "title": "Thorium Portable ARM64",
-          "highlight": "Built for speed on Arm",
-          "summary": "The Windows on Arm build of Thorium."
+          "highlight": "Built for speed on Arm"
         },
         "opera-stable": {
           "title": "Opera Portable",
-          "highlight": "Sidebar and free VPN",
-          "summary": "Sidebar, Workspaces, and the built-in VPN are all there."
+          "highlight": "Sidebar and free VPN"
         },
         "opera-stable-arm64": {
           "title": "Opera Portable ARM64",
-          "highlight": "For ARM64 PCs",
-          "summary": "The Windows on Arm build of Opera."
+          "highlight": "For ARM64 PCs"
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X Portable",
-          "highlight": "Dual-engine compatibility",
-          "summary": "Versions follow the winget manifest, usually a few days to a few weeks behind."
+          "highlight": "Dual-engine compatibility"
         }
       },
       "pageChrome": {
@@ -1720,6 +1651,7 @@
       },
       "footer": {
         "tagline": "An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.",
+        "note": "Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.",
         "credits": [
           {
             "label": "Portability layer",
@@ -1782,10 +1714,10 @@
         "itemListName": "可下載的可攜版建置"
       },
       "home": {
-        "title": "8 個瀏覽器可攜版下載 — Chrome / Edge / Brave / Vivaldi / Opera · 免安裝每日建置",
+        "title": "可攜瀏覽器合集 — Chrome / Edge / Brave / Vivaldi / Opera · 免安裝每日建置",
         "description": "開源可重現的 Chromium 系可攜版：Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 極速瀏覽器 X 的 Windows x64 / ARM64 免安裝版本。整合 Chrome++，每日跟隨官方版本自動建置，SHA256 校驗並實機驗證可攜性。",
-        "h1": "瀏覽器可攜版合輯",
-        "lede": "免安裝、不寫登錄檔，使用者資料和快取在自己的資料夾裡。",
+        "h1": "可攜瀏覽器合集",
+        "lede": "免安裝、無殘留，資料和快取放在自訂資料夾中，目前支援 {browsers} 個瀏覽器。",
         "stats": [
           {
             "value": "8",
@@ -1847,30 +1779,14 @@
         ]
       },
       "repos": {
-        "chrome": {
-          "summary": "跟隨 Chrome 正式版，適合日常使用。"
-        },
-        "edge": {
-          "summary": "用微軟官方離線包建置，垂直分頁、集錦都在。"
-        },
-        "helium": {
-          "summary": "imputnet/helium 正式版，預設去廣告、去遙測。"
-        },
-        "brave": {
-          "summary": "Shields 廣告攔截與追蹤保護預設開啟。"
-        },
-        "vivaldi": {
-          "summary": "分頁堆疊、快速指令、側邊欄都保留。"
-        },
-        "thorium": {
-          "summary": "面向效能的 Chromium 分支，x64 是 AVX2 建置。"
-        },
-        "opera": {
-          "summary": "側邊欄、工作區、內建 VPN 都在。"
-        },
-        "cse360": {
-          "summary": "雙核瀏覽器，有 IE 相容模式。"
-        }
+        "chrome": {},
+        "edge": {},
+        "helium": {},
+        "brave": {},
+        "vivaldi": {},
+        "thorium": {},
+        "opera": {},
+        "cse360": {}
       },
       "reposSection": {
         "heading": "專案倉庫",
@@ -1879,108 +1795,87 @@
       "builds": {
         "chrome-stable": {
           "title": "Chrome 可攜版",
-          "highlight": "日常使用推薦",
-          "summary": "跟隨 Chrome 正式版，適合日常使用。"
+          "highlight": "日常使用推薦"
         },
         "chrome-stable-arm64": {
           "title": "Chrome 可攜版 ARM64",
-          "highlight": "Windows on Arm 裝置",
-          "summary": "Windows on Arm 版本，資料目錄別和 x64 共用。"
+          "highlight": "Windows on Arm 裝置"
         },
         "chrome-beta": {
           "title": "Chrome 可攜版 Beta",
-          "highlight": "搶先體驗",
-          "summary": "比正式版領先約四週，別和 Stable 共用資料目錄。"
+          "highlight": "搶先體驗"
         },
         "chrome-beta-arm64": {
           "title": "Chrome 可攜版 Beta ARM64",
-          "highlight": "ARM64 搶先體驗",
-          "summary": "Beta 的 Windows on Arm 版本。"
+          "highlight": "ARM64 搶先體驗"
         },
         "edge-stable": {
           "title": "Edge 可攜版",
-          "highlight": "微軟生態相容",
-          "summary": "垂直分頁、集錦等內建功能都在。"
+          "highlight": "微軟生態相容"
         },
         "edge-stable-arm64": {
           "title": "Edge 可攜版 ARM64",
-          "highlight": "ARM64 裝置專用",
-          "summary": "Edge 的 Windows on Arm 版本。"
+          "highlight": "ARM64 裝置專用"
         },
         "helium-stable": {
           "title": "Helium 可攜版",
-          "highlight": "去廣告去遙測",
-          "summary": "預設去廣告、去遙測。"
+          "highlight": "去廣告去遙測"
         },
         "helium-stable-arm64": {
           "title": "Helium 可攜版 ARM64",
-          "highlight": "ARM64 去廣告去遙測",
-          "summary": "Helium 的 Windows on Arm 版本。"
+          "highlight": "ARM64 去廣告去遙測"
         },
         "edge-beta": {
           "title": "Edge 可攜版 Beta",
-          "highlight": "搶先體驗",
-          "summary": "比正式版領先約四週。"
+          "highlight": "搶先體驗"
         },
         "edge-beta-arm64": {
           "title": "Edge 可攜版 Beta ARM64",
-          "highlight": "ARM64 搶先體驗",
-          "summary": "Beta 的 Windows on Arm 版本。"
+          "highlight": "ARM64 搶先體驗"
         },
         "edge-dev": {
           "title": "Edge 可攜版 Dev",
-          "highlight": "每週更新",
-          "summary": "每週更新，拿來測試網站相容性。"
+          "highlight": "每週更新"
         },
         "edge-dev-arm64": {
           "title": "Edge 可攜版 Dev ARM64",
-          "highlight": "ARM64 每週更新",
-          "summary": "Dev 的 Windows on Arm 版本。"
+          "highlight": "ARM64 每週更新"
         },
         "brave-stable": {
           "title": "Brave 可攜版",
-          "highlight": "預設攔廣告",
-          "summary": "Shields 攔截預設開啟。"
+          "highlight": "預設攔廣告"
         },
         "brave-stable-arm64": {
           "title": "Brave 可攜版 ARM64",
-          "highlight": "Windows on Arm",
-          "summary": "Brave 的 Windows on Arm 版本。"
+          "highlight": "Windows on Arm"
         },
         "vivaldi-stable": {
           "title": "Vivaldi 可攜版",
-          "highlight": "高度可自訂",
-          "summary": "分頁堆疊、快速指令、側邊欄都在。"
+          "highlight": "高度可自訂"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi 可攜版 ARM64",
-          "highlight": "ARM64 裝置專用",
-          "summary": "Vivaldi 的 Windows on Arm 版本。"
+          "highlight": "ARM64 裝置專用"
         },
         "thorium-stable": {
           "title": "Thorium 可攜版",
-          "highlight": "AVX2 · 追求效能",
-          "summary": "x64 是 AVX2 建置，需要 2013 年後的處理器。"
+          "highlight": "AVX2 · 追求效能"
         },
         "thorium-stable-arm64": {
           "title": "Thorium 可攜版 ARM64",
-          "highlight": "ARM64 追求效能",
-          "summary": "Thorium 的 Windows on Arm 版本。"
+          "highlight": "ARM64 追求效能"
         },
         "opera-stable": {
           "title": "Opera 可攜版",
-          "highlight": "側邊欄與免費 VPN",
-          "summary": "側邊欄、工作區、內建 VPN 都在。"
+          "highlight": "側邊欄與免費 VPN"
         },
         "opera-stable-arm64": {
           "title": "Opera 可攜版 ARM64",
-          "highlight": "ARM64 裝置專用",
-          "summary": "Opera 的 Windows on Arm 版本。"
+          "highlight": "ARM64 裝置專用"
         },
         "cse360-stable": {
           "title": "360 極速瀏覽器 X 可攜版",
-          "highlight": "雙核相容",
-          "summary": "版本跟 winget 清單走，官方發佈後通常落後幾天到數週。"
+          "highlight": "雙核相容"
         }
       },
       "pageChrome": {
@@ -2361,6 +2256,7 @@
       },
       "footer": {
         "tagline": "開源的 Chromium 系可攜版自動建置專案。瀏覽器版權歸各自廠商所有，建置腳本遵循 MIT 授權條款。",
+        "note": "Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360極速瀏覽器X 的名稱與圖示歸其各自所有者所有，本站僅用於標示所對應的軟體產品，不代表任何合作、授權或背書關係。",
         "credits": [
           {
             "label": "可攜化元件",
@@ -2423,10 +2319,10 @@
         "itemListName": "ダウンロード可能なポータブルブラウザー"
       },
       "home": {
-        "title": "8 ブラウザーのポータブル版ダウンロード — Chrome / Edge / Brave / Vivaldi / Opera · インストール不要・毎日ビルド",
+        "title": "ポータブルブラウザーまとめ — Chrome / Edge / Brave / Vivaldi / Opera · インストール不要の毎日ビルド",
         "description": "オープンソースで再現可能な Chromium 系ポータブル版。Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X の Windows x64 / ARM64 インストール不要版を提供します。Chrome++ を統合し、公式版を毎日追いかけて自動ビルド、SHA256 照合と実機でのポータブル性確認を行います。",
-        "h1": "ポータブル版ブラウザーまとめ",
-        "lede": "インストール不要で、レジストリにも書き込みません。データとキャッシュは自分のフォルダーに残ります。",
+        "h1": "ポータブルブラウザーまとめ",
+        "lede": "インストール不要・痕跡も残さず、データとキャッシュは任意のフォルダーに。現在 {browsers} 種類のブラウザーに対応しています。",
         "stats": [
           {
             "value": "8",
@@ -2488,30 +2384,14 @@
         ]
       },
       "repos": {
-        "chrome": {
-          "summary": "Chrome の正式版を追跡。日常使い向け。"
-        },
-        "edge": {
-          "summary": "Microsoft の公式オフラインインストーラーでビルド。垂直タブ、コレクションもそのまま。"
-        },
-        "helium": {
-          "summary": "imputnet/helium の正式版。既定で広告とテレメトリを削除。"
-        },
-        "brave": {
-          "summary": "Shields による広告ブロックとトラッキング防止が既定で有効。"
-        },
-        "vivaldi": {
-          "summary": "タブスタック、クイックコマンド、サイドバーはそのまま。"
-        },
-        "thorium": {
-          "summary": "性能重視の Chromium フォーク。x64 は AVX2 ビルド。"
-        },
-        "opera": {
-          "summary": "サイドバー、ワークスペース、内蔵 VPN はそのまま。"
-        },
-        "cse360": {
-          "summary": "デュアルコアブラウザー。IE 互換モードあり。"
-        }
+        "chrome": {},
+        "edge": {},
+        "helium": {},
+        "brave": {},
+        "vivaldi": {},
+        "thorium": {},
+        "opera": {},
+        "cse360": {}
       },
       "reposSection": {
         "heading": "プロジェクトリポジトリ",
@@ -2520,108 +2400,87 @@
       "builds": {
         "chrome-stable": {
           "title": "Chrome ポータブル",
-          "highlight": "日常利用におすすめ",
-          "summary": "Chrome の正式版を追跡。日常使い向け。"
+          "highlight": "日常利用におすすめ"
         },
         "chrome-stable-arm64": {
           "title": "Chrome ポータブル ARM64",
-          "highlight": "Windows on Arm 搭載 PC 向け",
-          "summary": "Windows on Arm 版。Data フォルダーは x64 版と共用しないでください。"
+          "highlight": "Windows on Arm 搭載 PC 向け"
         },
         "chrome-beta": {
           "title": "Chrome ポータブル Beta",
-          "highlight": "先行体験",
-          "summary": "正式版より約 4 週間先行。Stable と Data フォルダーを共用しないでください。"
+          "highlight": "先行体験"
         },
         "chrome-beta-arm64": {
           "title": "Chrome ポータブル Beta ARM64",
-          "highlight": "ARM64 で先行体験",
-          "summary": "Beta の Windows on Arm 版。"
+          "highlight": "ARM64 で先行体験"
         },
         "edge-stable": {
           "title": "Edge ポータブル",
-          "highlight": "Microsoft エコシステム",
-          "summary": "垂直タブ、コレクションなどの機能はそのまま。"
+          "highlight": "Microsoft エコシステム"
         },
         "edge-stable-arm64": {
           "title": "Edge ポータブル ARM64",
-          "highlight": "ARM64 PC 向け",
-          "summary": "Edge の Windows on Arm 版。"
+          "highlight": "ARM64 PC 向け"
         },
         "helium-stable": {
           "title": "Helium ポータブル",
-          "highlight": "広告ブロック・テレメトリ除去",
-          "summary": "既定で広告とテレメトリを削除。"
+          "highlight": "広告ブロック・テレメトリ除去"
         },
         "helium-stable-arm64": {
           "title": "Helium ポータブル ARM64",
-          "highlight": "Arm でも広告ブロック",
-          "summary": "Helium の Windows on Arm 版。"
+          "highlight": "Arm でも広告ブロック"
         },
         "edge-beta": {
           "title": "Edge ポータブル Beta",
-          "highlight": "先行体験",
-          "summary": "正式版より約 4 週間先行。"
+          "highlight": "先行体験"
         },
         "edge-beta-arm64": {
           "title": "Edge ポータブル Beta ARM64",
-          "highlight": "ARM64 で先行体験",
-          "summary": "Beta の Windows on Arm 版。"
+          "highlight": "ARM64 で先行体験"
         },
         "edge-dev": {
           "title": "Edge ポータブル Dev",
-          "highlight": "毎週更新",
-          "summary": "毎週更新。サイトの互換性確認向け。"
+          "highlight": "毎週更新"
         },
         "edge-dev-arm64": {
           "title": "Edge ポータブル Dev ARM64",
-          "highlight": "ARM64 で毎週更新",
-          "summary": "Dev の Windows on Arm 版。"
+          "highlight": "ARM64 で毎週更新"
         },
         "brave-stable": {
           "title": "Brave ポータブル",
-          "highlight": "既定で広告をブロック",
-          "summary": "Shields のブロックが既定で有効。"
+          "highlight": "既定で広告をブロック"
         },
         "brave-stable-arm64": {
           "title": "Brave ポータブル ARM64",
-          "highlight": "Windows on Arm",
-          "summary": "Brave の Windows on Arm 版。"
+          "highlight": "Windows on Arm"
         },
         "vivaldi-stable": {
           "title": "Vivaldi ポータブル",
-          "highlight": "カスタマイズ性が高い",
-          "summary": "タブスタック、クイックコマンド、サイドバーはそのまま。"
+          "highlight": "カスタマイズ性が高い"
         },
         "vivaldi-stable-arm64": {
           "title": "Vivaldi ポータブル ARM64",
-          "highlight": "ARM64 搭載機向け",
-          "summary": "Vivaldi の Windows on Arm 版。"
+          "highlight": "ARM64 搭載機向け"
         },
         "thorium-stable": {
           "title": "Thorium ポータブル",
-          "highlight": "AVX2 · 性能重視",
-          "summary": "x64 は AVX2 ビルドのため、2013 年以降のプロセッサーが必要です。"
+          "highlight": "AVX2 · 性能重視"
         },
         "thorium-stable-arm64": {
           "title": "Thorium ポータブル ARM64",
-          "highlight": "ARM64 で性能重視",
-          "summary": "Thorium の Windows on Arm 版。"
+          "highlight": "ARM64 で性能重視"
         },
         "opera-stable": {
           "title": "Opera ポータブル",
-          "highlight": "サイドバーと無料 VPN",
-          "summary": "サイドバー、ワークスペース、内蔵 VPN はそのまま。"
+          "highlight": "サイドバーと無料 VPN"
         },
         "opera-stable-arm64": {
           "title": "Opera ポータブル ARM64",
-          "highlight": "ARM64 搭載機向け",
-          "summary": "Opera の Windows on Arm 版。"
+          "highlight": "ARM64 搭載機向け"
         },
         "cse360-stable": {
           "title": "360 极速浏览器 X ポータブル",
-          "highlight": "デュアルコア互換",
-          "summary": "バージョンは winget のマニフェストに従うため、公式の公開から数日から数週間遅れます。"
+          "highlight": "デュアルコア互換"
         }
       },
       "pageChrome": {
@@ -3002,6 +2861,7 @@
       },
       "footer": {
         "tagline": "Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。",
+        "note": "Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。",
         "credits": [
           {
             "label": "ポータブル化レイヤー",

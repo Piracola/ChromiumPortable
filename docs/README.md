@@ -21,7 +21,7 @@ docs/
 ├── en/                   # ← 生成产物（英文整站）
 ├── sitemap.xml           # ← 生成产物（含 hreflang 交替）
 ├── styles.css            # 手写
-└── app.js                # 手写，仅深色模式切换与分组筛选
+└── app.js                # 手写，菜单、筛选、图标轮播与 ASCII 动效
 ```
 
 中文在站点根路径，英文在 `/en/`，繁中在 `/zh-TW/`，日语在 `/ja/`。语言切换按钮在页头，切换时保持当前页面。
@@ -86,3 +86,4 @@ python tools/generate.py --fetch-releases
 - `assets/brave.svg` / `vivaldi.svg` / `opera.svg`: `alrra/browser-logos`（MIT）整理的官方 Logo
 - `assets/thorium.svg`: `Alex313031/thorium` 上游仓库的 `logos/NEW/product_logo.svg`
 - `assets/cse360.png`: 从 360 极速浏览器 X 主程序 `360chromex.exe` 提取的内嵌图标（32×32）
+- `assets/flags/*.svg`: `lipis/flag-icons`（MIT）的 4×3 国旗，语言下拉用

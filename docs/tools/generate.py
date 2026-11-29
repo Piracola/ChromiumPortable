@@ -275,6 +275,7 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
     <nav class="nav" aria-label="{esc(ui["mainNav"])}">
       <div class="menu" data-menu data-open="false">
         <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+          <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
           <span class="menu__text">{browsers_label}</span>
           <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -284,16 +285,38 @@ def nav_html(site: dict, locale: dict, code: str, slug: str | None) -> str:
       </div>
       <div class="menu" data-menu data-open="false">
         <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
-          <svg class="menu__globe" viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.7 1.7 2.6 3.9 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.3 5.4 8S6.3 3.5 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
           <span class="menu__text">language</span>
+          <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="menu__panel">
       {indent(lang_items_html(site, locale, slug), 8).strip()}
         </div>
       </div>
-      <a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">GitHub<svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="nav__link nav__link--external" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>"""
+
+
+WHEEL_SKIP = {"cse360"}
+
+
+def wheel_html(site: dict, locale: dict, code: str, rel: str) -> str:
+    repo_icons = {repo["id"]: repo.get("icon") for repo in site["repos"]}
+    items = []
+    for page in all_pages(site, code):
+        if page["slug"] in WHEEL_SKIP:
+            continue
+        icon = repo_icons.get(page.get("repoId"))
+        if not icon:
+            continue
+        href = rel_between(locale, None, locale, page["slug"])
+        items.append(
+            f'<a class="wheel__item" href="{esc(href)}">'
+            f'<img src="{esc(rel + icon)}" alt="" width="44" height="44" loading="lazy" />'
+            f'<span class="wheel__label">{esc(page["navLabel"])}</span></a>'
+        )
+    return "\n".join(items)
 
 
 def lang_items_html(site: dict, locale: dict, slug: str | None) -> str:
@@ -301,10 +324,17 @@ def lang_items_html(site: dict, locale: dict, slug: str | None) -> str:
     for index, other in enumerate(locales(site)):
         href = rel_between(locale, slug, other, slug)
         current = ' aria-current="true"' if other["code"] == locale["code"] else ""
+        flag = other.get("flag")
+        mark = (
+            f'<img class="menu__icon menu__icon--flag" src="{esc(rel_to_root(locale, slug) + flag)}" alt=""'
+            ' width="20" height="15" loading="lazy" />'
+            if flag
+            else ""
+        )
         items.append(
             f'<a class="menu__item" style="--i:{index}" href="{esc(href)}"'
             f' lang="{esc(other["htmlLang"])}" hreflang="{esc(other["htmlLang"])}"{current}>'
-            f'{esc(other["label"])}</a>'
+            f'{mark}<span>{esc(other["label"])}</span></a>'
         )
     return "\n".join(items)
 
@@ -316,13 +346,19 @@ def build_row_html(build: dict, repo: dict, release: dict | None, ui: dict) -> s
     download_url = release["url"] if release else repo["releasesUrl"]
     download_label = ui["download7z"] if release else ui["goReleases"]
     arch = arch_label(ui, build["architecture"])
+    arm = build["architecture"] != "x64"
+    arch_html = (
+        f'<span class="dl-table__arch dl-table__arch--arm">{esc(arch)}</span>'
+        if arm
+        else f'<span class="dl-table__arch">{esc(arch)}</span>'
+    )
 
-    return f"""<tr>
+    return f"""<tr data-channel="{esc(build["channel"].lower())}">
   <th scope="row" data-label="{esc(ui["channel"])}">
-    <span class="dl-table__channel">{esc(build["channel"])}</span>
+    <span class="dl-table__channel"><span class="dl-table__dot" aria-hidden="true"></span>{esc(build["channel"])}</span>
     <span class="dl-table__note">{esc(build["highlight"])}</span>
   </th>
-  <td data-label="{esc(ui["platform"])}">Windows {esc(arch)}</td>
+  <td data-label="{esc(ui["platform"])}">Windows {arch_html}</td>
   <td data-label="{esc(ui["version"])}" class="dl-table__mono">{esc(version) if version else "—"}</td>
   <td data-label="{esc(ui["size"])}" class="dl-table__mono">{esc(size)}</td>
   <td data-label="{esc(ui["updated"])}" class="dl-table__mono">{esc(updated)}</td>
@@ -342,7 +378,6 @@ def build_group_html(
     ui: dict,
     *,
     guide_href: str | None,
-    notes: bool = False,
 ) -> str:
     if not builds:
         return ""
@@ -358,24 +393,14 @@ def build_group_html(
     else:
         action = f'<a class="btn btn--soft btn--sm" href="{esc(repo["url"])}" target="_blank" rel="noopener">{esc(ui["projectRepo"])}</a>'
 
-    notes_html = ""
-    if notes:
-        items = "\n".join(
-            f'      <li><strong>{esc(build["channel"])} · {esc(arch_label(ui, build["architecture"]))}</strong>'
-            f"{esc(build['summary'])}</li>"
-            for build in builds
-        )
-        notes_html = f"""
-  <ul class="build-group__notes">
-{items}
-  </ul>"""
-
+    summary = repo.get("summary")
+    summary_html = f'<p>{esc(summary)}</p>' if summary else ""
     return f"""<section class="build-group" data-family="{esc(page["family"])}" style="--accent: {esc(builds[0]["accent"])}">
   <header class="build-group__head">
     <img class="build-group__icon" src="{rel}{esc(builds[0]["icon"])}" alt="" width="36" height="36" loading="lazy" />
     <div class="build-group__title">
       <h3>{esc(page["family"])}</h3>
-      <p>{esc(repo["summary"])}</p>
+      {summary_html}
     </div>
     {action}
   </header>
@@ -395,7 +420,7 @@ def build_group_html(
 {rows}
       </tbody>
     </table>
-  </div>{notes_html}
+  </div>
 </section>"""
 
 
@@ -467,11 +492,13 @@ def footer_html(site: dict, locale: dict, code: str, slug: str | None, updated: 
         if updated
         else ""
     )
+    note = f'<p class="footer__note">{esc(footer["note"])}</p>' if footer.get("note") else ""
     return f"""<footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__about">
       <p class="site-footer__tagline">{esc(footer["tagline"])}</p>
       {stamp}
+      {note}
     </div>
     <div class="site-footer__cols">
       <div>
@@ -714,16 +741,9 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
     builds = all_builds(site, code)
     pages = all_pages(site, code)
 
-    stats = indent(
-        "\n".join(
-            f"""<div class="stat">
-  <span class="stat__value">{esc(stat["value"])}</span>
-  <span class="stat__label">{esc(stat["label"])}</span>
-  <span class="stat__detail">{esc(stat["detail"])}</span>
-</div>"""
-            for stat in content["home"]["stats"]
-        ),
-        10,
+    lede = content["home"]["lede"].format(
+        browsers=len(site["repos"]),
+        archives=len(site["builds"]),
     )
 
     families: list[str] = []
@@ -777,7 +797,6 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
       <p>{esc(repo["owner"])}</p>
     </div>
   </div>
-  <p class="repo-card__summary">{esc(repo["summary"])}</p>
   <div class="repo-card__links">
     <a href="{esc(repo["url"])}" target="_blank" rel="noopener">{esc(ui["repoLink"])}</a>
     <a href="{esc(repo["releasesUrl"])}" target="_blank" rel="noopener">Releases</a>
@@ -801,6 +820,18 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
         jsonld=home_jsonld(site, locale, code, releases),
     )
 
+    stats = indent(
+        "\n".join(
+            f"""<div class="stat">
+  <span class="stat__value">{esc(stat["value"])}</span>
+  <span class="stat__label">{esc(stat["label"])}</span>
+  <span class="stat__detail">{esc(stat["detail"])}</span>
+</div>"""
+            for stat in content["home"]["stats"]
+        ),
+        8,
+    )
+
     return f"""<!doctype html>
 <html lang="{esc(locale["htmlLang"])}">
   <head>
@@ -810,11 +841,21 @@ def render_home(site: dict, locale: dict, code: str, releases: dict) -> str:
     {indent(nav_html(site, locale, code, slug), 4).strip()}
     <main id="main">
       <section class="hero">
-        <h1>{esc(content["home"]["h1"])}</h1>
-        <p class="hero__lede">{esc(content["home"]["lede"])}</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="#downloads">{esc(ui["viewDownloads"])}</a>
-          <a class="btn btn--soft btn--lg" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">{esc(ui["builderSource"])}</a>
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>{esc(content["home"]["h1"])}</h1>
+            <p class="hero__lede">{esc(lede)}</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#downloads">{esc(ui["viewDownloads"])}</a>
+              <a class="btn btn--soft btn--lg" href="{esc(site["meta"]["builderRepo"])}" target="_blank" rel="noopener">{esc(ui["builderSource"])}</a>
+            </div>
+          </div>
+          <div class="hero__ascii" data-ascii data-icon="{esc(rel)}assets/chromium.svg" aria-hidden="true"></div>
+        </div>
+        <div class="hero__wheel" data-wheel>
+          <div class="wheel__track" data-wheel-track>
+{indent(wheel_html(site, locale, code, rel), 12).strip()}
+          </div>
         </div>
         <div class="stats">
 {stats}
@@ -886,7 +927,6 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
             rel,
             ui,
             guide_href=None,
-            notes=True,
         ),
         10,
     )

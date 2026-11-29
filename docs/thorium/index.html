@@ -31,7 +31,7 @@
     <meta name="twitter:title" content="Thorium 便携版下载 — 免安装绿色版，集成 Chrome++，跟随上游构建" />
     <meta name="twitter:description" content="Thorium 浏览器便携版（绿色免安装版）下载，Windows x64（AVX2）/ ARM64，基于上游 Windows zip 构建，集成 Chrome++，数据保存在程序同级目录并提供 SHA256 校验。" />
     <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
-    <link rel="stylesheet" href="../styles.css?v=09a33ab2" />
+    <link rel="stylesheet" href="../styles.css?v=e8ca3ce4" />
     <script>
       (function () {
         try {
@@ -137,6 +137,7 @@
         <nav class="nav" aria-label="主导航">
           <div class="menu" data-menu data-open="false">
             <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
               <span class="menu__text">Thorium</span>
               <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -153,17 +154,18 @@
           </div>
           <div class="menu" data-menu data-open="false">
             <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
-              <svg class="menu__globe" viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.7 1.7 2.6 3.9 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.3 5.4 8S6.3 3.5 8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
               <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="menu__panel">
-          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true">简体中文</a>
-            <a class="menu__item" style="--i:1" href="../zh-TW/thorium/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
-            <a class="menu__item" style="--i:2" href="../en/thorium/" lang="en" hreflang="en">English</a>
-            <a class="menu__item" style="--i:3" href="../ja/thorium/" lang="ja" hreflang="ja">日本語</a>
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../zh-TW/thorium/" lang="zh-TW" hreflang="zh-TW"><img class="menu__icon menu__icon--flag" src="../assets/flags/tw.svg" alt="" width="20" height="15" loading="lazy" /><span>繁體中文</span></a>
+            <a class="menu__item" style="--i:2" href="../en/thorium/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:3" href="../ja/thorium/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
             </div>
           </div>
-          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">GitHub<svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </header>
     <main id="main">
@@ -190,7 +192,7 @@
               <img class="build-group__icon" src="../assets/thorium.svg" alt="" width="36" height="36" loading="lazy" />
               <div class="build-group__title">
                 <h3>Thorium</h3>
-                <p>面向性能的 Chromium 分支，x64 是 AVX2 构建。</p>
+      
               </div>
               <a class="btn btn--soft btn--sm" href="https://github.com/Piracola/Thorium_Portable" target="_blank" rel="noopener">项目仓库</a>
             </header>
@@ -207,12 +209,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr data-channel="stable">
                       <th scope="row" data-label="渠道">
-                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__channel"><span class="dl-table__dot" aria-hidden="true"></span>Stable</span>
                         <span class="dl-table__note">AVX2 · 追求性能</span>
                       </th>
-                      <td data-label="平台">Windows x64</td>
+                      <td data-label="平台">Windows <span class="dl-table__arch">x64</span></td>
                       <td data-label="版本" class="dl-table__mono">158.0.8127.41</td>
                       <td data-label="体积" class="dl-table__mono">224 MB</td>
                       <td data-label="更新" class="dl-table__mono">2026-11-29</td>
@@ -221,12 +223,12 @@
                         <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/Thorium_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">构建日志</a>
                       </td>
                     </tr>
-                    <tr>
+                    <tr data-channel="stable">
                       <th scope="row" data-label="渠道">
-                        <span class="dl-table__channel">Stable</span>
+                        <span class="dl-table__channel"><span class="dl-table__dot" aria-hidden="true"></span>Stable</span>
                         <span class="dl-table__note">ARM64 追求性能</span>
                       </th>
-                      <td data-label="平台">Windows ARM64</td>
+                      <td data-label="平台">Windows <span class="dl-table__arch dl-table__arch--arm">ARM64</span></td>
                       <td data-label="版本" class="dl-table__mono">158.0.8127.41</td>
                       <td data-label="体积" class="dl-table__mono">183 MB</td>
                       <td data-label="更新" class="dl-table__mono">2026-11-29</td>
@@ -238,10 +240,6 @@
                 </tbody>
               </table>
             </div>
-            <ul class="build-group__notes">
-                <li><strong>Stable · x64</strong>x64 是 AVX2 构建，需要 2013 年后的处理器。</li>
-                <li><strong>Stable · ARM64</strong>Thorium 的 Windows on Arm 版本。</li>
-            </ul>
           </section>
         </div>
       </section>
@@ -342,6 +340,7 @@
         <div class="site-footer__about">
           <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
           <p class="footer__stamp">版本数据更新于 2026-11-29</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
         </div>
         <div class="site-footer__cols">
           <div>
@@ -368,6 +367,6 @@
         </div>
       </div>
     </footer>
-    <script src="../app.js?v=61a009a7" defer></script>
+    <script src="../app.js?v=75d27626" defer></script>
   </body>
 </html>

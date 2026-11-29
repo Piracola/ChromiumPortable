@@ -8,9 +8,9 @@ ChromiumPortable 统一处理上游版本检查、安装包下载、解压、Chr
 
 ### 产品面 / 产物面政策（必读）
 
-- **产品面**（README「当前项目」、下载站产品页、品牌化措辞）只覆盖 **Chrome、Edge、Helium** 三个已有发布仓库。
+- **产品面**（README「当前项目」、下载站产品页、品牌化措辞）覆盖 **Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera、360 极速浏览器 X** 八个发布仓库。
 - **产物面**（GitHub Actions → Release 资产）可以覆盖一切能构建的 Chromium 系浏览器：能取到最新安装包、auto 解析成功，就可以出包并挂 Release。
-- 非产品浏览器的 Release **必须**使用 `Unofficial` 标题前缀与免责声明正文（见 `catalog/browser_catalog.json`），**不得**在下载站做成产品卡片或使用商标 logo。
+- 只存在于 `catalog/browser_catalog.json` 的浏览器不属于产品面，其 Release **必须**使用 `Unofficial` 标题前缀与免责声明正文，**不得**在下载站做成产品卡片或使用商标 logo。
 - 根因是降低「产品化 / 商标观感」风险，而不是宣称再分发已被上游许可允许。再分发判断见 [NOTICE](../NOTICE)。
 
 浏览器成品由独立子仓库维护。每个子仓库主要保存 `browser.json`、Chrome++ 覆盖配置和启动脚本，并通过 reusable workflow 调用本仓库。
@@ -243,6 +243,8 @@ Release 正文中的版本号会被 `version_pattern` 重新读取，因此正�
 
 `docs/` 同时包含 GitHub Pages 下载站。页面内容、生成方式和发布说明见 [docs/README.md](./README.md)。
 
+README 的「当前项目」表格里只有**发布日期**是手写的，其余各列都是 shields 徽标。`.github/workflows/docs-site.yml` 每天抓完 Release 后会跑 `scripts/update_readme_releases.py`，用 `docs/data/releases.json` 回填那八个日期，和站点「更新」列同一个来源；本地想手动同步也可以直接跑这个脚本。
+
 ## 图形构建器与渠道说明
 
 图形构建器 `builder-app.exe` 随 [Releases](https://github.com/Piracola/ChromiumPortable/releases) 的 `ChromiumPortableBuilder-windows-x64.zip` 发布，包含构建引擎与图形界面，目标机不需要 Python。解压后运行，把浏览器安装包复制进 `installers\`（该目录内有一份 `README.txt` 说明）。
@@ -275,13 +277,18 @@ portable-builder.exe --workdir . inspect-package <安装包> --json
 ### 渠道说明
 
 - **Chrome**：`stable` / `beta` 两线，官方 Omaha 取包，产物 `Chrome++_stable_*` / `Chrome++_beta_*`。
-- **Edge**：稳定线，微软 CDP API + 安装器源，产物 `Edge_Portable_Win64_*`。
+- **Edge**：`stable` / `beta` / `dev` 三线，微软 CDP API + 安装器源，产物 `Edge_Portable_Win64_*`。
 - **Helium**：稳定线，auto 结构解析，产物 `Helium_*`。官方产品构建在子仓库；本核心 `build-browser` 若上游未挂公开安装包资产，需提供 `package_url`。
+- **Brave**：取 `brave/brave-browser` 的正式版 Release zip（x64 / ARM64），草稿版本跳过。
+- **Vivaldi**：官网下载页正则取版本，`downloads.vivaldi.com` 直链取 x64 / ARM64 安装包；上游不给校验和。
+- **Thorium**：`gz83/thorium` 的 `Thorium_AVX2_*` / `Thorium_ARM64_*`，版本号取自资产名；x64 为 AVX2 构建。
+- **Opera**：`ftp.opera.com/pub/opera/desktop` 离线包，核对上游 `.sha256sum`，注入目标 `opera_elf.dll`。
+- **360 极速浏览器 X**：版本经 winget 清单（`360.360Chrome.X`）跟进，仅 x64，无上游校验和。
 
 ### 其他浏览器与自用构建
 
-本工具也能为 Brave / Vivaldi / Opera / Thorium / 360 极速浏览器 X 等制作便携版。这些不属于本项目产品，无下载站产品页，构建结果仅供学习与自用；再分发请先阅读上游协议（见 [NOTICE](../NOTICE)）。支持的在线浏览器见 [在线 target（catalog）](#在线-targetcatalog)。
+`catalog/browser_catalog.json` 里的在线 target 仍可构建给自用：这些不在八个产品仓库之内，没有下载站产品页，`Unofficial` 前缀与免责声明照旧适用；再分发请先阅读上游协议（见 [NOTICE](../NOTICE)）。
 
 ### 获取与校验
 
-请只从三个产品仓库的 GitHub Releases 或统一下载页面获取产品渠道文件，并在需要时核对 SHA256。其他浏览器的 `Unofficial` 构建不代表官方立场。商标、第三方组件与再分发边界见 [NOTICE](../NOTICE)。
+请只从八个产品仓库的 GitHub Releases 或统一下载页面获取产品渠道文件，并在需要时核对 SHA256。`catalog` 里的 `Unofficial` 构建不代表官方立场。商标、第三方组件与再分发边界见 [NOTICE](../NOTICE)。

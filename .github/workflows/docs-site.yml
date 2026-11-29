@@ -54,14 +54,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/generate.py --fetch-releases
 
+      # 「当前项目」表格里只有发布日期是手写的，其余是 shields 徽标。
+      # 用上面刚抓下来的 releases.json 回填，和站点「更新」列同一个来源。
+      - name: 同步 README 的发布日期
+        run: python scripts/update_readme_releases.py
+
       - name: 有变化就提交
         run: |
-          if [ -z "$(git status --porcelain docs)" ]; then
-            echo "站点内容无变化，跳过提交。"
+          if [ -z "$(git status --porcelain docs README.md README.en.md)" ]; then
+            echo "站点与 README 无变化，跳过提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          git commit -m "chore(docs): 刷新站点版本信息"
+          git add docs README.md README.en.md
+          git commit -m "chore: 刷新站点与 README 的版本信息"
           git push

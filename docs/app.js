@@ -149,6 +149,7 @@
       var ctx = canvas.getContext("2d");
       var ramp = "·:;+=xX%#@";
       var cell = 8;
+      // 浏览器 Ctrl+± 缩放会改 devicePixelRatio，resize 时跟着重取，否则画布会糊
       var dpr = Math.min(1.5, window.devicePixelRatio || 1);
       var parts = [];
       var pointer = { x: -9999, y: -9999, active: false };
@@ -161,29 +162,40 @@
         if (!w || !h) {
           return false;
         }
-        // 小尺寸（窄屏）收紧外扩边距与字号；外扩量再按两侧剩余空间收敛，
-        // 免得画布把文档顶出横向滚动条
-        var compact = w < 280;
-        var box = asciiHost.getBoundingClientRect();
-        var room = Math.min(box.left, document.documentElement.clientWidth - box.right);
-        var pad = Math.min(compact ? 1.15 : 1.9, 1 + (2 * Math.max(0, room - 2)) / w);
+        // 画布 = 宿主 + 四边余量，余量是粒子被鼠标推开的飞行场。
+        // 水平余量按视口里真实剩的宽度给（左右分别算），所以画布永远不会把文档顶出横向滚动条；
+        // 墨迹始终以宿主中心为中心，余量左右不等也不影响观感。
+        dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        var compact = w < 240;
         cell = compact ? 6 : 8;
-        var cw = w * pad;
-        var ch = h * pad;
+        var want = w * (compact ? 0.15 : 0.45);
+        var box = asciiHost.getBoundingClientRect();
+        var viewW = document.documentElement.clientWidth;
+        var padL = Math.min(want, Math.max(0, box.left - 4));
+        var padR = Math.min(want, Math.max(0, viewW - box.right - 4));
+        var padY = want;
+        var cw = w + padL + padR;
+        var ch = h + padY * 2;
         canvas.width = Math.round(cw * dpr);
         canvas.height = Math.round(ch * dpr);
         canvas.style.width = cw + "px";
         canvas.style.height = ch + "px";
-        canvas.style.left = -(cw - w) / 2 + "px";
-        canvas.style.top = -(ch - h) / 2 + "px";
-        var cols = Math.max(8, Math.floor(cw / cell));
-        var rows = Math.max(8, Math.floor(ch / cell));
+        canvas.style.left = -padL + "px";
+        canvas.style.top = -padY + "px";
+        var cols = Math.max(8, Math.ceil(cw / cell));
+        var rows = Math.max(8, Math.ceil(ch / cell));
         var off = document.createElement("canvas");
         off.width = cols;
         off.height = rows;
         var octx = off.getContext("2d");
-        var size = (Math.min(cols, rows) / pad) * 0.96;
-        octx.drawImage(glyph, (cols - size) / 2, (rows - size) / 2, size, size);
+        var size = (Math.min(w, h) / cell) * 0.96;
+        octx.drawImage(
+          glyph,
+          (padL + w / 2) / cell - size / 2,
+          (padY + h / 2) / cell - size / 2,
+          size,
+          size
+        );
         var data = octx.getImageData(0, 0, cols, rows).data;
         parts = [];
         var lo = 1;
@@ -222,12 +234,12 @@
               ch: ramp[index],
               color:
                 "rgba(" +
-                Math.round(data[i] * 0.86) +
+                Math.round(data[i] * 0.82) +
                 "," +
-                Math.round(data[i + 1] * 0.86) +
+                Math.round(data[i + 1] * 0.82) +
                 "," +
-                Math.round(data[i + 2] * 0.86) +
-                ",0.8)",
+                Math.round(data[i + 2] * 0.82) +
+                ",0.92)",
             });
           }
         }

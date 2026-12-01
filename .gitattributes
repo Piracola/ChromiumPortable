@@ -1,0 +1,5 @@
+# 这三个文件的字节直接进 ?v= 缓存戳（docs/tools/generate.py 的 asset_version），
+# Windows 上 core.autocrlf 会把它们转成 CRLF，哈希就对不上 CI 了
+docs/styles.css text eol=lf
+docs/app.js text eol=lf
+docs/assets/favicon.svg text eol=lf

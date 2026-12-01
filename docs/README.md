@@ -12,7 +12,7 @@
 
 ```
 docs/
-├── data/site.json        # 单一数据源：技术字段 + i18n 文案（zh-CN / zh-TW / en / ja）
+├── data/site.json        # 单一数据源：技术字段 + i18n 文案（zh-CN / en / ja）
 ├── data/releases.json    # 由脚本抓取的各仓库最新 Release（版本 / 体积 / 日期 / SHA256）
 ├── tools/generate.py     # 渲染器：产出下面所有 HTML 与 sitemap.xml
 ├── tools/make_og.py      # 生成 assets/og.png 社交预览图（本地手动跑）
@@ -24,7 +24,7 @@ docs/
 └── app.js                # 手写，菜单、筛选、图标轮播与 ASCII 动效
 ```
 
-中文在站点根路径，英文在 `/en/`，繁中在 `/zh-TW/`，日语在 `/ja/`。语言切换按钮在页头，切换时保持当前页面。
+中文在站点根路径，英文在 `/en/`，日语在 `/ja/`。语言切换按钮在页头，切换时保持当前页面。
 `hreflang` 在页面 head 与 sitemap 中都有声明。新增语言：在 `meta.locales` 加一项，
 并在 `i18n.<code>` 补全与现有语言同构的文案块，再跑生成器即可。
 

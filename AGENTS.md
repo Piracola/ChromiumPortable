@@ -48,7 +48,7 @@ GUI `crates/builder-app`：Tauri 2 + WebView2）、7-Zip/`7zr.exe`（外部工�
 - `catalog/browser_catalog.json` — 在线 target；非产品必须 `Unofficial` + Disclaimer
 - `installers/` — 用户投放安装包（已 ignore）；`bin/` — 回归样本（已 ignore，勿提交）
 - `docs/` — GitHub Pages 下载站；HTML 是生成产物，改 `data/site.json` 后重跑生成器
-- README 仅中英双语；下载站 `docs/` **保持四语**（zh-CN / zh-TW / en / ja）
+- README 仅中英双语；下载站 `docs/` 三语（zh-CN / en / ja），中文只有简体
 - 徽标用 shields `flat-square`，表内数字只出现在徽标里；发布日期与 `docs/data/releases.json` 对齐
 - 独立更新器**在构建期物理删除**（`tools::SELF_UPDATER_FILE_NAMES` / `SELF_UPDATER_DIR_NAMES`，
   `strip_self_updaters`）：它们是独立进程，不读 `chrome++.ini`，参数屏蔽管不住，跑起来就会替换注入目标或
@@ -65,5 +65,5 @@ Rust + Tauri 2 迁移完成（M0–M6，见 `docs/MIGRATION_RUST_TAURI.md`）：
 CI（engine-ci.yml / release-engine.yml）与 v2 引擎包下载全部就位。产品面八个仓库
 （Chrome / Edge / Helium / Brave / Vivaldi / Thorium / Opera / 360 极速浏览器 X），子仓库已切 `@v2`
 （v2 为滚动 tag：重切到 main 即触发引擎包重发）并全部使用内置提供器，
-子仓库的 Python 脚本已退役。语言策略：README 双语、下载站四语。新浏览器优先 `layout: auto`
+子仓库的 Python 脚本已退役。语言策略：README 双语、下载站三语。新浏览器优先 `layout: auto`
 + `page_regex`；涉及注入/验证的改动需用八个渠道的实际配置回归。

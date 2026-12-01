@@ -296,6 +296,9 @@ p {
 .menu__mark {
   flex: 0 0 auto;
   opacity: 0.75;
+  /* 外框居中 ≠ 视觉居中：文字的重心压在基线上，图标按外框居中会显得偏高，
+     所以往下带 0.1em（跟字号一起缩放，不写死像素） */
+  transform: translateY(0.1em);
 }
 
 .menu__chevron {
@@ -492,7 +495,6 @@ main {
   aspect-ratio: 1 / 1;
   justify-self: end;
   pointer-events: none;
-  opacity: 0.82;
 }
 
 .hero__ascii canvas {
@@ -509,8 +511,7 @@ main {
 }
 
 .hero--page .hero__ascii {
-  max-width: 260px;
-  opacity: 0.7;
+  max-width: 280px;
 }
 
 .hero__wheel {

@@ -136,12 +136,13 @@
     }
   }
 
-  var asciiHost = document.querySelector("[data-ascii]");
-  if (asciiHost && !narrow.matches) {
+  var asciiHosts = Array.prototype.slice.call(document.querySelectorAll("[data-ascii]"));
+  asciiHosts.forEach(mountAscii);
+
+  function mountAscii(asciiHost) {
     var glyph = new Image();
     glyph.src = asciiHost.getAttribute("data-icon");
-    var mountAscii = function () {
-      var PAD = 1.9;
+    var mount = function () {
       var canvas = document.createElement("canvas");
       canvas.style.position = "absolute";
       asciiHost.appendChild(canvas);
@@ -160,8 +161,15 @@
         if (!w || !h) {
           return false;
         }
-        var cw = w * PAD;
-        var ch = h * PAD;
+        // 小尺寸（窄屏）收紧外扩边距与字号；外扩量再按两侧剩余空间收敛，
+        // 免得画布把文档顶出横向滚动条
+        var compact = w < 280;
+        var box = asciiHost.getBoundingClientRect();
+        var room = Math.min(box.left, document.documentElement.clientWidth - box.right);
+        var pad = Math.min(compact ? 1.15 : 1.9, 1 + (2 * Math.max(0, room - 2)) / w);
+        cell = compact ? 6 : 8;
+        var cw = w * pad;
+        var ch = h * pad;
         canvas.width = Math.round(cw * dpr);
         canvas.height = Math.round(ch * dpr);
         canvas.style.width = cw + "px";
@@ -174,7 +182,7 @@
         off.width = cols;
         off.height = rows;
         var octx = off.getContext("2d");
-        var size = (Math.min(cols, rows) / PAD) * 0.96;
+        var size = (Math.min(cols, rows) / pad) * 0.96;
         octx.drawImage(glyph, (cols - size) / 2, (rows - size) / 2, size, size);
         var data = octx.getImageData(0, 0, cols, rows).data;
         parts = [];
@@ -229,7 +237,7 @@
       var paint = function () {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.font = "600 8px ui-monospace, Menlo, Consolas, monospace";
+        ctx.font = "600 " + (cell - 1) + "px ui-monospace, Menlo, Consolas, monospace";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         for (var i = 0; i < parts.length; i++) {
@@ -322,9 +330,9 @@
     };
 
     if (glyph.decode) {
-      glyph.decode().then(mountAscii, function () {});
+      glyph.decode().then(mount, function () {});
     } else {
-      glyph.onload = mountAscii;
+      glyph.onload = mount;
     }
   }
 

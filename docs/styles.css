@@ -88,6 +88,8 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* 轮播用 100vw 做满幅，经典滚动条下比可视区宽十几像素 */
+  overflow-x: clip;
 }
 
 a {
@@ -294,7 +296,6 @@ p {
 .menu__mark {
   flex: 0 0 auto;
   opacity: 0.75;
-  transform: translateY(2px);
 }
 
 .menu__chevron {
@@ -500,6 +501,18 @@ main {
   height: 100%;
 }
 
+/* 落地页复用首页的 ASCII 标志：桌面贴在大标题右侧，窄屏落到标题下方 */
+@media (min-width: 641px) {
+  .hero--page .hero__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
+  }
+}
+
+.hero--page .hero__ascii {
+  max-width: 260px;
+  opacity: 0.7;
+}
+
 .hero__wheel {
   position: relative;
   z-index: 2;
@@ -517,7 +530,8 @@ main {
   align-items: flex-start;
   gap: clamp(48px, 6vw, 104px);
   width: max-content;
-  padding: 6px 0;
+  /* 顶部 10px 是悬停放大的余量（上移 4px + 放大 5%），少了 logo 顶边会被裁平 */
+  padding: 10px 0 6px;
   will-change: transform;
 }
 
@@ -867,7 +881,7 @@ main {
 
 .trust-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -890,7 +904,7 @@ main {
 
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 10px 28px;
   margin: 0;
   padding: 0;
@@ -918,7 +932,7 @@ main {
 
 .repo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -1142,7 +1156,7 @@ main {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 12px;
   margin-top: clamp(48px, 7vw, 72px);
 }
@@ -1245,6 +1259,8 @@ main {
 .site-footer__credits li {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .site-footer__credits span {
@@ -1276,12 +1292,24 @@ main {
     overflow: visible;
   }
 
+  /* 落地页不铺满一屏，否则标题下的 ASCII 后面会拖出大片空白 */
+  .hero--page {
+    min-height: 0;
+  }
+
   .hero__top {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hero__ascii {
     display: none;
+  }
+
+  .hero--page .hero__ascii {
+    display: block;
+    max-width: 190px;
+    margin-top: 4px;
+    justify-self: start;
   }
 
   .hero__wheel {
@@ -1391,6 +1419,12 @@ main {
     gap: 10px;
   }
 
+  /* 手机宽度放不下三组文字，GitHub 收成纯图标（有 aria-label） */
+  .nav__text,
+  .nav__external {
+    display: none;
+  }
+
   .nav__link {
     padding: 6px 10px;
   }
@@ -1401,6 +1435,22 @@ main {
 
   .hero__actions .btn {
     flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header__inner {
+    gap: 4px;
+    padding: 11px 10px;
+  }
+
+  .site-header[data-stuck="true"] .site-header__inner {
+    padding: 8px 10px;
+  }
+
+  .nav__link,
+  .menu__trigger {
+    padding: 0 8px;
   }
 }
 

@@ -2,33 +2,33 @@
   "fetchedAt": "2026-11-29",
   "repos": {
     "chrome": {
-      "tag": "v158.0.8127.89",
+      "tag": "v158.0.8127.108",
       "publishedAt": "2026-11-18T17:13:05Z",
-      "htmlUrl": "https://github.com/Piracola/Chrome-Portable/releases/tag/v158.0.8127.89",
+      "htmlUrl": "https://github.com/Piracola/Chrome-Portable/releases/tag/v158.0.8127.108",
       "assets": [
         {
-          "name": "Chrome++_beta_159.0.8154.33_2026-11-29.7z",
-          "size": 158744709,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-29.7z",
-          "digest": "sha256:2bac1a00c015f3c90746b5930d96c0afd7db183da02f9fb44d4794499e08c246"
+          "name": "Chrome++_beta_159.0.8154.33_2026-12-02.7z",
+          "size": 158744711,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_159.0.8154.33_2026-12-02.7z",
+          "digest": "sha256:d537b3299197ec81f9c30698bedc8d9739a7b5840008f875ebd3cf70a5c5ad21"
         },
         {
-          "name": "Chrome++_beta_arm64_159.0.8154.33_2026-11-29.7z",
-          "size": 143159514,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-29.7z",
-          "digest": "sha256:e101d067be774ebeb23b4e5496404421c5c9fac6d1dcb79ea861424b8c3bea0d"
+          "name": "Chrome++_beta_arm64_159.0.8154.33_2026-12-02.7z",
+          "size": 143159515,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-12-02.7z",
+          "digest": "sha256:37508fced9bb99c85ca2ce50dec6501523de6beaf0632c5d56bc59283ae6c5ad"
         },
         {
-          "name": "Chrome++_stable_158.0.8127.89_2026-11-29.7z",
-          "size": 157803233,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-29.7z",
-          "digest": "sha256:4195422c90813ad5c15f841a5351625c97cef76032eb82acf1ee5ee4747c1ac4"
+          "name": "Chrome++_stable_158.0.8127.108_2026-12-02.7z",
+          "size": 158436193,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-02.7z",
+          "digest": "sha256:48956657e27deeeb457a4ed286055370cc5222aaf2c307511ffe0ad077f9f179"
         },
         {
-          "name": "Chrome++_stable_arm64_158.0.8127.89_2026-11-29.7z",
-          "size": 142728756,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-29.7z",
-          "digest": "sha256:afa845ba92f42c39d4c0e13974999d3a0801edea2e682645ef9567c98429c8df"
+          "name": "Chrome++_stable_arm64_158.0.8127.108_2026-12-02.7z",
+          "size": 142720147,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-02.7z",
+          "digest": "sha256:ee79d2528291a969fe5be5a6a09e607cdea0b1b9ed1484710efe1b8bd74c8828"
         }
       ]
     },
@@ -38,40 +38,40 @@
       "htmlUrl": "https://github.com/Piracola/Edge_Portable/releases/tag/v158.0.4370.45",
       "assets": [
         {
-          "name": "Edge_Portable_arm64_158.0.4370.45_2026-11-29.7z",
-          "size": 241480288,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-11-29.7z",
-          "digest": "sha256:2373a090d2a2833d70cc72eb364c1f6e868d529541ba5baf0c37edc16d09736e"
+          "name": "Edge_Portable_arm64_158.0.4370.45_2026-12-02.7z",
+          "size": 241480285,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-12-02.7z",
+          "digest": "sha256:874041ae9cf4cc298304f996739955bfe0aa787f4bf78a78a3d7cbd12523364a"
         },
         {
-          "name": "Edge_Portable_arm64_Beta_159.0.4402.13_2026-11-29.7z",
-          "size": 241721734,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Beta_159.0.4402.13_2026-11-29.7z",
-          "digest": "sha256:31ef88574e830d3ba20f0d6e3aad34047470368ed4e8e1d0bf7aca1ba091f4b8"
+          "name": "Edge_Portable_arm64_Beta_159.0.4402.36_2026-12-02.7z",
+          "size": 242398485,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Beta_159.0.4402.36_2026-12-02.7z",
+          "digest": "sha256:f1567fea549877897e2c04935d331a8dec6063a088484ad53f3468ef4b6184d3"
         },
         {
-          "name": "Edge_Portable_arm64_Dev_160.0.4416.0_2026-11-29.7z",
-          "size": 242244557,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Dev_160.0.4416.0_2026-11-29.7z",
-          "digest": "sha256:29380b01ddaa66eacaa545dd9d08ec3b9ec4b5bf06696028733e3cc529663785"
+          "name": "Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-02.7z",
+          "size": 240686080,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-02.7z",
+          "digest": "sha256:e80d79969476649ccd1b0e6ab43448727111757a41aca921501f895754869344"
         },
         {
-          "name": "Edge_Portable_Win64_158.0.4370.45_2026-11-29.7z",
-          "size": 281383590,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-11-29.7z",
-          "digest": "sha256:a9a0882255cca46f6397e30fa91a2ba28063927c13658d6f6dbb0602a3e6c6e0"
+          "name": "Edge_Portable_Win64_158.0.4370.45_2026-12-02.7z",
+          "size": 281383591,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-12-02.7z",
+          "digest": "sha256:01d2e192bb264ab24bd171bc1862d69473b6a09d31efa35d3175b85afa0017d0"
         },
         {
-          "name": "Edge_Portable_Win64_Beta_159.0.4402.13_2026-11-29.7z",
-          "size": 281560623,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Beta_159.0.4402.13_2026-11-29.7z",
-          "digest": "sha256:e8d448a9a5f926f5300dce5a5c633c1689d8860c04aeac4990df582d553bb7e7"
+          "name": "Edge_Portable_Win64_Beta_159.0.4402.36_2026-12-02.7z",
+          "size": 281917607,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Beta_159.0.4402.36_2026-12-02.7z",
+          "digest": "sha256:7e070f30ccc09e1399350349ec76b1d8e97e6712e8d06a817d24d4f9a9a06ffd"
         },
         {
-          "name": "Edge_Portable_Win64_Dev_160.0.4416.0_2026-11-29.7z",
-          "size": 281683482,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Dev_160.0.4416.0_2026-11-29.7z",
-          "digest": "sha256:d9a42a49856a7011d8382952460592835f145c026112e033c49383369400fef3"
+          "name": "Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-02.7z",
+          "size": 281446835,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-02.7z",
+          "digest": "sha256:087dcdd0847d1b65263820631ff84c1071ebdb7f61cc1d406cf36a16fed1aeab"
         }
       ]
     },
@@ -186,51 +186,51 @@
   },
   "builds": {
     "chrome-stable": {
-      "version": "158.0.8127.89",
-      "assetName": "Chrome++_stable_158.0.8127.89_2026-11-29.7z",
-      "size": 157803233,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_158.0.8127.89_2026-11-29.7z",
-      "sha256": "4195422c90813ad5c15f841a5351625c97cef76032eb82acf1ee5ee4747c1ac4",
+      "version": "158.0.8127.108",
+      "assetName": "Chrome++_stable_158.0.8127.108_2026-12-02.7z",
+      "size": 158436193,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-02.7z",
+      "sha256": "48956657e27deeeb457a4ed286055370cc5222aaf2c307511ffe0ad077f9f179",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-stable-arm64": {
-      "version": "158.0.8127.89",
-      "assetName": "Chrome++_stable_arm64_158.0.8127.89_2026-11-29.7z",
-      "size": 142728756,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_stable_arm64_158.0.8127.89_2026-11-29.7z",
-      "sha256": "afa845ba92f42c39d4c0e13974999d3a0801edea2e682645ef9567c98429c8df",
+      "version": "158.0.8127.108",
+      "assetName": "Chrome++_stable_arm64_158.0.8127.108_2026-12-02.7z",
+      "size": 142720147,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-02.7z",
+      "sha256": "ee79d2528291a969fe5be5a6a09e607cdea0b1b9ed1484710efe1b8bd74c8828",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-beta": {
       "version": "159.0.8154.33",
-      "assetName": "Chrome++_beta_159.0.8154.33_2026-11-29.7z",
-      "size": 158744709,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_159.0.8154.33_2026-11-29.7z",
-      "sha256": "2bac1a00c015f3c90746b5930d96c0afd7db183da02f9fb44d4794499e08c246",
+      "assetName": "Chrome++_beta_159.0.8154.33_2026-12-02.7z",
+      "size": 158744711,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_159.0.8154.33_2026-12-02.7z",
+      "sha256": "d537b3299197ec81f9c30698bedc8d9739a7b5840008f875ebd3cf70a5c5ad21",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-beta-arm64": {
       "version": "159.0.8154.33",
-      "assetName": "Chrome++_beta_arm64_159.0.8154.33_2026-11-29.7z",
-      "size": 143159514,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.89/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-11-29.7z",
-      "sha256": "e101d067be774ebeb23b4e5496404421c5c9fac6d1dcb79ea861424b8c3bea0d",
+      "assetName": "Chrome++_beta_arm64_159.0.8154.33_2026-12-02.7z",
+      "size": 143159515,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-12-02.7z",
+      "sha256": "37508fced9bb99c85ca2ce50dec6501523de6beaf0632c5d56bc59283ae6c5ad",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "edge-stable": {
       "version": "158.0.4370.45",
-      "assetName": "Edge_Portable_Win64_158.0.4370.45_2026-11-29.7z",
-      "size": 281383590,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-11-29.7z",
-      "sha256": "a9a0882255cca46f6397e30fa91a2ba28063927c13658d6f6dbb0602a3e6c6e0",
+      "assetName": "Edge_Portable_Win64_158.0.4370.45_2026-12-02.7z",
+      "size": 281383591,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_158.0.4370.45_2026-12-02.7z",
+      "sha256": "01d2e192bb264ab24bd171bc1862d69473b6a09d31efa35d3175b85afa0017d0",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "edge-stable-arm64": {
       "version": "158.0.4370.45",
-      "assetName": "Edge_Portable_arm64_158.0.4370.45_2026-11-29.7z",
-      "size": 241480288,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-11-29.7z",
-      "sha256": "2373a090d2a2833d70cc72eb364c1f6e868d529541ba5baf0c37edc16d09736e",
+      "assetName": "Edge_Portable_arm64_158.0.4370.45_2026-12-02.7z",
+      "size": 241480285,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_158.0.4370.45_2026-12-02.7z",
+      "sha256": "874041ae9cf4cc298304f996739955bfe0aa787f4bf78a78a3d7cbd12523364a",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "helium-stable": {
@@ -250,35 +250,35 @@
       "publishedAt": "2026-11-26T10:42:45Z"
     },
     "edge-beta": {
-      "version": "159.0.4402.13",
-      "assetName": "Edge_Portable_Win64_Beta_159.0.4402.13_2026-11-29.7z",
-      "size": 281560623,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Beta_159.0.4402.13_2026-11-29.7z",
-      "sha256": "e8d448a9a5f926f5300dce5a5c633c1689d8860c04aeac4990df582d553bb7e7",
+      "version": "159.0.4402.36",
+      "assetName": "Edge_Portable_Win64_Beta_159.0.4402.36_2026-12-02.7z",
+      "size": 281917607,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Beta_159.0.4402.36_2026-12-02.7z",
+      "sha256": "7e070f30ccc09e1399350349ec76b1d8e97e6712e8d06a817d24d4f9a9a06ffd",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "edge-beta-arm64": {
-      "version": "159.0.4402.13",
-      "assetName": "Edge_Portable_arm64_Beta_159.0.4402.13_2026-11-29.7z",
-      "size": 241721734,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Beta_159.0.4402.13_2026-11-29.7z",
-      "sha256": "31ef88574e830d3ba20f0d6e3aad34047470368ed4e8e1d0bf7aca1ba091f4b8",
+      "version": "159.0.4402.36",
+      "assetName": "Edge_Portable_arm64_Beta_159.0.4402.36_2026-12-02.7z",
+      "size": 242398485,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Beta_159.0.4402.36_2026-12-02.7z",
+      "sha256": "f1567fea549877897e2c04935d331a8dec6063a088484ad53f3468ef4b6184d3",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "edge-dev": {
-      "version": "160.0.4416.0",
-      "assetName": "Edge_Portable_Win64_Dev_160.0.4416.0_2026-11-29.7z",
-      "size": 281683482,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Dev_160.0.4416.0_2026-11-29.7z",
-      "sha256": "d9a42a49856a7011d8382952460592835f145c026112e033c49383369400fef3",
+      "version": "160.0.4435.0",
+      "assetName": "Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-02.7z",
+      "size": 281446835,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-02.7z",
+      "sha256": "087dcdd0847d1b65263820631ff84c1071ebdb7f61cc1d406cf36a16fed1aeab",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "edge-dev-arm64": {
-      "version": "160.0.4416.0",
-      "assetName": "Edge_Portable_arm64_Dev_160.0.4416.0_2026-11-29.7z",
-      "size": 242244557,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Dev_160.0.4416.0_2026-11-29.7z",
-      "sha256": "29380b01ddaa66eacaa545dd9d08ec3b9ec4b5bf06696028733e3cc529663785",
+      "version": "160.0.4435.0",
+      "assetName": "Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-02.7z",
+      "size": 240686080,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.45/Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-02.7z",
+      "sha256": "e80d79969476649ccd1b0e6ab43448727111757a41aca921501f895754869344",
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "brave-stable": {

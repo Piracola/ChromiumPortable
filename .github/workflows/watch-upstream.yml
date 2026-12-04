@@ -145,6 +145,28 @@ jobs:
               handle.write("\n".join(lines) + "\n")
           PY
 
+      # 派发凭据的覆盖面是隐形的：PAT 读公开仓库不需要授权，只有「派发」这个写操作要仓库在
+      # 名单里，而派发只在真有新版本时才发生——2026-11-29 新建的五个仓库到 12-03 才撞出 403。
+      # 所以每条腿无条件探一次派发权限（dry_run 也探）：对已启用的工作流调 enable 是空操作，
+      # 要的权限和派发一样（Actions: write），缺了当场指名报出来，不用等上游发新版。
+      - name: Verify dispatch permission
+        env:
+          GH_TOKEN: ${{ secrets.CHILD_REPO_TOKEN }}
+        run: |
+          if ! state=$(gh api "repos/$CHILD/actions/workflows/build.yml" --jq .state); then
+            echo "CHILD_REPO_TOKEN could not read $CHILD's build.yml (error above): it has no access to $CHILD, or build.yml is missing there" >&2
+            exit 1
+          fi
+          if [ "$state" != "active" ]; then
+            echo "$CHILD's build.yml is '$state' (disabled); a dispatch would fail, re-enable it in $CHILD's Actions tab" >&2
+            exit 1
+          fi
+          if ! gh api -X PUT "repos/$CHILD/actions/workflows/build.yml/enable"; then
+            echo "CHILD_REPO_TOKEN could not enable $CHILD/build.yml (error above): HTTP 403 means the token lacks Actions: write on $CHILD" >&2
+            echo "Grant $CHILD to that token (or give the token all repositories); update the CHILD_REPO_TOKEN secret only if you replace the token" >&2
+            exit 1
+          fi
+
       # 派发走 workflow_dispatch，子仓库那边等于强制重建该仓库的全部 target
       # （引擎对 workflow_dispatch 一视同仁），正好把旧资产整批换掉，不会留下
       # 同名旧包。

@@ -7,28 +7,28 @@
       "htmlUrl": "https://github.com/Piracola/Chrome-Portable/releases/tag/v158.0.8127.108",
       "assets": [
         {
-          "name": "Chrome++_beta_159.0.8154.33_2026-12-02.7z",
-          "size": 158744711,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_159.0.8154.33_2026-12-02.7z",
-          "digest": "sha256:d537b3299197ec81f9c30698bedc8d9739a7b5840008f875ebd3cf70a5c5ad21"
+          "name": "Chrome++_beta_160.0.8195.7_2026-12-03.7z",
+          "size": 223378672,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_160.0.8195.7_2026-12-03.7z",
+          "digest": "sha256:4ce6f9838e99afd38a2b4a4a3e71f50fa609a0430e292c0ae7b63bf6a6d5c914"
         },
         {
-          "name": "Chrome++_beta_arm64_159.0.8154.33_2026-12-02.7z",
-          "size": 143159515,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-12-02.7z",
-          "digest": "sha256:37508fced9bb99c85ca2ce50dec6501523de6beaf0632c5d56bc59283ae6c5ad"
+          "name": "Chrome++_beta_arm64_160.0.8195.7_2026-12-03.7z",
+          "size": 193807217,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_160.0.8195.7_2026-12-03.7z",
+          "digest": "sha256:cb937ab123ca11bd63977ae5b9c7dd36d57628b4dddf831773861469ed5e426a"
         },
         {
-          "name": "Chrome++_stable_158.0.8127.108_2026-12-02.7z",
-          "size": 158436193,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-02.7z",
-          "digest": "sha256:48956657e27deeeb457a4ed286055370cc5222aaf2c307511ffe0ad077f9f179"
+          "name": "Chrome++_stable_158.0.8127.108_2026-12-03.7z",
+          "size": 158436194,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-03.7z",
+          "digest": "sha256:c3b829e0e26c7267c2fb7b48dcf92dd1b204c211cadfc2613fc9aac86fa51fd9"
         },
         {
-          "name": "Chrome++_stable_arm64_158.0.8127.108_2026-12-02.7z",
-          "size": 142720147,
-          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-02.7z",
-          "digest": "sha256:ee79d2528291a969fe5be5a6a09e607cdea0b1b9ed1484710efe1b8bd74c8828"
+          "name": "Chrome++_stable_arm64_158.0.8127.108_2026-12-03.7z",
+          "size": 142720150,
+          "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-03.7z",
+          "digest": "sha256:d188aed4ef0af03e775bdc066017fab60a2b0fce3d4ae481f920242ff0c43688"
         }
       ]
     },
@@ -187,34 +187,34 @@
   "builds": {
     "chrome-stable": {
       "version": "158.0.8127.108",
-      "assetName": "Chrome++_stable_158.0.8127.108_2026-12-02.7z",
-      "size": 158436193,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-02.7z",
-      "sha256": "48956657e27deeeb457a4ed286055370cc5222aaf2c307511ffe0ad077f9f179",
+      "assetName": "Chrome++_stable_158.0.8127.108_2026-12-03.7z",
+      "size": 158436194,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-03.7z",
+      "sha256": "c3b829e0e26c7267c2fb7b48dcf92dd1b204c211cadfc2613fc9aac86fa51fd9",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-stable-arm64": {
       "version": "158.0.8127.108",
-      "assetName": "Chrome++_stable_arm64_158.0.8127.108_2026-12-02.7z",
-      "size": 142720147,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-02.7z",
-      "sha256": "ee79d2528291a969fe5be5a6a09e607cdea0b1b9ed1484710efe1b8bd74c8828",
+      "assetName": "Chrome++_stable_arm64_158.0.8127.108_2026-12-03.7z",
+      "size": 142720150,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-03.7z",
+      "sha256": "d188aed4ef0af03e775bdc066017fab60a2b0fce3d4ae481f920242ff0c43688",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-beta": {
-      "version": "159.0.8154.33",
-      "assetName": "Chrome++_beta_159.0.8154.33_2026-12-02.7z",
-      "size": 158744711,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_159.0.8154.33_2026-12-02.7z",
-      "sha256": "d537b3299197ec81f9c30698bedc8d9739a7b5840008f875ebd3cf70a5c5ad21",
+      "version": "160.0.8195.7",
+      "assetName": "Chrome++_beta_160.0.8195.7_2026-12-03.7z",
+      "size": 223378672,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_160.0.8195.7_2026-12-03.7z",
+      "sha256": "4ce6f9838e99afd38a2b4a4a3e71f50fa609a0430e292c0ae7b63bf6a6d5c914",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "chrome-beta-arm64": {
-      "version": "159.0.8154.33",
-      "assetName": "Chrome++_beta_arm64_159.0.8154.33_2026-12-02.7z",
-      "size": 143159515,
-      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_159.0.8154.33_2026-12-02.7z",
-      "sha256": "37508fced9bb99c85ca2ce50dec6501523de6beaf0632c5d56bc59283ae6c5ad",
+      "version": "160.0.8195.7",
+      "assetName": "Chrome++_beta_arm64_160.0.8195.7_2026-12-03.7z",
+      "size": 193807217,
+      "url": "https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_160.0.8195.7_2026-12-03.7z",
+      "sha256": "cb937ab123ca11bd63977ae5b9c7dd36d57628b4dddf831773861469ed5e426a",
       "publishedAt": "2026-11-18T17:13:05Z"
     },
     "edge-stable": {

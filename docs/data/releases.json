@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04",
+  "fetchedAt": "2026-12-05",
   "repos": {
     "chrome": {
       "tag": "v158.0.8127.108",
@@ -76,21 +76,21 @@
       ]
     },
     "helium": {
-      "tag": "v0.22.6.1",
-      "publishedAt": "2026-12-04T09:37:48Z",
-      "htmlUrl": "https://github.com/Piracola/Helium_Portable/releases/tag/v0.22.6.1",
+      "tag": "v0.22.7.1",
+      "publishedAt": "2026-12-05T15:24:47Z",
+      "htmlUrl": "https://github.com/Piracola/Helium_Portable/releases/tag/v0.22.7.1",
       "assets": [
         {
-          "name": "Helium_0.22.6.1_2026-12-04.7z",
-          "size": 125604667,
-          "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_0.22.6.1_2026-12-04.7z",
-          "digest": "sha256:8cfc52e8237bac44c933e30ef255e2caf51d984889001d6b144ce2434b736ca3"
+          "name": "Helium_0.22.7.1_2026-12-05.7z",
+          "size": 125618396,
+          "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_0.22.7.1_2026-12-05.7z",
+          "digest": "sha256:6edc2a007bb3ede8ee8a59397c9942a331461f66c4c6e6c413a3558546238d8d"
         },
         {
-          "name": "Helium_arm64_0.22.6.1_2026-12-04.7z",
-          "size": 109477311,
-          "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_arm64_0.22.6.1_2026-12-04.7z",
-          "digest": "sha256:6cd7d4b8b9695fd83e8a39bc7eca4c67f4a595f81ffead9ced3b8741ac0c40f8"
+          "name": "Helium_arm64_0.22.7.1_2026-12-05.7z",
+          "size": 109573656,
+          "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_arm64_0.22.7.1_2026-12-05.7z",
+          "digest": "sha256:8b039409f80c7d4c854927935625d7bf77924e77d6764e578fcdef0c88e407f5"
         }
       ]
     },
@@ -234,20 +234,20 @@
       "publishedAt": "2026-11-20T05:26:49Z"
     },
     "helium-stable": {
-      "version": "0.22.6.1",
-      "assetName": "Helium_0.22.6.1_2026-12-04.7z",
-      "size": 125604667,
-      "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_0.22.6.1_2026-12-04.7z",
-      "sha256": "8cfc52e8237bac44c933e30ef255e2caf51d984889001d6b144ce2434b736ca3",
-      "publishedAt": "2026-12-04T09:37:48Z"
+      "version": "0.22.7.1",
+      "assetName": "Helium_0.22.7.1_2026-12-05.7z",
+      "size": 125618396,
+      "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_0.22.7.1_2026-12-05.7z",
+      "sha256": "6edc2a007bb3ede8ee8a59397c9942a331461f66c4c6e6c413a3558546238d8d",
+      "publishedAt": "2026-12-05T15:24:47Z"
     },
     "helium-stable-arm64": {
-      "version": "0.22.6.1",
-      "assetName": "Helium_arm64_0.22.6.1_2026-12-04.7z",
-      "size": 109477311,
-      "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_arm64_0.22.6.1_2026-12-04.7z",
-      "sha256": "6cd7d4b8b9695fd83e8a39bc7eca4c67f4a595f81ffead9ced3b8741ac0c40f8",
-      "publishedAt": "2026-12-04T09:37:48Z"
+      "version": "0.22.7.1",
+      "assetName": "Helium_arm64_0.22.7.1_2026-12-05.7z",
+      "size": 109573656,
+      "url": "https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_arm64_0.22.7.1_2026-12-05.7z",
+      "sha256": "8b039409f80c7d4c854927935625d7bf77924e77d6764e578fcdef0c88e407f5",
+      "publishedAt": "2026-12-05T15:24:47Z"
     },
     "edge-beta": {
       "version": "159.0.4402.43",

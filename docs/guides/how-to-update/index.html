@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>便携版浏览器怎么更新 - 保留数据的步骤</title>
+    <meta name="description" content="便携版浏览器不会自动升级。这篇讲清更新的正确顺序、Data 目录怎么保、迁移到新电脑或 U 盘的完整步骤，以及版本回退该注意什么。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/how-to-update/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Chromium 便携版构建" />
+    <meta property="og:title" content="便携版浏览器怎么更新 - 保留数据的步骤" />
+    <meta property="og:description" content="便携版浏览器不会自动升级。这篇讲清更新的正确顺序、Data 目录怎么保、迁移到新电脑或 U 盘的完整步骤，以及版本回退该注意什么。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="便携版浏览器怎么更新 - 保留数据的步骤" />
+    <meta name="twitter:description" content="便携版浏览器不会自动升级。这篇讲清更新的正确顺序、Data 目录怎么保、迁移到新电脑或 U 盘的完整步骤，以及版本回退该注意什么。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/how-to-update/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/guides/how-to-update/",
+            "name": "便携版浏览器怎么更新 - 保留数据的步骤",
+            "description": "便携版浏览器不会自动升级。这篇讲清更新的正确顺序、Data 目录怎么保、迁移到新电脑或 U 盘的完整步骤，以及版本回退该注意什么。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "指南",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "便携版怎么更新，数据怎么迁移",
+                "item": "https://piracola.github.io/ChromiumPortable/guides/how-to-update/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/how-to-update/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "能不能让便携版自动更新？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不建议，机制上也有冲突。自动更新需要后台服务改写程序目录，而便携化的注入层就在程序目录里，被覆盖后便携化会静默失效。真想自动化，可以用脚本定期下载新版压缩包，但仍然要保留 Data 目录并手动或半自动替换。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "更新后书签不见了怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "先别继续操作。检查 Data 目录是否放回了正确层级——它必须与程序文件夹同级，不能在程序文件夹里面。如果层级对但数据还是空的，把备份的 Data 换回去，用旧版程序启动确认数据完好，再重新试一次更新。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "整个目录复制到 U 盘后打不开怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "两个常见原因：一是旧快捷方式还指向原路径，需要在新位置重新双击「开始.bat」生成；二是配置文件里被写成了绝对路径，换盘符后失效，改成新路径或相对路径即可。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../">
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium 便携版</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">浏览器</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../chrome/"><img class="menu__icon" src="../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../edge/"><img class="menu__icon" src="../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../helium/"><img class="menu__icon" src="../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../brave/"><img class="menu__icon" src="../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../vivaldi/"><img class="menu__icon" src="../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../thorium/"><img class="menu__icon" src="../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../opera/"><img class="menu__icon" src="../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../cse360/"><img class="menu__icon" src="../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../en/guides/how-to-update/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../ja/guides/how-to-update/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>指南</span>
+        <span aria-hidden="true">/</span>
+        <span>便携版怎么更新，数据怎么迁移</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>便携版怎么更新，数据怎么迁移</h1>
+            <p class="hero__lede">更新只有一条铁律：程序可以换，Data 目录必须留住。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>为什么便携版不会自己升级</h2>
+        <p>安装版的浏览器官网会有一个后台更新服务，定期检查新版本、下载、静默替换文件，然后提示你重启。这套机制在便携版里被刻意拆掉了。</p>
+        <p>原因有两个。第一，后台服务需要注册到系统里，这和「不写系统」直接冲突。第二，更关键的是，更新过程的本质是改写程序目录，而便携化的注入层就装在程序目录里——更新程序一旦跑起来，注入的模块会被覆盖或删除，便携化当场失效，用户数据从此静默回到系统目录。这类故障最难排查，因为浏览器还能正常用，只是数据位置悄悄变了。</p>
+        <p>所以构建时会把独立的更新器进程物理删除，并把更新地址指向无效域名。代价是你得自己跟进版本变化。</p>
+      </section>
+
+      <section class="prose">
+        <h2>更新的正确顺序</h2>
+        <p>整个流程的核心是「先把数据拿出来，再换程序，最后把数据放回去」。顺序错了会丢数据，快慢无所谓。</p>
+        <p>开始之前，先完全退出浏览器。这一步看起来是常识，但实际遇到的问题里，绝大多数「解压时报文件被占用」「配置文件正在使用」都是因为后台还挂着进程。Windows 上关闭窗口不一定结束进程，去任务管理器确认一下更保险。</p>
+        <ol class="prose__steps">
+          <li>完全关闭浏览器。打开任务管理器，确认没有该浏览器的进程残留（Chrome 是 chrome.exe，Edge 是 msedge.exe，以此类推）。</li>
+          <li>找到解压根目录下的 Data 目录，把它整个复制到别的位置做备份。这一步不能省，它是唯一的后悔药。</li>
+          <li>删除旧的程序文件夹；想留退路就改名加 -old 后缀，等新版确认能用再删。</li>
+          <li>把新版压缩包里的程序文件夹解压到同一层目录，注意目录层级要和原来一致。</li>
+          <li>把备份的 Data 目录放回程序文件夹旁边。层级很关键：Data 必须与程序文件夹同级，不能放进程序文件夹里面。</li>
+          <li>启动浏览器，检查书签、扩展、登录状态是否都在。</li>
+          <li>一切正常后，删掉旧文件夹和备份；不正常就用旧文件夹加备份回退。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>Data 目录里到底有什么</h2>
+        <p>知道里面有什么，才知道为什么要备份它。</p>
+        <p>Data 目录包含书签、历史记录、保存的密码、Cookie 与登录状态、扩展及其配置、浏览器设置、下载记录、表单自动填充数据。对某些浏览器还包括笔记、邮件账号、工作区划分、标签堆叠规则这类产品特有数据。</p>
+        <p>Cache 目录只有网页缓存和一部分临时文件，删掉可以重建，不影响任何配置。所以备份时只需要 Data，不需要 Cache，后者往往很大。</p>
+        <p>一个实务建议：如果 Data 目录体积很大，备份前可以先在浏览器里清理一次缓存和下载历史，能省不少空间和时间。</p>
+      </section>
+
+      <section class="prose">
+        <h2>迁移到新电脑或 U 盘</h2>
+        <p>迁移比更新更简单，因为什么都不用拆——整个解压根目录一起复制走就是完整迁移。</p>
+        <p>复制时把程序文件夹、Data、Cache、启动脚本、配置文件全部带上，保持相对位置不变。便携化用的是相对路径，只要层级结构不变，换到哪个盘、哪台机器都能跑。</p>
+        <p>迁移后要做两件事：一是在新位置重新双击「开始.bat」生成快捷方式，因为旧快捷方式指向旧路径；二是检查配置文件里有没有被改成绝对路径的项，有就跟着改。</p>
+        <ol class="prose__steps">
+          <li>关闭浏览器，确认没有残留进程。</li>
+          <li>把整个解压根目录复制到目标位置（U 盘、移动硬盘或另一台电脑）。</li>
+          <li>在新位置双击「开始.bat」重新生成快捷方式，删掉旧的快捷方式。</li>
+          <li>如果之前在配置文件里把数据目录改成了绝对路径，改成新路径或改回相对路径。</li>
+          <li>首次启动确认数据都在；如果发现是全新配置，多半是 Data 没跟着复制，或者层级放错了。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>跨机器迁移会丢什么</h2>
+        <p>有一类数据跨机器迁移时可能失效，这点需要提前知道。</p>
+        <p>Windows 上浏览器保存的密码和部分 Cookie，用的是与当前 Windows 用户绑定的方式加密。把整个目录拷到另一台电脑，或者拷给同一个系统里的另一个 Windows 用户，这些加密内容可能解不开。表现是部分网站要重新登录、密码管理器里看到空白条目。</p>
+        <p>书签、历史、扩展、设置、扩展的登录状态通常不受影响，因为它们不做这种绑定加密。</p>
+        <p>这不是便携化的缺陷——安装版换 Windows 用户也一样。规避方法是迁移前在浏览器设置里导出密码，或者干脆依赖账号同步把数据带过去。</p>
+      </section>
+
+      <section class="prose">
+        <h2>版本回退要注意什么</h2>
+        <p>新版用着有问题，想退回旧版本，这件事可以做，但有前提。</p>
+        <p>浏览器的用户数据结构会随版本演进而变化。高版本写过之后，低版本可能读不出来，表现是闪退、白屏、或者配置被重置。所以回退时不能只换程序，还要把 Data 换成高版本之前的备份。</p>
+        <p>这意味着备份要保留一段时间，不要更新完就立刻删。稳妥做法是保留最近两三个版本的 Data 备份，确认新版稳定后再清理。</p>
+        <p>另外，回退意味着放弃这一个版本区间的安全修复。如果回退的原因是功能问题而不是崩溃，更好的选择是等上游修，或者换另一个渠道（比如从 Beta 退回 Stable）。</p>
+      </section>
+
+      <section class="prose">
+        <h2>养成一个不容易出事的节奏</h2>
+        <p>便携版的维护成本其实不高，只要固定下来两件事。</p>
+        <p>一是跟进版本。浏览器的主要攻击面在渲染引擎，长期停在旧版本是实打实的风险。建议每月抽一次时间看对应仓库的 Releases，有新版就按上面的流程覆盖。</p>
+        <p>二是定期备份。每周把 Data 目录复制一份到另一个磁盘，保留最近几份。这样即使某次更新把配置弄坏，也能退回上一周的状态，而不是从头再来。</p>
+        <p>这两件事加起来每月花不了十分钟，但能省掉绝大多数「数据没了」的麻烦。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>能不能让便携版自动更新？</summary>
+            <div class="faq__answer"><p>不建议，机制上也有冲突。自动更新需要后台服务改写程序目录，而便携化的注入层就在程序目录里，被覆盖后便携化会静默失效。真想自动化，可以用脚本定期下载新版压缩包，但仍然要保留 Data 目录并手动或半自动替换。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>更新后书签不见了怎么办？</summary>
+            <div class="faq__answer"><p>先别继续操作。检查 Data 目录是否放回了正确层级——它必须与程序文件夹同级，不能在程序文件夹里面。如果层级对但数据还是空的，把备份的 Data 换回去，用旧版程序启动确认数据完好，再重新试一次更新。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>整个目录复制到 U 盘后打不开怎么办？</summary>
+            <div class="faq__answer"><p>两个常见原因：一是旧快捷方式还指向原路径，需要在新位置重新双击「开始.bat」生成；二是配置文件里被写成了绝对路径，换盘符后失效，改成新路径或相对路径即可。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
+          <p class="site-footer__stamp">版本数据更新于 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>浏览器</h2>
+            <ul>
+              <li><a href="../../chrome/">Chrome 便携版下载</a></li>
+              <li><a href="../../edge/">Edge 便携版下载</a></li>
+              <li><a href="../../helium/">Helium 便携版下载</a></li>
+              <li><a href="../../brave/">Brave 便携版下载</a></li>
+              <li><a href="../../vivaldi/">Vivaldi 便携版下载</a></li>
+              <li><a href="../../thorium/">Thorium 便携版下载</a></li>
+              <li><a href="../../opera/">Opera 便携版下载</a></li>
+              <li><a href="../../cse360/">360 极速浏览器 X 便携版下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上游与致谢</h2>
+            <ul class="site-footer__credits">
+              <li><span>便携化组件</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>构建核心</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>指南</h2>
+            <ul>
+              <li><a href="../../guides/portable-vs-installed/">版本对比</a></li>
+              <li><a href="./">更新迁移</a></li>
+              <li><a href="../../guides/verify-sha256/">校验哈希</a></li>
+              <li><a href="../../guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../guides/chrome-plus-features/">增强功能</a></li>
+              <li><a href="../../guides/changelog/">更新日志</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

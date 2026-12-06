@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>バージョン履歴 — ポータブル版の更新記録</title>
+    <meta name="description" content="ポータブル版ブラウザーの更新履歴。各ブラウザーのバージョンとビルド日の推移を確認できます。過去の版の入手方法も案内します。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/ja/guides/changelog/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/changelog/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/changelog/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Chromium ポータブルビルド" />
+    <meta property="og:title" content="バージョン履歴 — ポータブル版の更新記録" />
+    <meta property="og:description" content="ポータブル版ブラウザーの更新履歴。各ブラウザーのバージョンとビルド日の推移を確認できます。過去の版の入手方法も案内します。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/ja/guides/changelog/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="バージョン履歴 — ポータブル版の更新記録" />
+    <meta name="twitter:description" content="ポータブル版ブラウザーの更新履歴。各ブラウザーのバージョンとビルド日の推移を確認できます。過去の版の入手方法も案内します。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/changelog/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/ja/guides/changelog/",
+            "name": "バージョン履歴 — ポータブル版の更新記録",
+            "description": "ポータブル版ブラウザーの更新履歴。各ブラウザーのバージョンとビルド日の推移を確認できます。過去の版の入手方法も案内します。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "バージョン履歴",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/guides/changelog/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/changelog/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "同じバージョンが 2 回出ているのはなぜですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ブラウザーのバージョンは変わらず、ポータブル化の仕組みや同梱する設定だけが更新された場合です。ビルド日が新しければ、中身が更新されています。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "履歴にある版をすべてダウンロードできますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "各ブラウザーのリポジトリの Release に残っている版はダウンロードできます。ただし古い版はセキュリティ修正が入っていない可能性があるため、必要な場面に限って使ってください。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../ja/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">ブラウザー</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../ja/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../ja/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../ja/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../ja/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../ja/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../ja/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../ja/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../ja/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/changelog/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../../en/guides/changelog/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="./" lang="ja" hreflang="ja" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="../../../ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ガイド</span>
+        <span aria-hidden="true">/</span>
+        <span>バージョン履歴</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>バージョン履歴</h1>
+            <p class="hero__lede">各ブラウザーのポータブル版が、いつ、どのバージョンで公開されたかの記録です。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>このページについて</h2>
+        <p>ここには、このサイトが公開してきたポータブル版の履歴が並びます。ブラウザーごとに、上流のバージョンとビルド日を記録しています。</p>
+        <p>記録はビルドが成功したときに自動で更新されます。上流の新しい版を取得してビルドし、検証を通ったものだけが履歴に残ります。</p>
+        <p>バージョン番号は上流のものをそのまま使っています。このサイトが独自に番号を振ることはありません。</p>
+      </section>
+
+      <section class="prose">
+        <h2>履歴の読み方</h2>
+        <p>各行は 1 回の公開に対応します。ブラウザー名、バージョン、ビルド日が並びます。</p>
+        <p>同じバージョンが複数回出ていることがあります。これは、ブラウザーのバージョンは変わらないまま、ポータブル化の仕組みや同梱する設定だけが更新された場合です。</p>
+        <p>更新の必要性は、バージョンとビルド日の両方で判断してください。バージョンが同じでも、ビルド日が新しければ、中身が更新されている可能性があります。</p>
+      </section>
+
+      <section class="prose">
+        <h2>過去の版を入手する</h2>
+        <p>過去の版は、各ブラウザーのリポジトリの Release から入手できます。ブラウザーごとにリポジトリが分かれているため、目的のブラウザーのリポジトリを開いてください。</p>
+        <p>Release の一覧には、版ごとにアーカイブが並びます。アーカイブ名にバージョンとビルド日が入っているので、必要なものを選べます。</p>
+        <p>過去の版を使う場合は、セキュリティ修正が入っていない可能性を理解しておいてください。不具合の切り分けなど、必要な場面に限って使うのが妥当です。</p>
+      </section>
+
+      <section class="prose">
+        <h2>更新の確認方法</h2>
+        <p>今使っている版は、ブラウザーの設定画面の「について」で確認できます。ここのバージョンと、このページの最新の記録を見比べれば、更新が必要かどうか分かります。</p>
+        <p>更新の手順は、データを退避してプログラムだけを差し替える、という流れです。詳しい手順は更新方法のページにまとめてあります。</p>
+      </section>
+
+      <section class="prose">
+        <h2>履歴に残る条件</h2>
+        <p>すべてのビルドが履歴に残るわけではありません。上流の新しい版を取得し、展開して注入し、圧縮したうえで、検証を通ったものだけが公開されます。</p>
+        <p>検証では、注入が本当に成功したかを PE のインポートテーブルで確認し、さらにアーカイブを展開して実際に起動し、ユーザーデータが展開先に作られることを確かめます。ここで止まったビルドは公開されず、履歴にも残りません。</p>
+        <p>つまり履歴に並ぶ版は、少なくともその時点の手順でポータブルとして動くことを確認できた版です。逆に、履歴に新しい版がない場合は、上流に新版が出ていないか、出ていても検証を通っていないかのどちらかです。</p>
+      </section>
+
+      <section class="prose">
+        <h2>ブラウザーごとに履歴が分かれる理由</h2>
+        <p>ブラウザーごとにリポジトリが分かれているため、履歴もブラウザーごとに独立しています。Chrome の新版が出ても、Brave の履歴は動きません。</p>
+        <p>上流の更新間隔もそれぞれ違います。Chrome と Edge は定期的に新版が出ますが、Helium は Stable のみ、Thorium はコミュニティーが代行しているため間隔が一定ではありません。360 极速浏览器 X は winget のマニフェスト経由なので、上流の公開から遅れることがあります。</p>
+        <p>この違いは、履歴の更新頻度にもそのまま表れます。更新が止まって見えるブラウザーは、まず上流の状況を確認してください。</p>
+      </section>
+
+      <section class="prose">
+        <h2>記録の限界</h2>
+        <p>このページの履歴は、公開されたアーカイブの記録です。ビルドの途中経過や、失敗した試行は残りません。</p>
+        <p>詳しい経過を追いたい場合は、各リポジトリの Actions のログを見てください。ビルドの各段階で何が行われたかが残っています。</p>
+        <p>履歴の数字を、利用者数や人気の指標として読まないでください。ここに並ぶのは公開の記録であって、ダウンロード数ではありません。</p>
+      </section>
+
+      <section class="prose">
+        <h2>過去のバージョン</h2>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">バージョン</th>
+                <th scope="col">公開日</th>
+                <th scope="col">サイズ</th>
+                <th scope="col">ダウンロード</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">146 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.80</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_stable_156.0.8078.80_2026-10-30.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.85</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_stable_155.0.8059.85_2026-10-16.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.98</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_stable_154.0.8037.98_2026-10-02.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.53</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_stable_153.0.8010.53_2026-09-18.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.7977.83</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">142 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_stable_152.0.7977.83_2026-09-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.174</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">141 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_stable_151.0.7922.174_2026-08-21.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.187</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_stable_150.0.7871.187_2026-07-24.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.7827.201</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_stable_149.0.7827.201_2026-06-26.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_arm64_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome ポータブル Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">213 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.2</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">150 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_beta_158.0.8127.2_2026-10-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.16</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">205 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_beta_156.0.8078.16_2026-10-20.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.4</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_beta_156.0.8078.4_2026-09-30.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.5</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_beta_155.0.8059.5_2026-09-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.0</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_beta_154.0.8037.0_2026-09-03.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.5</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_beta_153.0.8010.5_2026-08-21.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.47</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_beta_151.0.7922.47_2026-07-23.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.46</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_beta_150.0.7871.46_2026-06-25.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome ポータブル Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">185 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_arm64_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">194 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_Win64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.4314.58</td>
+                <td class="dl-table__mono">2026-10-23</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v156.0.4314.58/Edge_Portable_Win64_156.0.4314.58_2026-10-31.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.4283.62</td>
+                <td class="dl-table__mono">2026-10-09</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v155.0.4283.62/Edge_Portable_Win64_155.0.4283.62_2026-10-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.4258.62</td>
+                <td class="dl-table__mono">2026-09-25</td>
+                <td class="dl-table__mono">191 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v154.0.4258.62/Edge_Portable_Win64_154.0.4258.62_2026-10-06.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.4234.48</td>
+                <td class="dl-table__mono">2026-09-11</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v153.0.4234.48/Edge_Portable_Win64_153.0.4234.48_2026-09-19.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.4191.66</td>
+                <td class="dl-table__mono">2026-08-28</td>
+                <td class="dl-table__mono">236 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v152.0.4191.66/Edge_Portable_Win64_152.0.4191.66_2026-09-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.4129.107</td>
+                <td class="dl-table__mono">2026-08-01</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v151.0.4129.107/Edge_Portable_Win64_151.0.4129.107_2026-08-25.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.4078.105</td>
+                <td class="dl-table__mono">2026-07-03</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v150.0.4078.105/Edge_Portable_Win64_150.0.4078.105_2026-07-28.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.4022.98</td>
+                <td class="dl-table__mono">2026-06-05</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v149.0.4022.98/Edge_Portable_Win64_149.0.4022.98_2026-06-27.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">179 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_arm64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">231 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル Dev</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">268 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge ポータブル Dev ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">118 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_0.21.1.1_2026-11-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.20.3.1</td>
+                <td class="dl-table__mono">2026-10-31</td>
+                <td class="dl-table__mono">113 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.20.3.1/Helium_0.20.3.1_2026-10-31.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_arm64_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_arm64_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_arm64_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_arm64_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">103 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_arm64_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_arm64_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_arm64_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_arm64_0.21.1.1_2026-11-08.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">158 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_x64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">157 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_x64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_arm64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_arm64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_x64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_x64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_arm64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_arm64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">224 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_x64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">183 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_arm64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_x64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_x64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera ポータブル ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_arm64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">360 极速浏览器 X ポータブル</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">23.1.1312.64</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">140 MB</td>
+                <td><a href="https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-04.7z" target="_blank" rel="noopener">7z をダウンロード</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>同じバージョンが 2 回出ているのはなぜですか？</summary>
+            <div class="faq__answer"><p>ブラウザーのバージョンは変わらず、ポータブル化の仕組みや同梱する設定だけが更新された場合です。ビルド日が新しければ、中身が更新されています。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>履歴にある版をすべてダウンロードできますか？</summary>
+            <div class="faq__answer"><p>各ブラウザーのリポジトリの Release に残っている版はダウンロードできます。ただし古い版はセキュリティ修正が入っていない可能性があるため、必要な場面に限って使ってください。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__stamp">バージョン情報の更新日 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>ブラウザー</h2>
+            <ul>
+              <li><a href="../../../ja/chrome/">Chrome ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/edge/">Edge ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/helium/">Helium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/brave/">Brave ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/vivaldi/">Vivaldi ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/thorium/">Thorium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/opera/">Opera ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/cse360/">360 极速浏览器 X ポータブル版</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上流とクレジット</h2>
+            <ul class="site-footer__credits">
+              <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>ガイド</h2>
+            <ul>
+              <li><a href="../../../ja/guides/portable-vs-installed/">比較</a></li>
+              <li><a href="../../../ja/guides/how-to-update/">更新</a></li>
+              <li><a href="../../../ja/guides/verify-sha256/">検証</a></li>
+              <li><a href="../../../ja/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../../ja/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="./">更新履歴</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

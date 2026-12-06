@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portable vs Installed Browser vs Green Build</title>
+    <meta name="description" content="What differs between a portable browser, an installed one and an untrusted green build: where data lives, how updates work, and the risks you take on." />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Chromium Portable Builds" />
+    <meta property="og:title" content="Portable vs Installed Browser vs Green Build" />
+    <meta property="og:description" content="What differs between a portable browser, an installed one and an untrusted green build: where data lives, how updates work, and the risks you take on." />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portable vs Installed Browser vs Green Build" />
+    <meta name="twitter:description" content="What differs between a portable browser, an installed one and an untrusted green build: where data lives, how updates work, and the risks you take on." />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/",
+            "name": "Portable vs Installed Browser vs Green Build",
+            "description": "What differs between a portable browser, an installed one and an untrusted green build: where data lives, how updates work, and the risks you take on.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Portable, installed, or untrusted green build",
+                "item": "https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is a portable browser safe if it is built from the official installer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Safer than an unknown repack, and verifiable in a way a repack is not. The package originates from the vendor, the digest is compared against the vendor’s value where one exists, the injection is asserted by parsing the finished binary, and the build log is public. What you still accept is the injection mechanism itself and the absence of automatic updates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a portable build be infected while the installed one is clean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not from the pipeline described here, because nothing is added to the browser beyond the portability layer and the updater removal. The realistic infection path is not the build but the profile: a portable folder is unencrypted and often carried on removable media, so it can pick things up the way any copied file can. Keep it out of shared locations and scan it like any other download."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do some portable browsers not need a DLL injection?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Some browsers support a command-line switch that redirects the profile, which is enough to make the data portable without touching the binary. That works, but the program still needs installing, so it is a different feature. For a build that has to run from an extracted folder with nothing installed, the redirection has to come from inside the process."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does an installed browser really leave things behind when uninstalled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Commonly yes: the profile under your user folder, some registry keys, and occasionally a leftover update service or scheduled task. An uninstaller is not obliged to remove user data, and most do not. A portable build removes the ambiguity, because deleting one folder removes everything it ever wrote."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../en/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">Browsers</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../en/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../en/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../en/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../en/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../en/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../en/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../en/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../en/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/portable-vs-installed/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="./" lang="en" hreflang="en" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../../ja/guides/portable-vs-installed/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Guides</span>
+        <span aria-hidden="true">/</span>
+        <span>Portable, installed, or untrusted green build</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Portable, installed, or untrusted green build</h1>
+            <p class="hero__lede">Three things get called the same name, and the difference between them is the whole security question.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>The three things people mean</h2>
+        <p>When someone searches for a portable browser, they usually mean one of three products, and only two of them are legitimate categories. The first is a build like the ones on this site: a browser taken from the vendor’s own package, with a portability layer added so its profile and cache stay in the folder instead of your Windows user directory, and with the standalone updater processes removed. The second is the installed browser, which is what the vendor intends you to use. The third is what gets traded around file-sharing sites under names like green edition, portable version or cracked setup — a repack whose provenance nobody can state.</p>
+        <p>The first two differ only in where state lives and what touches the operating system. The third is a different category of risk entirely, because you cannot verify what it is.</p>
+      </section>
+
+      <section class="prose">
+        <h2>The comparison that matters</h2>
+        <p>The rows below are the questions worth asking before you put a browser on a machine or on a stick. Notice that portable and installed differ in almost every row, but in predictable, mechanical ways. The untrusted build differs unpredictably, which is the problem.</p>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Portable build</th>
+                <th scope="col">Installed</th>
+                <th scope="col">Untrusted green build</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Provenance</td>
+                <td>Vendor package, unpacked and injected by a public pipeline</td>
+                <td>Direct from the vendor</td>
+                <td>Unknown; often a repack of a repack</td>
+              </tr>
+              <tr>
+                <td>What it writes to the system</td>
+                <td>Nothing outside its own folder</td>
+                <td>Program directory, registry, services, user profile</td>
+                <td>Unpredictable; may add startup entries or services</td>
+              </tr>
+              <tr>
+                <td>Where your data lives</td>
+                <td>Data and Cache in the extraction root</td>
+                <td>Your Windows user profile</td>
+                <td>Usually the folder, sometimes both places</td>
+              </tr>
+              <tr>
+                <td>Updates</td>
+                <td>Manual: you replace the folder</td>
+                <td>Automatic through the vendor update service</td>
+                <td>Whatever the repacker does, or nothing at all</td>
+              </tr>
+              <tr>
+                <td>Uninstalling</td>
+                <td>Delete the folder</td>
+                <td>Uninstaller, plus leftover profile data</td>
+                <td>Delete the folder and hope</td>
+              </tr>
+              <tr>
+                <td>What you can verify</td>
+                <td>A published SHA256 and the public build log</td>
+                <td>The vendor’s signature</td>
+                <td>Usually nothing at all</td>
+              </tr>
+              <tr>
+                <td>Antivirus reaction</td>
+                <td>May flag the injection mechanism</td>
+                <td>Normally quiet</td>
+                <td>Frequently flagged, and often correctly</td>
+              </tr>
+              <tr>
+                <td>Failure mode</td>
+                <td>Stays on an old version until you update it</td>
+                <td>None to speak of</td>
+                <td>Unknown by construction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>Why the untrusted build is a different question</h2>
+        <p>A portable build from a public pipeline can be audited after the fact. The scripts that produce it are in a repository, the workflow that runs them is readable, the build log records what was downloaded and what the digest was, and the archive carries a hash you can check yourself. You do not have to trust the person who packaged it, because the evidence is checkable.</p>
+        <p>An untrusted repack offers none of that. You cannot tell whether the executable was modified, whether a browser extension was baked in, whether the installer script did something on first run, or whether the &quot;optimisation&quot; removed a security feature. The usual failure is not dramatic malware — it is a browser that quietly carries a bundled toolbar, an injected search provider, or an older engine than its version string claims. Those are hard to notice and impossible to rule out.</p>
+        <p>There is also a structural tell. A legitimate portable build of a Chromium browser has to solve the profile redirection problem somehow, and the common solution is the same one this project uses: a DLL added to the import table. That mechanism is exactly what malware uses for DLL side-loading, so a security scanner cannot distinguish intent. A repack that claims to have no such mechanism either did not solve the problem — in which case it is not portable — or is not telling you what it did.</p>
+      </section>
+
+      <section class="prose">
+        <h2>What portable builds give up</h2>
+        <p>Being honest about the trade makes the choice easier. A portable build does not update itself, and that is not an oversight: the updater processes shipped by vendors run as separate executables, ignore the portable configuration, and will rebuild the program directory and pull your data back into the system profile if they get a chance. Removing or neutralising them is what makes portability hold, and the cost is that staying current becomes your job.</p>
+        <p>It also does not register with the operating system. Windows will not offer it in the default-browser picker, and links from other applications will keep opening in whatever is registered. That is invisible until you want the behaviour, at which point it is a mild annoyance rather than a fixable setting.</p>
+        <p>Physical security is the third. Nothing in the folder is encrypted. An installed browser at least sits behind your Windows account; a portable profile on a USB stick can be read on any machine, and its cookies and saved passwords are recoverable with ordinary tools. If the profile is signed in somewhere important, the stick is as sensitive as the account.</p>
+        <p>There is also a softer cost that shows up over time: a portable build is a thing you maintain. Installed software is maintained for you. Most people who choose portable builds have a reason strong enough to make that trade, and most people who try one without such a reason quietly stop updating it and end up with a stale browser.</p>
+      </section>
+
+      <section class="prose">
+        <h2>How to choose</h2>
+        <p>Start from whether installation is actually a problem. If you have administrator rights, use one browser, and want it current without thinking about it, install it. Portable builds are a workaround for a constraint, and inventing the constraint is not worth the update overhead.</p>
+        <ol class="prose__steps">
+          <li>If installation is possible and you want zero maintenance: install the browser normally.</li>
+          <li>If installation is blocked, or you need the browser on removable media, or you want an unmanaged profile beside a managed one: take a portable build from a pipeline you can check.</li>
+          <li>If a download comes from a file host with no repository, no build log and no hash: do not run it, regardless of how the page describes it.</li>
+          <li>If you need a browser that stays current automatically and you still want portability, accept that you will be replacing the folder on a schedule you set yourself.</li>
+          <li>If the profile holds anything valuable, treat the folder and any copy of it as sensitive data.</li>
+        </ol>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Is a portable browser safe if it is built from the official installer?</summary>
+            <div class="faq__answer"><p>Safer than an unknown repack, and verifiable in a way a repack is not. The package originates from the vendor, the digest is compared against the vendor’s value where one exists, the injection is asserted by parsing the finished binary, and the build log is public. What you still accept is the injection mechanism itself and the absence of automatic updates.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can a portable build be infected while the installed one is clean?</summary>
+            <div class="faq__answer"><p>Not from the pipeline described here, because nothing is added to the browser beyond the portability layer and the updater removal. The realistic infection path is not the build but the profile: a portable folder is unencrypted and often carried on removable media, so it can pick things up the way any copied file can. Keep it out of shared locations and scan it like any other download.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Why do some portable browsers not need a DLL injection?</summary>
+            <div class="faq__answer"><p>Some browsers support a command-line switch that redirects the profile, which is enough to make the data portable without touching the binary. That works, but the program still needs installing, so it is a different feature. For a build that has to run from an extracted folder with nothing installed, the redirection has to come from inside the process.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Does an installed browser really leave things behind when uninstalled?</summary>
+            <div class="faq__answer"><p>Commonly yes: the profile under your user folder, some registry keys, and occasionally a leftover update service or scheduled task. An uninstaller is not obliged to remove user data, and most do not. A portable build removes the ambiguity, because deleting one folder removes everything it ever wrote.</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="site-footer__stamp">Version data updated 2026-12-05</p>
+          <p class="footer__note">Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>Browsers</h2>
+            <ul>
+              <li><a href="../../../en/chrome/">Chrome Portable Download</a></li>
+              <li><a href="../../../en/edge/">Edge Portable Download</a></li>
+              <li><a href="../../../en/helium/">Helium Portable Download</a></li>
+              <li><a href="../../../en/brave/">Brave Portable Download</a></li>
+              <li><a href="../../../en/vivaldi/">Vivaldi Portable Download</a></li>
+              <li><a href="../../../en/thorium/">Thorium Portable Download</a></li>
+              <li><a href="../../../en/opera/">Opera Portable Download</a></li>
+              <li><a href="../../../en/cse360/">360 Extreme Explorer X Portable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Upstream &amp; credits</h2>
+            <ul class="site-footer__credits">
+              <li><span>Portability layer</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium upstream</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>Builder core</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Guides</h2>
+            <ul>
+              <li><a href="./">Compare</a></li>
+              <li><a href="../../../en/guides/how-to-update/">Updating</a></li>
+              <li><a href="../../../en/guides/verify-sha256/">Verify</a></li>
+              <li><a href="../../../en/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../../en/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../../en/guides/changelog/">Changelog</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

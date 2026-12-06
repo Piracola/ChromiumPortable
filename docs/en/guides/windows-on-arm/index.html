@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portable Browsers on Windows on Arm (ARM64)</title>
+    <meta name="description" content="Which portable browsers have native ARM64 builds, how to tell your Windows architecture apart from your CPU, and why emulation is the wrong default." />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/windows-on-arm/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Chromium Portable Builds" />
+    <meta property="og:title" content="Portable Browsers on Windows on Arm (ARM64)" />
+    <meta property="og:description" content="Which portable browsers have native ARM64 builds, how to tell your Windows architecture apart from your CPU, and why emulation is the wrong default." />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portable Browsers on Windows on Arm (ARM64)" />
+    <meta name="twitter:description" content="Which portable browsers have native ARM64 builds, how to tell your Windows architecture apart from your CPU, and why emulation is the wrong default." />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/",
+            "name": "Portable Browsers on Windows on Arm (ARM64)",
+            "description": "Which portable browsers have native ARM64 builds, how to tell your Windows architecture apart from your CPU, and why emulation is the wrong default.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Portable browsers on Windows on Arm",
+                "item": "https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I run the x64 archive on a Snapdragon laptop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Windows on Arm emulates x64, so the browser starts and mostly behaves normally. What you give up is performance, continuously, in the application where you notice it most. Take the arm64 archive unless the browser you need does not publish one — only 360 Extreme Explorer X is in that position here."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is there no ARM64 build of 360 Extreme Explorer X?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because that product line publishes x64 only. The upstream browser does not offer an ARM64 package for this project to repack, so there is nothing to build from. On an Arm machine the x64 archive runs through emulation, which is workable for a legacy intranet site but is not a native build."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the AVX2 requirement affect the ARM64 archive of Thorium?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. AVX2 is an x86 instruction set extension and does not exist on Arm. The requirement applies only to the x64 build, where the executable contains those instructions and fails immediately on a processor that lacks them. The ARM64 archive targets arm64 directly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is an ARM64 build verified as thoroughly as an x64 one?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The static verification is the same: the archive is unpacked, the injection is confirmed by parsing the binary, the updater removal is asserted, and the machine types of the program and injected DLL are checked. The launch test is skipped when the build host cannot run that architecture, because a launch under emulation would not prove what that test exists to prove. A real launch on ARM hardware is a step only an ARM machine can perform."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../en/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">Browsers</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../en/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../en/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../en/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../en/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../en/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../en/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../en/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../en/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/windows-on-arm/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="./" lang="en" hreflang="en" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../../ja/guides/windows-on-arm/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Guides</span>
+        <span aria-hidden="true">/</span>
+        <span>Portable browsers on Windows on Arm</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Portable browsers on Windows on Arm</h1>
+            <p class="hero__lede">Every browser here except one has an ARM64 archive. Taking the right one is the difference between native speed and emulation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>Architecture is about Windows, not the processor</h2>
+        <p>The most common mistake with Arm machines is choosing an archive based on the processor name. What matters is the Windows edition you are running. An ARM64 archive runs only on an ARM64 edition of Windows; an x64 archive runs on both x64 and ARM64 editions, because Arm Windows emulates x64.</p>
+        <p>So the decision rule is simple: check Settings, System, About, and read the System type line. If it says a 64-bit operating system on an ARM-based processor, take the arm64 file. If it says x64, take the x64 file, even if the machine feels modern.</p>
+        <p>Emulation is the fallback for when a native build does not exist, not a preference. It works, most things behave, and it costs performance continuously rather than once. For a browser, that cost lands on the thing you notice most.</p>
+      </section>
+
+      <section class="prose">
+        <h2>What is available here</h2>
+        <p>Seven of the eight product lines publish both architectures. One does not, and the difference is worth knowing before you go looking.</p>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">Browser</th>
+                <th scope="col">x64</th>
+                <th scope="col">ARM64</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chrome</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable and Beta, both architectures</td>
+              </tr>
+              <tr>
+                <td>Edge</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable, Beta and Dev, both architectures</td>
+              </tr>
+              <tr>
+                <td>Helium</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable only</td>
+              </tr>
+              <tr>
+                <td>Brave</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable only</td>
+              </tr>
+              <tr>
+                <td>Vivaldi</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable only</td>
+              </tr>
+              <tr>
+                <td>Thorium</td>
+                <td>Yes (AVX2)</td>
+                <td>Yes</td>
+                <td>The AVX2 requirement applies to x64 only</td>
+              </tr>
+              <tr>
+                <td>Opera</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Stable only</td>
+              </tr>
+              <tr>
+                <td>360 Extreme Explorer X</td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>x64 only; runs under emulation on Arm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>What is the same on ARM64</h2>
+        <p>The portable behaviour is identical: same folder layout, Data and Cache in the extraction root, same absence of an updater, same manual update routine. The portability layer is provided in both architectures, so nothing about the experience depends on which archive you took.</p>
+        <p>What does differ is the verification. ARM64 archives are built on x64 runners, because that is what the build infrastructure provides, and the verification reflects that. The static checks still run in full — the injection is confirmed by parsing the finished binary, including an assertion that the program and the injected DLL are the expected machine type. The launch test is skipped when the host cannot execute that architecture, because emulating a browser launch would not prove what the test is meant to prove. A real launch test on ARM hardware is something only an ARM machine can do.</p>
+        <ul class="prose__list">
+          <li>Same folder layout and same update routine as the x64 build</li>
+          <li>Injection is asserted by parsing the binary, including its machine type</li>
+          <li>The launch test is skipped when the build host cannot run that architecture</li>
+          <li>Static verification is not reduced for ARM64 — only the launch step is</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>Choosing on an Arm PC</h2>
+        <p>If every browser you want publishes ARM64, this is straightforward: take the native archive and treat the machine like any other. The decision only gets interesting around the two edge cases.</p>
+        <ol class="prose__steps">
+          <li>Confirm the Windows architecture from Settings, System, About, not from the processor name.</li>
+          <li>Take the arm64 archive for that browser.</li>
+          <li>If you need IE compatibility and therefore 360 Extreme Explorer X, accept emulation — it is the only option for that browser here.</li>
+          <li>If you need Thorium, note that the AVX2 restriction is an x64 concern and does not apply to the ARM64 archive.</li>
+          <li>Carry a Data folder between an x64 and an ARM64 machine if you like, but replace the program folder with the matching archive.</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>Caveats specific to Arm</h2>
+        <p>Extensions with native helper components are the most common source of trouble. An extension built with an x64 helper will not work inside an arm64 browser, and the failure usually appears as a feature that silently does nothing rather than as an error. Check the extension’s requirements if something behaves oddly after switching architecture.</p>
+        <p>Second, cross-architecture moves. The profile itself is portable between architectures, but the program folder is not: replace it with the matching archive and keep Data. Moving an x64 folder to an Arm machine and running it under emulation works but throws away the reason for choosing native in the first place.</p>
+        <p>Third, the launch-test gap. An ARM64 archive here has been statically verified on an x64 host, which is thorough about the injection but cannot confirm the browser starts on your specific machine. That is not a reason to avoid these builds, but it is why the first launch on an Arm device deserves a moment of attention rather than being assumed.</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Can I run the x64 archive on a Snapdragon laptop?</summary>
+            <div class="faq__answer"><p>Yes. Windows on Arm emulates x64, so the browser starts and mostly behaves normally. What you give up is performance, continuously, in the application where you notice it most. Take the arm64 archive unless the browser you need does not publish one — only 360 Extreme Explorer X is in that position here.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Why is there no ARM64 build of 360 Extreme Explorer X?</summary>
+            <div class="faq__answer"><p>Because that product line publishes x64 only. The upstream browser does not offer an ARM64 package for this project to repack, so there is nothing to build from. On an Arm machine the x64 archive runs through emulation, which is workable for a legacy intranet site but is not a native build.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Does the AVX2 requirement affect the ARM64 archive of Thorium?</summary>
+            <div class="faq__answer"><p>No. AVX2 is an x86 instruction set extension and does not exist on Arm. The requirement applies only to the x64 build, where the executable contains those instructions and fails immediately on a processor that lacks them. The ARM64 archive targets arm64 directly.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Is an ARM64 build verified as thoroughly as an x64 one?</summary>
+            <div class="faq__answer"><p>The static verification is the same: the archive is unpacked, the injection is confirmed by parsing the binary, the updater removal is asserted, and the machine types of the program and injected DLL are checked. The launch test is skipped when the build host cannot run that architecture, because a launch under emulation would not prove what that test exists to prove. A real launch on ARM hardware is a step only an ARM machine can perform.</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="site-footer__stamp">Version data updated 2026-12-05</p>
+          <p class="footer__note">Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>Browsers</h2>
+            <ul>
+              <li><a href="../../../en/chrome/">Chrome Portable Download</a></li>
+              <li><a href="../../../en/edge/">Edge Portable Download</a></li>
+              <li><a href="../../../en/helium/">Helium Portable Download</a></li>
+              <li><a href="../../../en/brave/">Brave Portable Download</a></li>
+              <li><a href="../../../en/vivaldi/">Vivaldi Portable Download</a></li>
+              <li><a href="../../../en/thorium/">Thorium Portable Download</a></li>
+              <li><a href="../../../en/opera/">Opera Portable Download</a></li>
+              <li><a href="../../../en/cse360/">360 Extreme Explorer X Portable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Upstream &amp; credits</h2>
+            <ul class="site-footer__credits">
+              <li><span>Portability layer</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium upstream</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>Builder core</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Guides</h2>
+            <ul>
+              <li><a href="../../../en/guides/portable-vs-installed/">Compare</a></li>
+              <li><a href="../../../en/guides/how-to-update/">Updating</a></li>
+              <li><a href="../../../en/guides/verify-sha256/">Verify</a></li>
+              <li><a href="./">ARM64</a></li>
+              <li><a href="../../../en/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../../en/guides/changelog/">Changelog</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

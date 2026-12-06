@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome++ の機能と設定 — 何が変わるのか</title>
+    <meta name="description" content="ポータブル化のために組み込んでいる Chrome++ が何をするのか、既定で有効な機能と chrome++.ini での変更・無効化の方法をまとめました。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Chromium ポータブルビルド" />
+    <meta property="og:title" content="Chrome++ の機能と設定 — 何が変わるのか" />
+    <meta property="og:description" content="ポータブル化のために組み込んでいる Chrome++ が何をするのか、既定で有効な機能と chrome++.ini での変更・無効化の方法をまとめました。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chrome++ の機能と設定 — 何が変わるのか" />
+    <meta name="twitter:description" content="ポータブル化のために組み込んでいる Chrome++ が何をするのか、既定で有効な機能と chrome++.ini での変更・無効化の方法をまとめました。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/",
+            "name": "Chrome++ の機能と設定 — 何が変わるのか",
+            "description": "ポータブル化のために組み込んでいる Chrome++ が何をするのか、既定で有効な機能と chrome++.ini での変更・無効化の方法をまとめました。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chrome++ が提供する機能",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "chrome++.ini を編集したら設定が消えました。",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "文字コードが原因の可能性が高いです。このファイルは UTF-16 で保存する必要があります。メモ帳の保存ダイアログで、文字コードとして「Unicode」を選んで保存し直してください。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "既定で無効の拡張機能を有効にできますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "できます。chrome++.ini の該当項目を有効にして保存してください。右クリックでタブを閉じる、ボスキー、キー割り当てなどが用意されています。どの項目がどれに対応するかはファイル内のコメントにあります。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Chrome++ はブラウザーの動作を遅くしますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ページの表示には関与しないため、描画への影響はありません。ただし DLL が 1 つ読み込まれるぶん、起動時の処理はわずかに増えます。体感できる差ではありません。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../ja/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">ブラウザー</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../ja/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../ja/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../ja/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../ja/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../ja/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../ja/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../ja/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../ja/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/chrome-plus-features/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../../en/guides/chrome-plus-features/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="./" lang="ja" hreflang="ja" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="../../../ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ガイド</span>
+        <span aria-hidden="true">/</span>
+        <span>Chrome++ が提供する機能</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Chrome++ が提供する機能</h1>
+            <p class="hero__lede">ブラウザー本体には手を入れず、データの置き場所と操作の一部だけを変える仕組みです。何が変わって何が変わらないのかを整理します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>Chrome++ とは</h2>
+        <p>Chrome++ は、Chromium 系ブラウザーをポータブル化するためのオープンソースのレイヤーです。ブラウザーの実行ファイルに version.dll を注入し、データの保存先や一部の操作を変えます。</p>
+        <p>ブラウザー本体のコードを書き換えるのではなく、外から読み込まれる DLL として動きます。そのため、上流のブラウザーが更新されても、注入の手順をやり直せば同じように動きます。</p>
+        <p>このサイトでは、Chrome++ を注入してデータの保存先を展開先へ向けるために使っています。ブラウザーの表示やページの描画には影響しません。</p>
+      </section>
+
+      <section class="prose">
+        <h2>既定で有効な機能</h2>
+        <p>このサイトのビルドでは、次の機能が既定で有効になっています。</p>
+        <p>1 つ目はデータの保存先です。ユーザーデータとキャッシュは、プログラムと同じ階層の Data と Cache フォルダーに置かれます。これがポータブル版の中核です。</p>
+        <p>2 つ目はタブを閉じる操作です。タブをダブルクリックすると閉じますが、最後の 1 枚は残ります。</p>
+        <p>3 つ目はタブの切り替えです。タブバーの上でホイールを回すと、タブを切り替えられます。</p>
+        <p>4 つ目はリンクの開き方です。アドレスバーの内容とブックマークは、新しい前面タブで開きます。</p>
+        <p>5 つ目は保存済みパスワードの表示です。Windows のログインパスワードの入力なしで、保存したパスワードを表示できます。</p>
+        <p>6 つ目は拡張機能です。右クリックでタブを閉じる、ボスキー、キー割り当てといった機能が用意されていますが、これらは既定では無効です。</p>
+        <ul class="prose__list">
+          <li>データとキャッシュはプログラムと同じ階層の Data、Cache フォルダー</li>
+          <li>タブをダブルクリックで閉じる。最後のタブは残る</li>
+          <li>タブバー上でホイールを回すとタブを切り替え</li>
+          <li>アドレスバーの内容とブックマークを新しい前面タブで開く</li>
+          <li>Windows のログインパスワードの入力なしで保存済みパスワードを表示</li>
+          <li>右クリックでタブを閉じる、ボスキー、キー割り当てなどの拡張機能（既定では無効）</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>設定を変える方法</h2>
+        <p>設定は chrome++.ini で行います。ブラウザーのプログラムフォルダーに置かれています。</p>
+        <p>データの保存先を変えたい場合は、data_dir と cache_dir の 2 行を書き換えます。相対パスでも絶対パスでも指定できます。書き換えたあと、ブラウザーを再起動すると反映されます。</p>
+        <p>このファイルは UTF-16 で保存されています。メモ帳で編集したあとは、保存時に文字コードとして「Unicode」を選んでください。別の形式で保存すると、設定が読み込まれません。</p>
+        <p>既定で無効になっている拡張機能を有効にしたい場合は、該当する項目を有効にします。どの項目がどれに対応するかは、ファイル内のコメントに書かれています。</p>
+        <ol class="prose__steps">
+          <li>ブラウザーを完全に終了します。</li>
+          <li>プログラムフォルダーの chrome++.ini をメモ帳で開きます。</li>
+          <li>変更したい行を書き換えるか、有効にしたい項目を有効にします。</li>
+          <li>保存するときに、文字コードとして「Unicode」を選びます。</li>
+          <li>ブラウザーを起動して、設定が反映されているか確認します。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>Chrome++ が変えないもの</h2>
+        <p>Chrome++ はブラウザーの外側で動くため、変えられる範囲には限りがあります。何が変わらないかを知っておくと、期待のずれが減ります。</p>
+        <p>ページの表示、レンダリング、JavaScript の実行には影響しません。サイトの互換性はインストール版と同じです。</p>
+        <p>ホームページ、検索エンジン、既定の拡張機能は変更しません。ブラウザーのアカウント同期の仕組みも、インストール版と同じように動きます。</p>
+        <p>セキュリティの設定やサンドボックスも変更しません。ブラウザー本体の保護機構はそのまま働きます。</p>
+        <ul class="prose__list">
+          <li>ページの表示と JavaScript の実行</li>
+          <li>ホームページと検索エンジン</li>
+          <li>アカウント同期の動作</li>
+          <li>セキュリティ設定とサンドボックス</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>注入という手法について</h2>
+        <p>Chrome++ は version.dll を注入して動きます。この手法は DLL サイドローディングと呼ばれ、マルウェアにも使われることがあるため、セキュリティソフトのヒューリスティック検出にかかりやすいという性質があります。</p>
+        <p>これは Chrome++ 固有の弱点ではなく、この手法を使う以上ついて回るものです。誤検知が出た場合の対処は、ハッシュの照合と入手元の確認を行ったうえで、除外設定を追加する、という順序になります。</p>
+        <p>ビルド後には、注入が本当に成功したかを PE のインポートテーブルを解析して確認しています。注入が成功しただけでは、ブラウザーがポータブルに動くかは分からないため、実際に起動してデータが展開先に作られることまで確かめています。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>chrome++.ini を編集したら設定が消えました。</summary>
+            <div class="faq__answer"><p>文字コードが原因の可能性が高いです。このファイルは UTF-16 で保存する必要があります。メモ帳の保存ダイアログで、文字コードとして「Unicode」を選んで保存し直してください。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>既定で無効の拡張機能を有効にできますか？</summary>
+            <div class="faq__answer"><p>できます。chrome++.ini の該当項目を有効にして保存してください。右クリックでタブを閉じる、ボスキー、キー割り当てなどが用意されています。どの項目がどれに対応するかはファイル内のコメントにあります。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Chrome++ はブラウザーの動作を遅くしますか？</summary>
+            <div class="faq__answer"><p>ページの表示には関与しないため、描画への影響はありません。ただし DLL が 1 つ読み込まれるぶん、起動時の処理はわずかに増えます。体感できる差ではありません。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__stamp">バージョン情報の更新日 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>ブラウザー</h2>
+            <ul>
+              <li><a href="../../../ja/chrome/">Chrome ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/edge/">Edge ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/helium/">Helium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/brave/">Brave ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/vivaldi/">Vivaldi ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/thorium/">Thorium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/opera/">Opera ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/cse360/">360 极速浏览器 X ポータブル版</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上流とクレジット</h2>
+            <ul class="site-footer__credits">
+              <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>ガイド</h2>
+            <ul>
+              <li><a href="../../../ja/guides/portable-vs-installed/">比較</a></li>
+              <li><a href="../../../ja/guides/how-to-update/">更新</a></li>
+              <li><a href="../../../ja/guides/verify-sha256/">検証</a></li>
+              <li><a href="../../../ja/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="./">Chrome++</a></li>
+              <li><a href="../../../ja/guides/changelog/">更新履歴</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

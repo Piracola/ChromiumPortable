@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ポータブルブラウザーの更新方法とデータ移行</title>
+    <meta name="description" content="ポータブル版ブラウザーを新しい版へ差し替える手順と、Data フォルダーを残してブックマークやパスワードを引き継ぐ方法を解説します。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/how-to-update/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/how-to-update/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Chromium ポータブルビルド" />
+    <meta property="og:title" content="ポータブルブラウザーの更新方法とデータ移行" />
+    <meta property="og:description" content="ポータブル版ブラウザーを新しい版へ差し替える手順と、Data フォルダーを残してブックマークやパスワードを引き継ぐ方法を解説します。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ポータブルブラウザーの更新方法とデータ移行" />
+    <meta name="twitter:description" content="ポータブル版ブラウザーを新しい版へ差し替える手順と、Data フォルダーを残してブックマークやパスワードを引き継ぐ方法を解説します。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/",
+            "name": "ポータブルブラウザーの更新方法とデータ移行",
+            "description": "ポータブル版ブラウザーを新しい版へ差し替える手順と、Data フォルダーを残してブックマークやパスワードを引き継ぐ方法を解説します。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "ポータブル版の更新方法とデータ移行",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/how-to-update/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Data を移さずに更新するとどうなりますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "新しいプログラムフォルダーの隣に Data がないため、初回起動として扱われます。ブックマークもパスワードも引き継がれず、まっさらな状態から始まります。元の Data が残っていれば、あとから戻して再起動すれば復旧できます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Cache も移す必要がありますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "必要ありません。Cache はキャッシュなので、移さなくても次回起動で作り直されます。容量を節約したい場合は削除してかまいません。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "更新後にログインし直しを求められました。",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cookie の扱いが変わった可能性があります。Data を移していれば多くの場合そのまま維持されますが、サイト側の仕様変更で再ログインが必要になることもあります。パスワードを保存していれば、再ログインは簡単です。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../ja/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">ブラウザー</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../ja/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../ja/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../ja/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../ja/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../ja/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../ja/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../ja/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../ja/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/how-to-update/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../../en/guides/how-to-update/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="./" lang="ja" hreflang="ja" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="../../../ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ガイド</span>
+        <span aria-hidden="true">/</span>
+        <span>ポータブル版の更新方法とデータ移行</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>ポータブル版の更新方法とデータ移行</h1>
+            <p class="hero__lede">ポータブル版は自動更新されません。差し替えの手順と、データを失わないための下準備をまとめます。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>なぜ自動更新されないのか</h2>
+        <p>インストール版のブラウザーは、バックグラウンドで動く更新プログラムが新しい版を取得し、置き換えます。ポータブル版にはその仕組みがありません。</p>
+        <p>理由は 2 つあります。1 つは、更新プログラムがレジストリやシステムサービスを前提にしていること。もう 1 つは、更新プログラムが走るとプログラムフォルダーの中身が置き換わり、ポータブル化のための注入が失われることです。</p>
+        <p>そのため、このサイトのビルドでは更新プログラムの実行ファイルを削除しています。残しておくと、ある日突然ポータブルでなくなり、データがユーザーフォルダーへ書き戻されることがあるためです。</p>
+        <p>代わりに、上流の新しい版が出たときにこのリポジトリが新しいアーカイブを公開します。更新するかどうかは自分で決めます。</p>
+      </section>
+
+      <section class="prose">
+        <h2>更新の手順</h2>
+        <p>基本は「Data を退避して、プログラムだけ入れ替える」です。ブラウザーのフォルダーと Data フォルダーが同じ階層に並んでいるので、フォルダーの位置さえ守ればデータは残ります。</p>
+        <ol class="prose__steps">
+          <li>ブラウザーを完全に終了します。タスクトレイに常駐している場合は、そこからも終了してください。</li>
+          <li>タスクマネージャーでブラウザーのプロセスが残っていないか確認します。</li>
+          <li>展開ルートにある Data を、別のドライブか別のフォルダーへコピーします。これが保険になります。</li>
+          <li>古いプログラムフォルダーを削除します。すぐ戻せるように、リネームして残しておいてもかまいません。</li>
+          <li>新しいアーカイブを同じ展開ルートへ展開します。</li>
+          <li>退避しておいた Data を、新しいプログラムフォルダーの隣へ戻します。</li>
+          <li>起動して、ブックマーク、パスワード、拡張機能、ログイン状態を確認します。</li>
+          <li>問題がなければ、退避した Data とリネームした旧フォルダーを削除します。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>Data フォルダーの中身</h2>
+        <p>Data には、ブラウザーが使うユーザーデータがまとまって入っています。ブックマーク、パスワード、履歴、Cookie、拡張機能とその設定、サイトごとの許可設定などが含まれます。</p>
+        <p>Cache は名前のとおりキャッシュです。更新のときに移さなくても、次回起動で作り直されます。容量を気にするなら、Cache は退避せずに削除してもかまいません。</p>
+        <p>Data を丸ごと移すのが基本ですが、特定のものだけ残したい場合は、必要なファイルだけを選んでコピーすることもできます。ただしフォルダー構造を崩すと読めなくなるため、慣れていないうちは丸ごと移すほうが安全です。</p>
+      </section>
+
+      <section class="prose">
+        <h2>バージョンを戻したい場合</h2>
+        <p>新しい版で不具合が出たとき、前の版に戻したくなることがあります。このサイトは過去の版も Release に残しているので、遡ってダウンロードできます。</p>
+        <p>ただし、新しい版で一度起動した Data は、古い版が読めないことがあります。ブラウザーはデータの形式を版ごとに更新するためです。戻す場合は、更新前に退避した Data を使い、新しい版で作られた Data は使わないでください。</p>
+        <p>だからこそ、更新前の Data のコピーが重要になります。手順の 3 番目を省くと、戻す手段がなくなります。</p>
+      </section>
+
+      <section class="prose">
+        <h2>更新を忘れないために</h2>
+        <p>ポータブル版の弱点は、更新を忘れると古い版を使い続けてしまうことです。インストール版のように自動で新しくはなりません。</p>
+        <p>月に一度、Release の更新日時を見るだけでも違います。あるいは、気づいたときにバージョンを確認する習慣をつけてください。設定画面の「について」に今の版が出ます。</p>
+        <p>セキュリティ修正が入った版が出ているのに古い版を使い続けると、その修正を受け取れません。更新の手間より、放置のリスクのほうが大きいと考えてください。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Data を移さずに更新するとどうなりますか？</summary>
+            <div class="faq__answer"><p>新しいプログラムフォルダーの隣に Data がないため、初回起動として扱われます。ブックマークもパスワードも引き継がれず、まっさらな状態から始まります。元の Data が残っていれば、あとから戻して再起動すれば復旧できます。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Cache も移す必要がありますか？</summary>
+            <div class="faq__answer"><p>必要ありません。Cache はキャッシュなので、移さなくても次回起動で作り直されます。容量を節約したい場合は削除してかまいません。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>更新後にログインし直しを求められました。</summary>
+            <div class="faq__answer"><p>Cookie の扱いが変わった可能性があります。Data を移していれば多くの場合そのまま維持されますが、サイト側の仕様変更で再ログインが必要になることもあります。パスワードを保存していれば、再ログインは簡単です。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__stamp">バージョン情報の更新日 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>ブラウザー</h2>
+            <ul>
+              <li><a href="../../../ja/chrome/">Chrome ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/edge/">Edge ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/helium/">Helium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/brave/">Brave ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/vivaldi/">Vivaldi ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/thorium/">Thorium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/opera/">Opera ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/cse360/">360 极速浏览器 X ポータブル版</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上流とクレジット</h2>
+            <ul class="site-footer__credits">
+              <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>ガイド</h2>
+            <ul>
+              <li><a href="../../../ja/guides/portable-vs-installed/">比較</a></li>
+              <li><a href="./">更新</a></li>
+              <li><a href="../../../ja/guides/verify-sha256/">検証</a></li>
+              <li><a href="../../../ja/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../../ja/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../../ja/guides/changelog/">更新履歴</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release History for Portable Browser Builds</title>
+    <meta name="description" content="How releases work across the eight portable browser product lines: what is published, how often, and how to read the version table below." />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/en/guides/changelog/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/changelog/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/changelog/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Chromium Portable Builds" />
+    <meta property="og:title" content="Release History for Portable Browser Builds" />
+    <meta property="og:description" content="How releases work across the eight portable browser product lines: what is published, how often, and how to read the version table below." />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/en/guides/changelog/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Release History for Portable Browser Builds" />
+    <meta name="twitter:description" content="How releases work across the eight portable browser product lines: what is published, how often, and how to read the version table below." />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/changelog/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/en/guides/changelog/",
+            "name": "Release History for Portable Browser Builds",
+            "description": "How releases work across the eight portable browser product lines: what is published, how often, and how to read the version table below.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Release history",
+                "item": "https://piracola.github.io/ChromiumPortable/en/guides/changelog/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/changelog/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why does the table show a build date rather than a changelog of fixes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because there is nothing to list. These builds do not modify the browser — the archive is the vendor’s package with a portability layer added and the updater executables removed. Fixes come from the vendor, and their release notes describe them. What this project changes is the packaging, and that is versioned separately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download a version that is no longer in the table?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Releases are kept rather than deleted, so older archives remain on each browser’s Releases page. That is deliberate: it is the only rollback mechanism a portable build has, and it matters most for browsers that follow a fast upstream cadence."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is one browser’s version older than another’s?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because they are independent product lines following independent upstreams. Each repository checks its own vendor, and some upstreams publish more slowly or are tracked through a manifest that depends on community updates — 360 Extreme Explorer X is the clearest case, where the version only moves when its winget manifest is updated."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../en/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">Browsers</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../en/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../en/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../en/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../en/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../en/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../en/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../en/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../en/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/changelog/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="./" lang="en" hreflang="en" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../../ja/guides/changelog/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Guides</span>
+        <span aria-hidden="true">/</span>
+        <span>Release history</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Release history</h1>
+            <p class="hero__lede">One table, every published build. Here is how it is produced and what the entries mean.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How releases are structured</h2>
+        <p>Each browser is its own repository with its own GitHub Releases, so the history is not one stream but eight. The table below is assembled from those releases, which is why it lists a browser, an architecture and a version rather than a single project version number.</p>
+        <p>The shape of the releases differs by browser, and that difference is deliberate. Chrome publishes Stable and Beta, in both architectures, under a single Release for that browser, so one entry covers several archives. Edge does the same with three channels: Stable, Beta and Dev. Helium keeps a separate Release for every upstream version, so older builds stay downloadable rather than being overwritten — which matters when a new version breaks something you depend on. Brave, Vivaldi, Thorium, Opera and 360 Extreme Explorer X publish a single Stable line each, in the architectures the vendor supports.</p>
+      </section>
+
+      <section class="prose">
+        <h2>What a date in the table means</h2>
+        <p>A date is when that archive was produced here, not when the vendor released the browser. Those are usually the same day, because each repository checks upstream daily and builds when the version changes, but they are not the same event. A build can also be republished without a version change: if the portability layer is updated, or the way the build hardens the folder against self-updating changes, the archive is rebuilt against the same browser version.</p>
+        <p>That second case is why the version number alone does not always identify a build. If you are comparing two archives that report the same browser version and behave differently, the later build is the one with the current portability layer.</p>
+        <p>For the browsers that publish more than one channel, the table will show entries at different dates for the same day of checking. That is expected: Beta and Dev move on their own upstream schedules, and a channel that has not changed simply does not get a new build.</p>
+      </section>
+
+      <section class="prose">
+        <h2>Reading an entry</h2>
+        <p>Each row identifies a browser, its channel, its architecture and its version, with the date the archive was produced. Architecture matters more than it looks: an ARM64 archive is a different package with a different injected DLL, not the same file under another name, and the two are not interchangeable.</p>
+        <p>A practical note on reading dates: if you are choosing between two archives for the same browser and one was built two days later with the same browser version, take the later one. It carries the current portability layer and the current updater-removal list. There is no advantage to an older build unless the version number is what you are deliberately holding fixed.</p>
+        <ul class="prose__list">
+          <li>The version is the browser version from the vendor’s own channel, not a version this project assigns</li>
+          <li>Channel distinguishes Stable, Beta and Dev where more than one is published</li>
+          <li>Architecture tells you which Windows edition the archive is for — x64 or ARM64</li>
+          <li>The date is when the archive was built here</li>
+          <li>A rebuild can produce a new date with an unchanged version</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>How to find an older build</h2>
+        <p>Every repository keeps its previous releases rather than deleting them, so a version that scrolled off the table is still downloadable from the Releases page of that browser’s repository. For Helium in particular, where each upstream version gets its own Release, this is the supported way to go back a version after a regression.</p>
+        <p>If you do go back, restore the Data backup you took before updating rather than pointing an older browser at a profile a newer one already migrated. Profile formats move forward, and the reverse direction is the case that fails.</p>
+        <p>One caveat about older archives: they were verified against the packaging rules in force when they were built. If the way the build hardens a browser against self-updating has changed since, an old archive still contains the old approach. That is fine for recovering from a regression, but it is not a reason to stay on an old build long term.</p>
+      </section>
+
+      <section class="prose">
+        <h2>Version history</h2>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Published</th>
+                <th scope="col">Size</th>
+                <th scope="col">Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">146 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.80</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_stable_156.0.8078.80_2026-10-30.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.85</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_stable_155.0.8059.85_2026-10-16.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.98</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_stable_154.0.8037.98_2026-10-02.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.53</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_stable_153.0.8010.53_2026-09-18.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.7977.83</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">142 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_stable_152.0.7977.83_2026-09-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.174</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">141 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_stable_151.0.7922.174_2026-08-21.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.187</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_stable_150.0.7871.187_2026-07-24.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.7827.201</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_stable_149.0.7827.201_2026-06-26.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_arm64_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome Portable Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">213 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.2</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">150 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_beta_158.0.8127.2_2026-10-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.16</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">205 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_beta_156.0.8078.16_2026-10-20.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.4</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_beta_156.0.8078.4_2026-09-30.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.5</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_beta_155.0.8059.5_2026-09-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.0</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_beta_154.0.8037.0_2026-09-03.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.5</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_beta_153.0.8010.5_2026-08-21.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.47</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_beta_151.0.7922.47_2026-07-23.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.46</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_beta_150.0.7871.46_2026-06-25.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome Portable Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">185 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_arm64_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">194 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_Win64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.4314.58</td>
+                <td class="dl-table__mono">2026-10-23</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v156.0.4314.58/Edge_Portable_Win64_156.0.4314.58_2026-10-31.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.4283.62</td>
+                <td class="dl-table__mono">2026-10-09</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v155.0.4283.62/Edge_Portable_Win64_155.0.4283.62_2026-10-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.4258.62</td>
+                <td class="dl-table__mono">2026-09-25</td>
+                <td class="dl-table__mono">191 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v154.0.4258.62/Edge_Portable_Win64_154.0.4258.62_2026-10-06.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.4234.48</td>
+                <td class="dl-table__mono">2026-09-11</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v153.0.4234.48/Edge_Portable_Win64_153.0.4234.48_2026-09-19.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.4191.66</td>
+                <td class="dl-table__mono">2026-08-28</td>
+                <td class="dl-table__mono">236 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v152.0.4191.66/Edge_Portable_Win64_152.0.4191.66_2026-09-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.4129.107</td>
+                <td class="dl-table__mono">2026-08-01</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v151.0.4129.107/Edge_Portable_Win64_151.0.4129.107_2026-08-25.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.4078.105</td>
+                <td class="dl-table__mono">2026-07-03</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v150.0.4078.105/Edge_Portable_Win64_150.0.4078.105_2026-07-28.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.4022.98</td>
+                <td class="dl-table__mono">2026-06-05</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v149.0.4022.98/Edge_Portable_Win64_149.0.4022.98_2026-06-27.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">179 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_arm64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">231 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable Dev</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">268 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge Portable Dev ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">118 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_0.21.1.1_2026-11-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.20.3.1</td>
+                <td class="dl-table__mono">2026-10-31</td>
+                <td class="dl-table__mono">113 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.20.3.1/Helium_0.20.3.1_2026-10-31.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_arm64_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_arm64_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_arm64_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_arm64_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">103 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_arm64_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_arm64_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_arm64_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_arm64_0.21.1.1_2026-11-08.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">158 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_x64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">157 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_x64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_arm64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_arm64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_x64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_x64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_arm64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_arm64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">224 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_x64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">183 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_arm64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_x64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_x64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera Portable ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_arm64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">360 极速浏览器 X Portable</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">23.1.1312.64</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">140 MB</td>
+                <td><a href="https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Why does the table show a build date rather than a changelog of fixes?</summary>
+            <div class="faq__answer"><p>Because there is nothing to list. These builds do not modify the browser — the archive is the vendor’s package with a portability layer added and the updater executables removed. Fixes come from the vendor, and their release notes describe them. What this project changes is the packaging, and that is versioned separately.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can I download a version that is no longer in the table?</summary>
+            <div class="faq__answer"><p>Yes. Releases are kept rather than deleted, so older archives remain on each browser’s Releases page. That is deliberate: it is the only rollback mechanism a portable build has, and it matters most for browsers that follow a fast upstream cadence.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Why is one browser’s version older than another’s?</summary>
+            <div class="faq__answer"><p>Because they are independent product lines following independent upstreams. Each repository checks its own vendor, and some upstreams publish more slowly or are tracked through a manifest that depends on community updates — 360 Extreme Explorer X is the clearest case, where the version only moves when its winget manifest is updated.</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="site-footer__stamp">Version data updated 2026-12-05</p>
+          <p class="footer__note">Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>Browsers</h2>
+            <ul>
+              <li><a href="../../../en/chrome/">Chrome Portable Download</a></li>
+              <li><a href="../../../en/edge/">Edge Portable Download</a></li>
+              <li><a href="../../../en/helium/">Helium Portable Download</a></li>
+              <li><a href="../../../en/brave/">Brave Portable Download</a></li>
+              <li><a href="../../../en/vivaldi/">Vivaldi Portable Download</a></li>
+              <li><a href="../../../en/thorium/">Thorium Portable Download</a></li>
+              <li><a href="../../../en/opera/">Opera Portable Download</a></li>
+              <li><a href="../../../en/cse360/">360 Extreme Explorer X Portable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Upstream &amp; credits</h2>
+            <ul class="site-footer__credits">
+              <li><span>Portability layer</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium upstream</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>Builder core</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Guides</h2>
+            <ul>
+              <li><a href="../../../en/guides/portable-vs-installed/">Compare</a></li>
+              <li><a href="../../../en/guides/how-to-update/">Updating</a></li>
+              <li><a href="../../../en/guides/verify-sha256/">Verify</a></li>
+              <li><a href="../../../en/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../../en/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="./">Changelog</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

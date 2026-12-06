@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ポータブル版とインストール版の違い — グリーン版のリスク</title>
+    <meta name="description" content="ポータブル版・インストール版・出所不明のグリーン版を比較。レジストリ、更新、データの保存先、削除方法の違いと、見分け方の手順をまとめました。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Chromium ポータブルビルド" />
+    <meta property="og:title" content="ポータブル版とインストール版の違い — グリーン版のリスク" />
+    <meta property="og:description" content="ポータブル版・インストール版・出所不明のグリーン版を比較。レジストリ、更新、データの保存先、削除方法の違いと、見分け方の手順をまとめました。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ポータブル版とインストール版の違い — グリーン版のリスク" />
+    <meta name="twitter:description" content="ポータブル版・インストール版・出所不明のグリーン版を比較。レジストリ、更新、データの保存先、削除方法の違いと、見分け方の手順をまとめました。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/",
+            "name": "ポータブル版とインストール版の違い — グリーン版のリスク",
+            "description": "ポータブル版・インストール版・出所不明のグリーン版を比較。レジストリ、更新、データの保存先、削除方法の違いと、見分け方の手順をまとめました。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "ポータブル版・インストール版・グリーン版の違い",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ポータブル版はレジストリをまったく触りませんか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "このサイトの配布物は、ビルドの工程でレジストリへの登録を行いません。ただしブラウザーの種類によっては、起動時に Windows の機能を通じて一部の情報が書かれることがあります。完全に何も書かないと保証するものではなく、インストール版のようにシステムへ登録しない、という意味です。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "绿色版とポータブル版は同じものですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "同じ意味で使われることもありますが、保証はありません。绿色版は「インストール不要」という意味の俗称で、誰が何を改変したかを示す言葉ではありません。このサイトのポータブル版は、公式配布物から展開して注入と圧縮だけを行い、その手順を公開しています。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "インストール版と併用すると問題が起きますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "起きません。データの保存先が別なので、互いに干渉しません。両方を同時に起動することもできます。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../ja/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">ブラウザー</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../ja/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../ja/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../ja/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../ja/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../ja/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../ja/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../ja/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../ja/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/portable-vs-installed/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../../en/guides/portable-vs-installed/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="./" lang="ja" hreflang="ja" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="../../../ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ガイド</span>
+        <span aria-hidden="true">/</span>
+        <span>ポータブル版・インストール版・グリーン版の違い</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>ポータブル版・インストール版・グリーン版の違い</h1>
+            <p class="hero__lede">同じブラウザーでも、配布の形によって安全性と扱いやすさは変わります。3 つの違いを整理し、どれを選ぶべきか判断できるようにします。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>3 つの呼び方の意味</h2>
+        <p>まず言葉の整理から始めます。「ポータブル版」と「绿色版（リュイサバン、グリーン版）」は、どちらもインストール不要のソフトを指す言葉として使われます。しかし指している中身は同じではありません。</p>
+        <p>このサイトで扱うポータブル版は、各社の公式配布物から作ったうえで、ポータブル化のための注入レイヤーだけを足したものです。ブラウザー本体のコードは変えていません。ビルドのスクリプトとワークフロー、実行ログはすべて公開されています。</p>
+        <p>インストール版は、各社が配布している通常のインストーラーで入れる版です。システムに登録され、更新も自動で行われます。</p>
+        <p>绿色版は、中国語圏のフリーソフト配布で使われてきた俗称で、「インストール不要」という意味しか持ちません。誰が何を足したかを保証する言葉ではないため、中身は配布元ごとにばらばらです。</p>
+      </section>
+
+      <section class="prose">
+        <h2>比較表</h2>
+        <p>実務で違いが出るのは、レジストリ、更新、データの場所、削除方法の 4 点です。</p>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">ポータブル版</th>
+                <th scope="col">インストール版</th>
+                <th scope="col">出所不明の绿色版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>作成元</td>
+                <td>公式配布物から展開して再圧縮</td>
+                <td>ベンダー</td>
+                <td>不明</td>
+              </tr>
+              <tr>
+                <td>レジストリ</td>
+                <td>書き込まない</td>
+                <td>書き込む</td>
+                <td>不明</td>
+              </tr>
+              <tr>
+                <td>システムサービス</td>
+                <td>登録しない</td>
+                <td>登録する</td>
+                <td>不明</td>
+              </tr>
+              <tr>
+                <td>自動更新</td>
+                <td>なし。手動で差し替える</td>
+                <td>あり</td>
+                <td>不明</td>
+              </tr>
+              <tr>
+                <td>データの場所</td>
+                <td>展開先の Data と Cache</td>
+                <td>ユーザーフォルダーの AppData 配下</td>
+                <td>不明</td>
+              </tr>
+              <tr>
+                <td>アンインストール</td>
+                <td>フォルダーを削除</td>
+                <td>設定の「アプリ」から削除</td>
+                <td>フォルダーを削除。残骸は不明</td>
+              </tr>
+              <tr>
+                <td>出所の確認</td>
+                <td>ソースとログを公開</td>
+                <td>ベンダーの署名</td>
+                <td>確認できない</td>
+              </tr>
+              <tr>
+                <td>ホームページ</td>
+                <td>変更しない</td>
+                <td>ベンダーの既定</td>
+                <td>差し替えられていることが多い</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>绿色版で実際に起きること</h2>
+        <p>出所不明の绿色版が危険だと言われる理由は、抽象的な不安ではなく具体的な改変にあります。多いのは次のようなものです。</p>
+        <p>これらは「動かない」形の改変ではなく、「動くが別物」という形で入り込みます。気づきにくいからこそ、入手元とハッシュの確認が効きます。</p>
+        <ul class="prose__list">
+          <li>ホームページと検索エンジンが配布元のサイトに差し替えられている</li>
+          <li>ブックマークにあらかじめ広告リンクが登録されている</li>
+          <li>ツールバーや常駐プログラムが同梱されている</li>
+          <li>更新の仕組みが残ったまま、更新先だけが独自サーバーに向けられている</li>
+          <li>Cookie やログイン情報を外部へ送るコードが足されている</li>
+          <li>ファイル名とアイコンだけ本物と同じで、中身が別のビルド</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>見分けるための 3 つの確認</h2>
+        <p>配布物を受け取ったとき、次の 3 点を確認すれば、危険なものはかなり弾けます。</p>
+        <p>1 つ目は入手元です。ベンダーの公式サイトか、このサイトのようにビルド手順を公開している場所から取得してください。まとめサイトの直リンクや、ファイル共有サービスのリンクは避けます。</p>
+        <p>2 つ目はハッシュです。配布元が SHA256 を公開しているなら、手元の値と照合します。公開していない場合、その配布元は検証の手段を用意していないということです。</p>
+        <p>3 つ目は初回起動時の挙動です。ホームページが想定と違う、見知らぬブックマークがある、見覚えのない拡張機能が入っている。どれか 1 つでも当てはまったら、その配布物は使わないでください。</p>
+      </section>
+
+      <section class="prose">
+        <h2>どれを選ぶか</h2>
+        <p>管理者権限があり、その PC を自分専用で使うなら、インストール版が最も素直です。自動更新の恩恵を受けられ、トラブルのときも情報が多い。</p>
+        <p>管理者権限がない、共用 PC を使う、USB メモリーで持ち歩きたい、複数の環境を分けたい。こうした事情があるならポータブル版が向いています。</p>
+        <p>绿色版は、配布元が信頼できると確認できた場合に限り、ポータブル版と同じものとして扱えます。確認できない場合は選ばないでください。判断がつかないなら、選ばないのが正解です。</p>
+        <p>もう 1 つの判断軸は、そのブラウザーをどれだけ長く使うかです。数日だけ試すなら展開するだけで済むポータブル版が手軽ですが、何年も使うなら更新の手間をどう扱うかを先に決めておく必要があります。更新を自分で管理できる人にとっては、ポータブル版のほうが余計な変更が入らず、状態を把握しやすいという利点があります。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>ポータブル版はレジストリをまったく触りませんか？</summary>
+            <div class="faq__answer"><p>このサイトの配布物は、ビルドの工程でレジストリへの登録を行いません。ただしブラウザーの種類によっては、起動時に Windows の機能を通じて一部の情報が書かれることがあります。完全に何も書かないと保証するものではなく、インストール版のようにシステムへ登録しない、という意味です。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>绿色版とポータブル版は同じものですか？</summary>
+            <div class="faq__answer"><p>同じ意味で使われることもありますが、保証はありません。绿色版は「インストール不要」という意味の俗称で、誰が何を改変したかを示す言葉ではありません。このサイトのポータブル版は、公式配布物から展開して注入と圧縮だけを行い、その手順を公開しています。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>インストール版と併用すると問題が起きますか？</summary>
+            <div class="faq__answer"><p>起きません。データの保存先が別なので、互いに干渉しません。両方を同時に起動することもできます。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__stamp">バージョン情報の更新日 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>ブラウザー</h2>
+            <ul>
+              <li><a href="../../../ja/chrome/">Chrome ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/edge/">Edge ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/helium/">Helium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/brave/">Brave ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/vivaldi/">Vivaldi ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/thorium/">Thorium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/opera/">Opera ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/cse360/">360 极速浏览器 X ポータブル版</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上流とクレジット</h2>
+            <ul class="site-footer__credits">
+              <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>ガイド</h2>
+            <ul>
+              <li><a href="./">比較</a></li>
+              <li><a href="../../../ja/guides/how-to-update/">更新</a></li>
+              <li><a href="../../../ja/guides/verify-sha256/">検証</a></li>
+              <li><a href="../../../ja/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../../ja/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../../ja/guides/changelog/">更新履歴</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

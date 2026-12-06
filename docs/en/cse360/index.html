@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>360 极速浏览器 X Portable Download — No Install, Dual Engine</title>
-    <meta name="description" content="Download 360 极速浏览器 X Portable for Windows x64. Built from the official installer, Chrome++ integrated, profile kept next to the app, with versions tracked through the winget manifest." />
+    <title>360 Extreme Explorer X Portable — No Install, Dual Engine</title>
+    <meta name="description" content="Download 360 Extreme Explorer X Portable for Windows x64. Chromium plus an IE compatibility engine, unzip and run, profile kept in the folder." />
     <meta name="author" content="Piracola" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
@@ -20,17 +20,17 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Chromium Portable Builds" />
-    <meta property="og:title" content="360 极速浏览器 X Portable Download — No Install, Dual Engine" />
-    <meta property="og:description" content="Download 360 极速浏览器 X Portable for Windows x64. Built from the official installer, Chrome++ integrated, profile kept next to the app, with versions tracked through the winget manifest." />
+    <meta property="og:title" content="360 Extreme Explorer X Portable — No Install, Dual Engine" />
+    <meta property="og:description" content="Download 360 Extreme Explorer X Portable for Windows x64. Chromium plus an IE compatibility engine, unzip and run, profile kept in the folder." />
     <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/en/cse360/" />
     <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="360 极速浏览器 X Portable Download — No Install, Dual Engine" />
-    <meta name="twitter:description" content="Download 360 极速浏览器 X Portable for Windows x64. Built from the official installer, Chrome++ integrated, profile kept next to the app, with versions tracked through the winget manifest." />
+    <meta name="twitter:title" content="360 Extreme Explorer X Portable — No Install, Dual Engine" />
+    <meta name="twitter:description" content="Download 360 Extreme Explorer X Portable for Windows x64. Chromium plus an IE compatibility engine, unzip and run, profile kept in the folder." />
     <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
-    <link rel="stylesheet" href="../../styles.css?v=bba7541a" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
     <script>
       (function () {
         try {
@@ -49,8 +49,8 @@
             "@type": "WebPage",
             "@id": "https://piracola.github.io/ChromiumPortable/en/cse360/#webpage",
             "url": "https://piracola.github.io/ChromiumPortable/en/cse360/",
-            "name": "360 极速浏览器 X Portable Download — No Install, Dual Engine",
-            "description": "Download 360 极速浏览器 X Portable for Windows x64. Built from the official installer, Chrome++ integrated, profile kept next to the app, with versions tracked through the winget manifest.",
+            "name": "360 Extreme Explorer X Portable — No Install, Dual Engine",
+            "description": "Download 360 Extreme Explorer X Portable for Windows x64. Chromium plus an IE compatibility engine, unzip and run, profile kept in the folder.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://piracola.github.io/ChromiumPortable/#website"
@@ -68,7 +68,7 @@
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "360 极速浏览器 X Portable",
+                "name": "360 Extreme Explorer X Portable",
                 "item": "https://piracola.github.io/ChromiumPortable/en/cse360/"
               }
             ]
@@ -80,7 +80,7 @@
             "operatingSystem": "Windows 10, Windows 11",
             "processorRequirements": "x64",
             "url": "https://piracola.github.io/ChromiumPortable/en/cse360/",
-            "downloadUrl": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-11-29.7z",
+            "downloadUrl": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-04.7z",
             "softwareHelp": "https://piracola.github.io/ChromiumPortable/en/cse360/",
             "isAccessibleForFree": true,
             "offers": {
@@ -95,7 +95,53 @@
             "license": "https://opensource.org/licenses/MIT",
             "softwareVersion": "23.1.1312.64",
             "datePublished": "2026-11-29",
-            "fileSize": "146918930"
+            "fileSize": "146918940"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/cse360/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I switch a site to IE compatibility mode?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the browser’s own compatibility toggle for that page rather than trying to force the whole browser into the older engine. The mode is per-site by design, so pages that work fine in Chromium keep rendering in Chromium. What the toggle cannot fix is a failure caused by certificates, network policy or authentication — only rendering failures are addressed by switching engines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is the version here older than the one on 360’s own site?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because version tracking goes through the winget manifest 360.360Chrome.X, which depends on community updates after an official release. If nobody submits the update, the version does not move; the usual lag is days to weeks after an official release. To get a newer build sooner, download the official installer and package it locally with the builder."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there an ARM64 build of 360 Extreme Explorer X?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. This product line publishes x64 only. On a Windows on Arm machine the x64 archive runs through emulation, which is workable for a legacy intranet site but is not a native build. No other browser on this site provides IE compatibility, so there is no native-Arm alternative here for that specific need."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the portable build remove the promotional content and bundled services?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Packaging unpacks, injects the portability layer, removes the updater executables and compresses — it does not modify the interface or strip bundled services. The start page and promotional surfaces are exactly what the vendor ships. What you can adjust is the ordinary settings the browser exposes, and those choices are stored in Data so they travel with the folder."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I verify the download against 360’s own checksum?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No, because 360 does not publish one next to its installer. The only published hash is the SHA256 of the archive produced here, which confirms the file arrived intact and matches what the build produced. The public build log records what was downloaded and when. Vivaldi is the other product line here without an upstream digest."
+                }
+              }
+            ]
           }
         ]
       }
@@ -146,13 +192,13 @@
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../../en/">Home</a>
         <span aria-hidden="true">/</span>
-        <span>360 极速浏览器 X Portable</span>
+        <span>360 Extreme Explorer X Portable</span>
       </nav>
 
       <section class="hero hero--page">
         <div class="hero__top">
           <div class="hero__copy">
-            <h1>360 极速浏览器 X Portable</h1>
+            <h1>360 Extreme Explorer X Portable</h1>
             <p class="hero__lede">360 极速浏览器 X without an installer. For cases where IE compatibility mode is needed to reach old intranet systems.</p>
             <p class="hero__note">Version and installer come from the winget manifest 360.360Chrome.X; after an official release the manifest has to catch up.</p>
           </div>
@@ -198,7 +244,7 @@
                       <td data-label="Size" class="dl-table__mono">140 MB</td>
                       <td data-label="Updated" class="dl-table__mono">2026-11-29</td>
                       <td class="dl-table__action">
-                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-11-29.7z" target="_blank" rel="noopener">Download .7z</a>
+                        <a class="btn btn--primary btn--sm" href="https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-04.7z" target="_blank" rel="noopener">Download .7z</a>
                         <a class="btn btn--quiet btn--sm" href="https://github.com/Piracola/CSE360_Portable/actions/workflows/build.yml" target="_blank" rel="noopener">Build log</a>
                       </td>
                     </tr>
@@ -211,24 +257,191 @@
 
       <section class="prose">
         <h2>Where it fits</h2>
-        <p>360 极速浏览器 X is a dual-engine browser: most pages render with Chromium, and old systems that only know IE get compatibility mode and the IE engine. Plenty of banks, government portals, and internal corporate systems still sit there, which is the main reason to use it.</p>
-        <p>The trade-off is more promo slots, a navigation page, and bundled services than a plain Chromium fork, and its privacy story is not as clean as Brave or Helium. This project only makes it portable — the interface and behavior are left alone.</p>
+        <p>360 极速浏览器 X is a dual-engine browser: most pages render with Chromium, and old systems that only know Internet Explorer get compatibility mode and the IE engine behind it. Plenty of banks, government portals and internal corporate systems still sit on that older stack, and that is the main reason to use this browser at all.</p>
+        <p>The trade-off is a busier interface than a plain Chromium fork: more promotional slots, a navigation start page, and bundled services. Its privacy story is not as clean as Brave or Helium. This project only makes it portable — the interface, the bundled services and the default configuration are left exactly as the vendor ships them, and none of that is altered by packaging.</p>
+      </section>
+
+      <section class="prose">
+        <h2>System requirements and support scope</h2>
+        <p>x64 only. There is no ARM64 archive for this browser, and no 32-bit one. On a Windows on Arm machine the x64 build runs through emulation, which is the only option here; if you need a native Arm build with IE compatibility, this product line does not provide it.</p>
+        <p>Windows 10 and Windows 11 are the target. Older Windows versions are not covered, in line with the Chromium base underneath.</p>
+        <p>One channel: Stable, under a single Release for this browser. Version tracking for 360 works differently from every other product line here, and the difference is worth understanding before you download — see the section below.</p>
+      </section>
+
+      <section class="prose">
+        <h2>360 Extreme Explorer X Portable, installed, or an untrusted green build</h2>
+        <p>This browser is distributed through channels that make repacks common, so the line between a checked build and an unknown one deserves to be drawn explicitly.</p>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Portable build</th>
+                <th scope="col">Installed</th>
+                <th scope="col">Untrusted green build</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Where it comes from</td>
+                <td>The official installer, located through the winget manifest</td>
+                <td>The official installer</td>
+                <td>Unknown repack, widely circulated</td>
+              </tr>
+              <tr>
+                <td>What it writes</td>
+                <td>Nothing outside its own folder</td>
+                <td>Program files, registry, services, user profile</td>
+                <td>Unknown; bundled extras are common</td>
+              </tr>
+              <tr>
+                <td>Where your data is</td>
+                <td>Data and Cache in the extraction root</td>
+                <td>Your Windows user profile</td>
+                <td>Usually the folder, sometimes the system profile too</td>
+              </tr>
+              <tr>
+                <td>Updates</td>
+                <td>Replace the folder; upstream checked daily</td>
+                <td>The vendor’s own updater</td>
+                <td>Nothing predictable</td>
+              </tr>
+              <tr>
+                <td>How you uninstall</td>
+                <td>Delete the folder</td>
+                <td>Uninstaller plus leftover profile and services</td>
+                <td>Delete the folder, with no idea what was added</td>
+              </tr>
+              <tr>
+                <td>What you can verify</td>
+                <td>Published SHA256 and the public build log</td>
+                <td>Vendor signature, where present</td>
+                <td>Usually nothing</td>
+              </tr>
+              <tr>
+                <td>Antivirus view</td>
+                <td>May flag the DLL injection</td>
+                <td>Varies</td>
+                <td>Unknown by construction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="prose">
         <h2>How versions are tracked</h2>
-        <p>360 has no public version endpoint, so this product line takes its version number and download URL from the winget manifest (360.360Chrome.X). If nobody in the community sends a PR it doesn’t move; lag is normal, and the longest gap seen so far was over two months.</p>
-        <p>If you need the newest version, download the official installer into a local folder and package it yourself with the builder core’s command line.</p>
+        <p>360 has no public version endpoint that can be queried for the current release, so this product line takes its version number and download URL from the winget manifest 360.360Chrome.X. That has a direct consequence: when nobody in the community sends an update to the manifest, the version here does not move. Lag is normal: the usual gap is days to weeks after an official release.</p>
+        <p>If you need the newest version sooner than that, the supported route is to download the official installer yourself into a local folder and package it with the builder core’s command line. The same engine that produces these archives can build one from a local installer, so nothing about the pipeline is reserved for the maintainers.</p>
+        <p>Because 360 publishes no upstream checksum alongside its installer, this build can only publish the SHA256 of the archive it produced. That covers the download and the build, but not the original package against a vendor-published value. Vivaldi and 360 are the two product lines here in that position.</p>
       </section>
 
       <section class="prose">
-        <h2>How to use</h2>
-        <p>To update, quit the browser, back up the Data folder, replace the program folder with the new build, then put Data back where it was.</p>
+        <h2>The IE compatibility mode, honestly described</h2>
+        <p>The reason to pick this browser is the fallback engine, so it is worth being clear about what it does and does not solve. Compatibility mode renders a page with the older engine, which is what makes a site built for Internet Explorer usable. It is not a general-purpose second browser: it is a per-site switch, and the sites that need it are usually the ones that were never updated.</p>
+        <p>Where it helps: an intranet application that refuses to load, a banking portal that shows a blank frame, a government form that submits nowhere. Where it does not: anything that fails because of a certificate, a network policy or an authentication scheme rather than rendering. Those failures look identical from the outside and are not fixed by switching engines.</p>
+        <p>Because the fallback engine is part of the vendor’s package and not something this project adds, its behaviour is upstream’s. Packaging does not change which sites are treated as compatible, and it does not enable or disable the mode.</p>
+      </section>
+
+      <section class="prose">
+        <h2>What it is good at, and who it suits</h2>
+        <p>The honest summary is that this browser is a tool for a specific job. Most people should choose Chrome, Edge, Brave or Helium from this site. You should choose this one when a site you are required to use only works in Internet Explorer, and you do not want to install a browser to reach it.</p>
+        <ul class="prose__list">
+          <li>A work PC where an internal system still requires IE, and installing software is not permitted</li>
+          <li>A technician who needs an IE-capable browser on a stick for client machines</li>
+          <li>Accessing a banking or government portal that fails in a modern engine</li>
+          <li>A second, disposable browser for one legacy site, kept apart from your daily profile</li>
+          <li>Testing how a site behaves in compatibility mode without changing a system-wide setting</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>Who it does not suit</h2>
+        <p>If you do not need IE compatibility, there is no reason to accept the busier interface, the bundled services and the slower version tracking. Every other browser on this site is a better default, and they are packaged by the same pipeline with the same folder layout.</p>
+        <p>If privacy is your priority, look elsewhere in the catalogue: Brave for default blocking, Helium for a Chromium base with ads and telemetry removed. This build makes the browser portable; it does not change what the browser reports or which services it talks to.</p>
+      </section>
+
+      <section class="prose">
+        <h2>How to use it</h2>
         <ol class="prose__steps">
-          <li>Extract anywhere.</li>
-          <li>Double-click 开始.bat to create the shortcut, or run the main executable inside the 360ChromeX folder.</li>
-          <li>On first launch, Data and Cache appear next to the program folder.</li>
+          <li>Extract the archive to a writable location: your user folder, D:\PortableApps\, or a USB drive. Avoid Program Files.</li>
+          <li>Double-click 开始.bat in the extraction root to create the shortcut, or run the main executable inside the 360ChromeX folder.</li>
+          <li>On first launch, Data and Cache appear in the extraction root, next to the program folder.</li>
+          <li>Open the version page inside the browser and confirm the profile path points inside your extraction folder.</li>
+          <li>When you hit a site that needs the older engine, switch that site to compatibility mode rather than switching the whole browser.</li>
         </ol>
+      </section>
+
+      <section class="prose">
+        <h2>How to update and migrate your data</h2>
+        <p>No updater is present: the vendor’s update executables that ship inside the package are removed during the build, because they run as separate processes, ignore the portable configuration, and would rebuild the program directory and pull your data back into the system profile. Keeping current means replacing the folder. Given how versions are tracked here, check the Release page rather than assuming an update is available.</p>
+        <ol class="prose__steps">
+          <li>Quit the browser completely and confirm no process from the program folder is still running.</li>
+          <li>Back up the Data folder in the extraction root.</li>
+          <li>Delete the old program folder, or rename it to keep a rollback.</li>
+          <li>Extract the new archive into the same extraction root.</li>
+          <li>Restore Data beside the program folder and launch.</li>
+          <li>Remove the backup once the new version starts cleanly and any compatibility-mode sites still work.</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>Working with a legacy site, step by step</h2>
+        <p>The situation this browser exists for is specific enough to describe concretely. A site you are required to use refuses to work in a modern browser: a form that will not submit, a frame that stays blank, a login that loops. The first thing to establish is whether the failure is about rendering or about something else.</p>
+        <p>If the page renders wrongly, compatibility mode is the right tool. If the page renders but cannot authenticate, or shows a certificate warning, switching engines will not help and the problem belongs to the site’s operator or to your network. Telling those two cases apart saves a lot of time, because only one of them is solvable from the browser.</p>
+        <p>Keep the legacy site in its own profile if you can. A browser used for one intranet system does not need to hold your everyday browsing, and a separate extraction root means the two never share cookies. If that is overkill, at least keep the compatibility switch per-site so ordinary browsing stays on the modern engine.</p>
+        <p>If a site works in compatibility mode here but not in the browser you were using, that is useful information: the engine was the variable, not the site. Reporting that to the operator is usually more useful than working around it permanently.</p>
+        <p>Worth adding: nothing in this build changes how the compatibility engine chooses to render. If a site behaves differently here than on another machine with the same browser, the difference is the site version, not the packaging.</p>
+        <ul class="prose__list">
+          <li>Establish first whether the failure is rendering or authentication</li>
+          <li>Compatibility mode addresses rendering only</li>
+          <li>Certificate and network failures are not fixed by switching engines</li>
+          <li>Keep legacy-site use in a separate profile where possible</li>
+          <li>Leave the compatibility switch per-site so normal browsing stays modern</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>Known limitations and caveats</h2>
+        <p>Version lag is the limitation specific to this product line. Because tracking depends on a community-maintained manifest, a new official release can take weeks or months to appear here. That is not a build problem, and the workaround — packaging the official installer locally — is available to anyone.</p>
+        <p>No upstream checksum is the second one: only the archive produced here has a published SHA256, so verification covers the transfer and the build rather than the original download.</p>
+        <p>The rest is the same as any portable build: no self-update, no default-browser registration, possible antivirus objections to the injection, and no encryption on the folder. On a shared or public machine, remember that this browser also brings its own start page and bundled services along; if those are a problem, none of it can be removed by the packaging.</p>
+        <ul class="prose__list">
+          <li>Version tracking depends on the winget manifest, so releases can lag by months</li>
+          <li>No upstream hash to compare against — only the archive digest is published</li>
+          <li>x64 only; no ARM64 archive for this product line</li>
+          <li>No self-update; the folder is replaced by hand</li>
+          <li>Interface, start page and bundled services are upstream’s and unchanged</li>
+          <li>Antivirus and SmartScreen may flag the portability layer</li>
+        </ul>
+      </section>
+
+      <section class="section" id="page-faq">
+        <div class="section__head">
+          <h2>FAQ for this page</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>How do I switch a site to IE compatibility mode?</summary>
+            <div class="faq__answer"><p>Use the browser’s own compatibility toggle for that page rather than trying to force the whole browser into the older engine. The mode is per-site by design, so pages that work fine in Chromium keep rendering in Chromium. What the toggle cannot fix is a failure caused by certificates, network policy or authentication — only rendering failures are addressed by switching engines.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Why is the version here older than the one on 360’s own site?</summary>
+            <div class="faq__answer"><p>Because version tracking goes through the winget manifest 360.360Chrome.X, which depends on community updates after an official release. If nobody submits the update, the version does not move; the usual lag is days to weeks after an official release. To get a newer build sooner, download the official installer and package it locally with the builder.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Is there an ARM64 build of 360 Extreme Explorer X?</summary>
+            <div class="faq__answer"><p>No. This product line publishes x64 only. On a Windows on Arm machine the x64 archive runs through emulation, which is workable for a legacy intranet site but is not a native build. No other browser on this site provides IE compatibility, so there is no native-Arm alternative here for that specific need.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Does the portable build remove the promotional content and bundled services?</summary>
+            <div class="faq__answer"><p>No. Packaging unpacks, injects the portability layer, removes the updater executables and compresses — it does not modify the interface or strip bundled services. The start page and promotional surfaces are exactly what the vendor ships. What you can adjust is the ordinary settings the browser exposes, and those choices are stored in Data so they travel with the folder.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can I verify the download against 360’s own checksum?</summary>
+            <div class="faq__answer"><p>No, because 360 does not publish one next to its installer. The only published hash is the SHA256 of the archive produced here, which confirms the file arrived intact and matches what the build produced. The public build log records what was downloaded and when. Vivaldi is the other product line here without an upstream digest.</p></div>
+          </details>
+        </div>
       </section>
 
       <section class="section" id="verify">
@@ -303,21 +516,21 @@
       <div class="site-footer__inner">
         <div class="site-footer__about">
           <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
-          <p class="site-footer__stamp">Version data updated 2026-11-29</p>
+          <p class="site-footer__stamp">Version data updated 2026-12-05</p>
           <p class="footer__note">Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.</p>
         </div>
         <div class="site-footer__cols">
           <div>
             <h2>Browsers</h2>
             <ul>
-              <li><a href="../../en/chrome/">Chrome Portable</a></li>
-              <li><a href="../../en/edge/">Edge Portable</a></li>
-              <li><a href="../../en/helium/">Helium Portable</a></li>
-              <li><a href="../../en/brave/">Brave Portable</a></li>
-              <li><a href="../../en/vivaldi/">Vivaldi Portable</a></li>
-              <li><a href="../../en/thorium/">Thorium Portable</a></li>
-              <li><a href="../../en/opera/">Opera Portable</a></li>
-              <li><a href="./">360 极速浏览器 X Portable</a></li>
+              <li><a href="../../en/chrome/">Chrome Portable Download</a></li>
+              <li><a href="../../en/edge/">Edge Portable Download</a></li>
+              <li><a href="../../en/helium/">Helium Portable Download</a></li>
+              <li><a href="../../en/brave/">Brave Portable Download</a></li>
+              <li><a href="../../en/vivaldi/">Vivaldi Portable Download</a></li>
+              <li><a href="../../en/thorium/">Thorium Portable Download</a></li>
+              <li><a href="../../en/opera/">Opera Portable Download</a></li>
+              <li><a href="./">360 Extreme Explorer X Portable</a></li>
             </ul>
           </div>
           <div>
@@ -326,6 +539,17 @@
               <li><span>Portability layer</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
               <li><span>Helium upstream</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
               <li><span>Builder core</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Guides</h2>
+            <ul>
+              <li><a href="../../en/guides/portable-vs-installed/">Compare</a></li>
+              <li><a href="../../en/guides/how-to-update/">Updating</a></li>
+              <li><a href="../../en/guides/verify-sha256/">Verify</a></li>
+              <li><a href="../../en/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../en/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../en/guides/changelog/">Changelog</a></li>
             </ul>
           </div>
         </div>

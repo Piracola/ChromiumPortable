@@ -12,7 +12,8 @@
 
 ```
 docs/
-├── data/site.json        # 单一数据源：技术字段 + i18n 文案（zh-CN / en / ja）
+├── data/site.json        # 技术字段：站点元信息、仓库、构建目标、页面清单
+├── data/i18n/*.json      # 文案，按语言拆开（zh-CN / en / ja），三语可各自独立修改
 ├── data/releases.json    # 由脚本抓取的各仓库最新 Release（版本 / 体积 / 日期 / SHA256）
 ├── tools/generate.py     # 渲染器：产出下面所有 HTML 与 sitemap.xml
 ├── tools/make_og.py      # 生成 assets/og.png 社交预览图（本地手动跑）
@@ -26,9 +27,10 @@ docs/
 
 中文在站点根路径，英文在 `/en/`，日语在 `/ja/`。语言切换按钮在页头，切换时保持当前页面。
 `hreflang` 在页面 head 与 sitemap 中都有声明。新增语言：在 `meta.locales` 加一项，
-并在 `i18n.<code>` 补全与现有语言同构的文案块，再跑生成器即可。
+再新建 `data/i18n/<code>.json`，写一份与现有语言同构的文案块，然后跑生成器即可。
 
-**`index.html` 和八个落地页都是生成产物。**改内容请改 `data/site.json`，然后重新生成：
+**`index.html`、八个落地页和 `guides/` 下的指南页都是生成产物。**改文案请改
+`data/i18n/<code>.json`，改仓库或构建目标请改 `data/site.json`，然后重新生成：
 
 ```powershell
 cd docs
@@ -58,7 +60,7 @@ python tools/generate.py --fetch-releases
    `(?P<version>...)` 分组，且不能和已有目标交叉命中）。
 2. 把图标放进 `assets/`（SVG 或 PNG，方形，至少 32×32；用厂商官方 Logo，来源记到下面的图标来源）。
 3. 首页按 `pages` 分组渲染，每组的行数自适应；新增构建目标只要挂到已有 `pageSlug` 上，不挤也不换版式。
-4. 四份 `i18n.<code>` 都要补齐同一批键，少一个键生成器直接抛 `KeyError`。
+4. 三份 `data/i18n/<code>.json` 都要补齐同一批键，少一个键生成器直接抛 `KeyError`。
 5. `python tools/generate.py --fetch-releases` 重新生成，落地页、结构化数据、导航和 sitemap 会自动跟上。
 
 ## 一次性的收录工作（需要人工操作）

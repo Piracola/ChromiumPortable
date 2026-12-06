@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>下载后怎么校验 SHA256 - certutil 与 PowerShell</title>
+    <meta name="description" content="下载完压缩包先别急着解压。这篇讲 SHA256 校验在防什么、怎么用 certutil 和 PowerShell 各算一遍、怎么和 Release 里的值比对。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/guides/verify-sha256/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/verify-sha256/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/verify-sha256/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/verify-sha256/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/verify-sha256/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Chromium 便携版构建" />
+    <meta property="og:title" content="下载后怎么校验 SHA256 - certutil 与 PowerShell" />
+    <meta property="og:description" content="下载完压缩包先别急着解压。这篇讲 SHA256 校验在防什么、怎么用 certutil 和 PowerShell 各算一遍、怎么和 Release 里的值比对。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/guides/verify-sha256/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="下载后怎么校验 SHA256 - certutil 与 PowerShell" />
+    <meta name="twitter:description" content="下载完压缩包先别急着解压。这篇讲 SHA256 校验在防什么、怎么用 certutil 和 PowerShell 各算一遍、怎么和 Release 里的值比对。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/verify-sha256/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/guides/verify-sha256/",
+            "name": "下载后怎么校验 SHA256 - certutil 与 PowerShell",
+            "description": "下载完压缩包先别急着解压。这篇讲 SHA256 校验在防什么、怎么用 certutil 和 PowerShell 各算一遍、怎么和 Release 里的值比对。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "指南",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "下载后怎么校验 SHA256",
+                "item": "https://piracola.github.io/ChromiumPortable/guides/verify-sha256/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/verify-sha256/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "哈希一致就说明文件安全吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不等于。哈希只证明文件和你比对的那份完全一致，防的是传输途中被改和下载不完整。如果源头本身有问题，哈希照样对得上。安全判断要看来源是否公开、构建是否可复核，以及你是否信任这个项目。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "certutil 和 Get-FileHash 结果不一样？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不可能，同一份文件的 SHA256 是唯一的。如果看到不同，通常是复制时漏了字符、比对的文件不是同一个（比如 x64 和 ARM64 的文件名很像），或者其中一次算的是别的文件。重新算一次并核对完整路径。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mac 或 Linux 上怎么校验？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "macOS 用 shasum -a 256 文件名，Linux 用 sha256sum 文件名。结果为 64 位十六进制字符串，和 Release 里的值比对即可，方法完全一样。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../">
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium 便携版</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">浏览器</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../chrome/"><img class="menu__icon" src="../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../edge/"><img class="menu__icon" src="../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../helium/"><img class="menu__icon" src="../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../brave/"><img class="menu__icon" src="../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../vivaldi/"><img class="menu__icon" src="../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../thorium/"><img class="menu__icon" src="../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../opera/"><img class="menu__icon" src="../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../cse360/"><img class="menu__icon" src="../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../en/guides/verify-sha256/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../ja/guides/verify-sha256/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>指南</span>
+        <span aria-hidden="true">/</span>
+        <span>下载后怎么校验 SHA256</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>下载后怎么校验 SHA256</h1>
+            <p class="hero__lede">校验不能证明文件安全，但能证明你拿到的文件就是作者发布的那一份。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>校验是在防什么</h2>
+        <p>SHA256 是一种哈希算法：给它一份文件，它算出一串固定长度的十六进制字符。文件内容哪怕只改一个字节，结果就完全不同。所以只要拿到官方公布的哈希值，自己算一遍比对，就能确认「我手上这份文件」和「作者发布的那份」字节完全一致。</p>
+        <p>它能防住的是传输途中的篡改和下载不完整：网盘被替换、镜像站被人动了手脚、下载中断导致文件残缺，这些都会让哈希对不上。</p>
+        <p>它防不住的是源头本身有问题。如果作者发布的就是恶意文件，哈希完全对得上也没用。所以校验解决的是「完整性」，不是「可信性」——可信性要看来源是否公开、构建过程是否可复核、以及你信不信这个项目。</p>
+        <p>把这两件事分清很重要。校验是一个成本很低、收益明确的动作，值得每次都做；但它不能替代对来源的判断。</p>
+      </section>
+
+      <section class="prose">
+        <h2>先找到官方公布的哈希值</h2>
+        <p>哈希值不在压缩包里，得从别处拿——这一点很关键。如果哈希和文件放在同一个地方下载，那篡改者可以两个一起改，校验就失去意义。</p>
+        <p>在本站对应的产品仓库里，每个 Release 的正文都会列出该次构建产出的压缩包名称、大小和 SHA256。找到你要下的那一个包名，复制对应的那串 64 位十六进制字符。</p>
+        <p>有的项目还会额外提供一个 .sha256 文件，内容和正文里的一行一致，格式是「哈希 + 空格 + 文件名」。两种用法等价。</p>
+      </section>
+
+      <section class="prose">
+        <h2>做法一：certutil（系统自带，最省事）</h2>
+        <p>certutil 是 Windows 自带的证书工具，顺便能算文件哈希，不需要安装任何东西。打开 PowerShell 或命令提示符，进到压缩包所在目录，执行一行命令即可。</p>
+        <p>把文件名换成你实际下载的那个。输出里会有一行是哈希值，把它和 Release 正文里的值逐字符比对。注意 certutil 输出的哈希可能带有空格分段，比对时忽略空格。</p>
+        <p>如果两者一致，说明文件完整且未被改动；不一致就不要解压，删掉重新下载。反复不一致就要怀疑下载渠道。</p>
+        <ol class="prose__steps">
+          <li>在文件资源管理器里进入压缩包所在目录，在地址栏输入 powershell 回车，直接在当前目录打开命令行。</li>
+          <li>执行：certutil -hashfile .\你的文件名.7z SHA256</li>
+          <li>复制输出里那行十六进制字符串（去掉空格）。</li>
+          <li>打开对应的 Release 页面，找到同一文件名的 SHA256，逐字符比对。</li>
+          <li>一致就继续解压；不一致就删掉重下，别抱侥幸心理。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>做法二：PowerShell（可以批量、可以比对）</h2>
+        <p>PowerShell 的 Get-FileHash 更灵活：输出是纯哈希，方便复制；可以直接和期望值比较；也能一次算多个文件。</p>
+        <p>单文件用第一行命令即可。想让它自动比对，把期望值填进第二个命令，输出 True 就表示一致。这个写法适合写进脚本，或者一次校验下载目录里的所有包。</p>
+        <p>批量校验的思路是先列出目录里的压缩包，逐个算哈希并打印文件名，然后对着 Release 表格逐个核。文件多的时候比手工一个个敲命令快得多。</p>
+        <ol class="prose__steps">
+          <li>在压缩包目录打开 PowerShell。</li>
+          <li>单文件：Get-FileHash .\你的文件名.7z -Algorithm SHA256</li>
+          <li>自动比对：(Get-FileHash .\你的文件名.7z -Algorithm SHA256).Hash -eq &quot;把Release里的哈希粘到这里&quot;</li>
+          <li>输出 True 表示一致，False 表示不一致。</li>
+          <li>批量：Get-ChildItem *.7z | Get-FileHash -Algorithm SHA256 | Format-Table Hash, Path</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>哈希对不上怎么办</h2>
+        <p>先排除低级原因。最常见的是下载不完整——网络中断、浏览器提前结束、磁盘空间不足都会造成文件残缺，这种必然对不上。删掉重下一次通常就好了。</p>
+        <p>其次确认你比对的确实是同一个文件。同名不同版本的包很常见，尤其是同一浏览器有 x64 和 ARM64 两个架构时，文件名很像，哈希完全不同。核对文件名里的架构和版本号。</p>
+        <p>如果重下之后仍然对不上，那就要认真对待了：换一个网络环境重试，或者从项目仓库的 Release 页面直接下载，不要用第三方网盘或转载链接。仍然对不上就不要使用这个文件。</p>
+        <p>还有一个小坑：某些下载工具会在文件末尾追加元数据，或者对文件做「优化」，这会改变哈希。用浏览器直接下载通常不会有这个问题。</p>
+      </section>
+
+      <section class="prose">
+        <h2>为什么有些包没有上游哈希</h2>
+        <p>这里要区分两种哈希：产物的哈希和上游安装包的哈希。</p>
+        <p>产物哈希是构建完成后对最终压缩包算的，每个包都有，用来让你确认下载的文件没被改动。这一层所有产品线都具备。</p>
+        <p>上游安装包的哈希是构建时用来核对「下载到的官方安装包是否完整」的。这一层取决于上游是否公布校验值：有的上游提供（比如通过更新接口自带的校验、或者发布页上的摘要文件），有的不提供。不提供的那些，构建时无法比对，只能在发布时公布产物哈希。</p>
+        <p>这不是构建的问题，是上游的信息公开程度决定的。选型时如果你很在意这一层，可以优先选有上游校验的产品线。</p>
+      </section>
+
+      <section class="prose">
+        <h2>校验之后还可以做什么</h2>
+        <p>哈希只能证明文件一致，不能证明构建过程干净。想更进一步，可以看构建日志：项目在 GitHub Actions 上跑构建，每次的日志都保留，能看到它从哪个地址下载了安装包、有没有通过校验、执行了哪些步骤、产出了哪个文件。</p>
+        <p>再进一步就是读源码。构建核心是开源的，注入逻辑、更新器删除、验证流程都能看到。这一步对多数人没必要，但它存在的意义是：当你想核对的时候，有东西可以核对。</p>
+        <p>还有一个实用动作：把校验过的包留一份在本地。以后需要重装或换机器时，不用重新下载，也不用重新校验。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>哈希一致就说明文件安全吗？</summary>
+            <div class="faq__answer"><p>不等于。哈希只证明文件和你比对的那份完全一致，防的是传输途中被改和下载不完整。如果源头本身有问题，哈希照样对得上。安全判断要看来源是否公开、构建是否可复核，以及你是否信任这个项目。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>certutil 和 Get-FileHash 结果不一样？</summary>
+            <div class="faq__answer"><p>不可能，同一份文件的 SHA256 是唯一的。如果看到不同，通常是复制时漏了字符、比对的文件不是同一个（比如 x64 和 ARM64 的文件名很像），或者其中一次算的是别的文件。重新算一次并核对完整路径。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Mac 或 Linux 上怎么校验？</summary>
+            <div class="faq__answer"><p>macOS 用 shasum -a 256 文件名，Linux 用 sha256sum 文件名。结果为 64 位十六进制字符串，和 Release 里的值比对即可，方法完全一样。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
+          <p class="site-footer__stamp">版本数据更新于 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>浏览器</h2>
+            <ul>
+              <li><a href="../../chrome/">Chrome 便携版下载</a></li>
+              <li><a href="../../edge/">Edge 便携版下载</a></li>
+              <li><a href="../../helium/">Helium 便携版下载</a></li>
+              <li><a href="../../brave/">Brave 便携版下载</a></li>
+              <li><a href="../../vivaldi/">Vivaldi 便携版下载</a></li>
+              <li><a href="../../thorium/">Thorium 便携版下载</a></li>
+              <li><a href="../../opera/">Opera 便携版下载</a></li>
+              <li><a href="../../cse360/">360 极速浏览器 X 便携版下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上游与致谢</h2>
+            <ul class="site-footer__credits">
+              <li><span>便携化组件</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>构建核心</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>指南</h2>
+            <ul>
+              <li><a href="../../guides/portable-vs-installed/">版本对比</a></li>
+              <li><a href="../../guides/how-to-update/">更新迁移</a></li>
+              <li><a href="./">校验哈希</a></li>
+              <li><a href="../../guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../guides/chrome-plus-features/">增强功能</a></li>
+              <li><a href="../../guides/changelog/">更新日志</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

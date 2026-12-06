@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>便携版、安装版、绿色版区别 - 怎么选才安全</title>
+    <meta name="description" content="讲清便携版、安装版与网上所谓绿色版的真实差别：数据存在哪、注册表写不写、能不能自动更新、来路不明的包有什么风险，以及按用途怎么选。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/portable-vs-installed/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Chromium 便携版构建" />
+    <meta property="og:title" content="便携版、安装版、绿色版区别 - 怎么选才安全" />
+    <meta property="og:description" content="讲清便携版、安装版与网上所谓绿色版的真实差别：数据存在哪、注册表写不写、能不能自动更新、来路不明的包有什么风险，以及按用途怎么选。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="便携版、安装版、绿色版区别 - 怎么选才安全" />
+    <meta name="twitter:description" content="讲清便携版、安装版与网上所谓绿色版的真实差别：数据存在哪、注册表写不写、能不能自动更新、来路不明的包有什么风险，以及按用途怎么选。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/",
+            "name": "便携版、安装版、绿色版区别 - 怎么选才安全",
+            "description": "讲清便携版、安装版与网上所谓绿色版的真实差别：数据存在哪、注册表写不写、能不能自动更新、来路不明的包有什么风险，以及按用途怎么选。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "指南",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "便携版、安装版、绿色版，到底差在哪",
+                "item": "https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/portable-vs-installed/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "便携版会拖慢浏览器吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。便携化只是在启动阶段多加载一个模块，把数据目录指到指定位置，不参与页面渲染。感知到的差异主要来自存储介质——放在低速 U 盘上会明显变慢，放在本地硬盘上没区别。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "为什么便携版不能自动更新？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "自动更新需要后台服务持续运行并改写程序文件，这和「程序目录在运行期保持只读」直接冲突。一旦更新程序跑起来覆盖了注入层，便携化就失效，数据会静默回到系统目录。所以便携版选择放弃自动更新，换取便携性可靠。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "便携版和虚拟化沙箱是一回事吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不是。便携版只改变文件的存放位置，不提供任何隔离或对抗取证的能力，进程权限和安装版一样。需要隔离环境得用虚拟机或系统级沙箱。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../">
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium 便携版</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">浏览器</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../chrome/"><img class="menu__icon" src="../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../edge/"><img class="menu__icon" src="../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../helium/"><img class="menu__icon" src="../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../brave/"><img class="menu__icon" src="../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../vivaldi/"><img class="menu__icon" src="../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../thorium/"><img class="menu__icon" src="../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../opera/"><img class="menu__icon" src="../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../cse360/"><img class="menu__icon" src="../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../en/guides/portable-vs-installed/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../ja/guides/portable-vs-installed/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>指南</span>
+        <span aria-hidden="true">/</span>
+        <span>便携版、安装版、绿色版，到底差在哪</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>便携版、安装版、绿色版，到底差在哪</h1>
+            <p class="hero__lede">这三个词在网上常被当成同义词，实际差别很大。搞清区别，才能判断一个包值不值得信任。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>先把三个词说清楚</h2>
+        <p>安装版是最常见的形态。你运行一个安装程序，它把文件放到系统目录，往注册表写一批键值，注册后台更新服务和计划任务，用户数据放在系统盘的用户目录下。卸载要走卸载程序，通常还会留下一些残留。它的好处是省心：装完就能用，更新自动来，和其他软件的集成（默认浏览器、文件关联、系统通知）都能正常工作。</p>
+        <p>便携版指的是不需要安装、解压就能运行，并且把程序文件、用户数据、缓存全部放在你指定的文件夹里。它不写注册表、不注册服务，删掉文件夹就等于卸载。它跑的还是同一个内核，网页渲染和扩展兼容性没有区别，牺牲的是自动更新和一部分系统集成能力。</p>
+        <p>绿色版是个更模糊的说法。它原本指的是「不需要安装、解压就能用」的软件，但在实际流传中，这个词已经变成了「别人改过的免安装版本」的代称。它可能什么都没改，也可能被改了主页、搜索引擎、预装了推广扩展、塞了挖矿程序。问题不在于绿色版这个形态不好，而在于你无法确认它被改了什么。</p>
+      </section>
+
+      <section class="prose">
+        <h2>判断一个包是不是真便携</h2>
+        <p>不要看名字，看行为。真正便携的浏览器必须同时满足三个条件，缺一个都不算。</p>
+        <p>第一，数据落在解压目录。启动之后，程序文件夹旁边应该出现 Data 和 Cache 两个目录，你的书签、密码、扩展都在里面。如果你打开几个网站后发现这两个目录没出现，或者体积没增长，那数据写去了别的地方。</p>
+        <p>第二，程序目录在运行期保持只读。这一条最容易被忽略，也最重要。有些方案只把数据挪走，程序目录仍然可写，而浏览器自带的更新组件会在后台悄悄改写程序文件——注入的便携层一旦被覆盖，数据就静默回到系统目录。表现是「用着用着就不便携了」。</p>
+        <p>第三，卸载能靠删文件夹完成。如果删掉文件夹后系统里还留着服务、计划任务、注册表项，那它就不是便携的，只是「免安装」。</p>
+        <p>这三个条件里，第二条最难做到，也最容易被省略。检验方法很简单：启动一次浏览器，等几分钟（让更新检查有机会跑），然后比较程序目录在启动前后的文件是否完全一致。</p>
+      </section>
+
+      <section class="prose">
+        <h2>来路不明的绿色版有哪些具体风险</h2>
+        <p>风险分三层，从轻到重。</p>
+        <p>最轻的是体验类改动：主页被换成推广导航，默认搜索引擎被替换成带分成的那家，新标签页塞满推荐。这类改动不影响安全，但会长期影响你看到什么、搜到什么，而且很多人根本不会发现。</p>
+        <p>中间一层是隐私类改动：预装带遥测的扩展，或者在浏览器里植入统计代码，把你的浏览行为回传。这类改动从界面上完全看不出来，只有抓包或者读代码才能确认。</p>
+        <p>最重的是恶意改动：在安装包里塞挖矿程序、后门、凭据窃取模块。浏览器是拿到你所有账号凭据的最佳入口，这也是它成为恶意软件重灾区的原因。这类包往往还带着「破解版」「纯净版」「优化版」这类吸引人的名字。</p>
+        <p>这里的关键判断是：任何「别人改过、你又无法核对改了什么」的二进制文件，都不应该用来登录你的账号。而核对这件事本身需要成本——社区构建的做法是把源码、工作流、构建日志、产物哈希全部公开，让核对成为可能。</p>
+      </section>
+
+      <section class="prose">
+        <h2>三种形态的对照</h2>
+        <p>把上面的内容收成一张表，方便对照。</p>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">对比项</th>
+                <th scope="col">便携版</th>
+                <th scope="col">安装版</th>
+                <th scope="col">来路不明的绿色版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>是否安装</td>
+                <td>不需要，解压即用</td>
+                <td>需要运行安装程序</td>
+                <td>不需要，但常夹带额外程序</td>
+              </tr>
+              <tr>
+                <td>注册表</td>
+                <td>不写</td>
+                <td>写入大量键值</td>
+                <td>不确定，常写关联与启动项</td>
+              </tr>
+              <tr>
+                <td>用户数据位置</td>
+                <td>解压目录下的 Data、Cache</td>
+                <td>系统盘用户目录</td>
+                <td>多数仍写回系统用户目录</td>
+              </tr>
+              <tr>
+                <td>程序目录可写性</td>
+                <td>运行期保持只读</td>
+                <td>可写，更新组件会改写</td>
+                <td>不确定</td>
+              </tr>
+              <tr>
+                <td>自动更新</td>
+                <td>不会，需手动替换</td>
+                <td>后台自动升级</td>
+                <td>常被阉割，无法确认改动</td>
+              </tr>
+              <tr>
+                <td>卸载方式</td>
+                <td>删除文件夹</td>
+                <td>走卸载程序，可能有残留</td>
+                <td>删不干净，常留服务和任务</td>
+              </tr>
+              <tr>
+                <td>可核对性</td>
+                <td>源码、日志、哈希公开</td>
+                <td>官方签名可校验</td>
+                <td>无法核对改动</td>
+              </tr>
+              <tr>
+                <td>系统集成</td>
+                <td>不注册默认浏览器、无文件关联</td>
+                <td>完整</td>
+                <td>不确定</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>按用途怎么选</h2>
+        <p>如果你只是在自己电脑上日常上网，装一次就不想再管，安装版是更省事的选择。自动更新能及时补上安全漏洞，这一点在浏览器上比其他软件更重要——渲染引擎的漏洞是可以被网页直接利用的。</p>
+        <p>如果你需要在别人的电脑上用、想在多台机器间共享同一套配置、或者不想让浏览器碰系统，便携版更合适。代价是要自己跟进版本，建议至少每月检查一次。</p>
+        <p>如果你只是临时验证一个网站、或者在无管理员权限的环境里需要一个浏览器，便携版是最实际的方案：解压、用完、删掉，机器上不留东西。</p>
+        <p>如果你考虑的是网上流传的绿色版，建议换一个来源。要么用官方安装版，要么用能核对源码和哈希的社区构建。省下的那点安装时间，不值得拿账号安全去换。</p>
+        <ul class="prose__list">
+          <li>长期日常使用、不想操心：官方安装版</li>
+          <li>多机共享配置、U 盘随身、无管理员权限：便携版</li>
+          <li>临时验证、测试干净环境：便携版，用完即删</li>
+          <li>被「纯净版」「破解版」吸引时：先想清楚你能核对什么</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>便携版不能做什么</h2>
+        <p>需要提前知道边界，避免期待落空。</p>
+        <p>便携版不能设成系统默认浏览器。设默认需要对注册表写关联，而这正是便携版刻意不做的事。你从快捷方式启动它没问题，但其他程序里的链接仍然会走系统默认浏览器。</p>
+        <p>便携版不会自动更新。这是设计上的取舍，不是缺陷——自动更新需要后台服务，而后台服务会改写程序目录，和便携性直接冲突。</p>
+        <p>便携版不提供隐身或隔离。它让浏览器不污染系统，但 Data 目录里的内容是明文的，能读这个文件夹的人就能拿到你的 Cookie 和密码数据库。要加密得靠容器或系统级方案。</p>
+        <p>便携版不绕过管控。在受管理的电脑上，组策略、代理、审计、安全软件的限制照样生效。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>便携版会拖慢浏览器吗？</summary>
+            <div class="faq__answer"><p>不会。便携化只是在启动阶段多加载一个模块，把数据目录指到指定位置，不参与页面渲染。感知到的差异主要来自存储介质——放在低速 U 盘上会明显变慢，放在本地硬盘上没区别。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>为什么便携版不能自动更新？</summary>
+            <div class="faq__answer"><p>自动更新需要后台服务持续运行并改写程序文件，这和「程序目录在运行期保持只读」直接冲突。一旦更新程序跑起来覆盖了注入层，便携化就失效，数据会静默回到系统目录。所以便携版选择放弃自动更新，换取便携性可靠。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>便携版和虚拟化沙箱是一回事吗？</summary>
+            <div class="faq__answer"><p>不是。便携版只改变文件的存放位置，不提供任何隔离或对抗取证的能力，进程权限和安装版一样。需要隔离环境得用虚拟机或系统级沙箱。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
+          <p class="site-footer__stamp">版本数据更新于 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>浏览器</h2>
+            <ul>
+              <li><a href="../../chrome/">Chrome 便携版下载</a></li>
+              <li><a href="../../edge/">Edge 便携版下载</a></li>
+              <li><a href="../../helium/">Helium 便携版下载</a></li>
+              <li><a href="../../brave/">Brave 便携版下载</a></li>
+              <li><a href="../../vivaldi/">Vivaldi 便携版下载</a></li>
+              <li><a href="../../thorium/">Thorium 便携版下载</a></li>
+              <li><a href="../../opera/">Opera 便携版下载</a></li>
+              <li><a href="../../cse360/">360 极速浏览器 X 便携版下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上游与致谢</h2>
+            <ul class="site-footer__credits">
+              <li><span>便携化组件</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>构建核心</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>指南</h2>
+            <ul>
+              <li><a href="./">版本对比</a></li>
+              <li><a href="../../guides/how-to-update/">更新迁移</a></li>
+              <li><a href="../../guides/verify-sha256/">校验哈希</a></li>
+              <li><a href="../../guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../guides/chrome-plus-features/">增强功能</a></li>
+              <li><a href="../../guides/changelog/">更新日志</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

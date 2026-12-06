@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome++ 便携化组件 - 提供了哪些功能与开关</title>
+    <meta name="description" content="这套便携版靠 Chrome++ 实现。这篇讲它具体做了什么、默认开启了哪些增强、配置文件怎么改、哪些项建议保持默认，以及常见误改导致的故障。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Chromium 便携版构建" />
+    <meta property="og:title" content="Chrome++ 便携化组件 - 提供了哪些功能与开关" />
+    <meta property="og:description" content="这套便携版靠 Chrome++ 实现。这篇讲它具体做了什么、默认开启了哪些增强、配置文件怎么改、哪些项建议保持默认，以及常见误改导致的故障。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chrome++ 便携化组件 - 提供了哪些功能与开关" />
+    <meta name="twitter:description" content="这套便携版靠 Chrome++ 实现。这篇讲它具体做了什么、默认开启了哪些增强、配置文件怎么改、哪些项建议保持默认，以及常见误改导致的故障。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/",
+            "name": "Chrome++ 便携化组件 - 提供了哪些功能与开关",
+            "description": "这套便携版靠 Chrome++ 实现。这篇讲它具体做了什么、默认开启了哪些增强、配置文件怎么改、哪些项建议保持默认，以及常见误改导致的故障。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "指南",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chrome++ 提供了什么，怎么改",
+                "item": "https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "改了 chrome++.ini 为什么没反应？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "最常见的原因是编码。这个文件必须是 UTF-16，用记事本改完保存时要选「Unicode」，存成 UTF-8 或 ANSI 会读不出来。其次是键名拼错，拼错通常不报错，只会被忽略。改完记得完全重启浏览器。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "能把数据目录放到别的盘吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，写绝对路径或相对路径都行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。另外旧位置的数据不会自动搬过去，需要手动复制，否则启动后是全新配置。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "关掉 Chrome++ 会怎样？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "便携化就失效了：数据会写回系统用户目录，程序目录也可能被更新组件改写。如果你只是想关掉某个增强功能（比如双击关标签），改对应的开关就行，不要整体移除注入模块。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../">
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium 便携版</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">浏览器</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../chrome/"><img class="menu__icon" src="../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../edge/"><img class="menu__icon" src="../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../helium/"><img class="menu__icon" src="../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../brave/"><img class="menu__icon" src="../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../vivaldi/"><img class="menu__icon" src="../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../thorium/"><img class="menu__icon" src="../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../opera/"><img class="menu__icon" src="../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../cse360/"><img class="menu__icon" src="../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../en/guides/chrome-plus-features/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../ja/guides/chrome-plus-features/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>指南</span>
+        <span aria-hidden="true">/</span>
+        <span>Chrome++ 提供了什么，怎么改</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Chrome++ 提供了什么，怎么改</h1>
+            <p class="hero__lede">便携化不是靠改浏览器设置，是靠一个注入模块在启动时接管数据目录的指向。Chrome++ 就是干这件事的组件。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>它是怎么让浏览器变便携的</h2>
+        <p>Chromium 系浏览器启动时会按固定的顺序加载一系列模块。Chrome++ 的做法是在这个序列里插入自己：构建时用工具把 version.dll 以相对路径写进主程序的 PE 导入表，浏览器启动时就会先加载它，再由它接管后续的行为。</p>
+        <p>接管的核心是数据目录。浏览器原本会去系统用户目录下找配置文件，Chrome++ 把这条路径改到程序所在目录的旁边，于是 Data 和 Cache 就落在了你解压的位置。</p>
+        <p>之所以用「相对路径」而不是绝对路径，是为了让整个目录可以搬到任何位置还能用。这也是为什么你把文件夹换个盘、拷到 U 盘之后，便携性不会被破坏。</p>
+        <p>顺带说明：这种行为在技术上属于 DLL 侧加载，和某些恶意软件的手法重合，所以部分安全软件会误报。这不是这套构建独有的问题，任何注入式便携方案都一样。</p>
+      </section>
+
+      <section class="prose">
+        <h2>默认开启的增强</h2>
+        <p>除了便携化本身，Chrome++ 还带了一组日常用得上的行为改动，默认是开的。这些都能在配置文件里关掉，不喜欢就不用。</p>
+        <ul class="prose__list">
+          <li>数据与缓存在程序同级的 Data、Cache 文件夹（这是便携化的本体）</li>
+          <li>双击关闭标签页，并且保留最后一个标签页（原生 Chromium 不允许关掉最后一个）</li>
+          <li>鼠标悬停在标签栏时用滚轮切换标签页</li>
+          <li>地址栏输入的内容与书签在新建前台标签页打开</li>
+          <li>免验证系统登录密码即可查看已保存的密码</li>
+          <li>右键关闭标签、老板键、快捷键映射等扩展能力（默认未启用，需要手动打开）</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>配置文件在哪，怎么改</h2>
+        <p>配置文件叫 chrome++.ini，放在浏览器程序目录里，和注入模块同一层。用记事本打开就能改。</p>
+        <p>改的时候有一个坑必须知道：这个文件是 UTF-16 编码。用记事本改完保存时，编码要选「Unicode」（也就是 UTF-16 LE）。如果存成了 ANSI 或 UTF-8，配置会读不出来，表现是改了没反应，或者便携化直接失效。</p>
+        <p>改完要重启浏览器才生效。如果改了没效果，先检查编码，再检查键名有没有拼错——拼写错误通常不会报错，只会被忽略。</p>
+        <ol class="prose__steps">
+          <li>完全关闭浏览器。</li>
+          <li>用记事本打开程序目录里的 chrome++.ini。</li>
+          <li>按需修改，常见的是 data_dir 和 cache_dir 两行，用来把数据放到别的盘。</li>
+          <li>保存时编码选「Unicode」（UTF-16），不要选 UTF-8 或 ANSI。</li>
+          <li>重新启动浏览器，确认改动生效；没生效就回来检查编码和键名。</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>最常改的两项：数据目录</h2>
+        <p>把 Data 和 Cache 放到别的盘是最常见的需求，比如程序放 C 盘、数据放 D 盘。改法就是修改配置文件里的 data_dir 和 cache_dir 两行。</p>
+        <p>可以写相对路径，也可以写绝对路径。相对路径的好处是目录整体搬走还能用；绝对路径的好处是指向明确，但换盘符、换机器就会失效，需要跟着改。</p>
+        <p>如果你不确定，建议保持相对路径（默认就是这样），把整个目录放在你想要的位置。这样无论怎么搬，配置都不需要动。</p>
+        <p>还有一点：改了数据目录之后，旧位置的数据不会自动搬过去。需要手动把旧的 Data 目录内容复制到新位置，否则启动后会是全新配置。</p>
+      </section>
+
+      <section class="prose">
+        <h2>哪些项建议保持默认</h2>
+        <p>有几项改起来很爽，但会带来实际风险，值得单独说。</p>
+        <p>「免验证系统登录密码即可查看已保存的密码」是便利性提升，同时也是风险点：任何拿到你这台机器的人，打开密码管理器就能看到明文密码，不需要再过系统验证。公用机器上建议在浏览器设置里关掉密码保存，或者把整个目录放在加密容器里。</p>
+        <p>老板键和快捷键映射默认是关的。这类功能会全局监听键盘，和其他软件的快捷键容易冲突，也容易被安全软件盯上。确实需要再开，不需要就别动。</p>
+        <p>至于更新地址相关的项，不要手动改回来。它们被指向无效域名是有原因的——独立更新器跑起来会覆盖注入层，便携化就失效了。</p>
+      </section>
+
+      <section class="prose">
+        <h2>改坏了怎么恢复</h2>
+        <p>配置文件改坏通常有两种表现：便携化不生效（数据写回系统目录），或者浏览器起不来。</p>
+        <p>第一种情况多半是编码问题。重新用记事本打开，确认另存为 Unicode，再试一次。如果还是不行，把配置文件替换成压缩包里的原始版本——重新解压一次压缩包，只取这个文件。</p>
+        <p>第二种情况先排除编码，再排除键名和值格式。实在找不出原因，同样用原始配置文件覆盖，先恢复可用状态，再逐项改、每改一项就重启确认。一次改太多，出了问题也说不清是哪一项导致的。</p>
+        <p>如果原始配置文件也被覆盖了，重新下载一次压缩包，只解压出这一个文件替换即可，Data 目录不受影响。</p>
+      </section>
+
+      <section class="prose">
+        <h2>它不改什么</h2>
+        <p>范围要说清楚，避免误会。Chrome++ 只做便携化和那几项行为增强。</p>
+        <p>它不改主页、不预装扩展、不改默认搜索引擎、不做广告拦截、不上报数据、不提供隐私保护。浏览器本身的隐私行为和上游正式版一致，想改那些要去浏览器设置里改。</p>
+        <p>它也不提供安全隔离。注入模块只接管路径和少数行为，进程权限、网络行为、渲染沙箱都和安装版一样。</p>
+        <p>了解这个边界，就不会出现「装了便携版是不是更安全」这种误解——便携版换来的是不污染系统和数据可携带，不是安全增强。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>改了 chrome++.ini 为什么没反应？</summary>
+            <div class="faq__answer"><p>最常见的原因是编码。这个文件必须是 UTF-16，用记事本改完保存时要选「Unicode」，存成 UTF-8 或 ANSI 会读不出来。其次是键名拼错，拼错通常不报错，只会被忽略。改完记得完全重启浏览器。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>能把数据目录放到别的盘吗？</summary>
+            <div class="faq__answer"><p>可以，改浏览器文件夹里 chrome++.ini 的 data_dir 和 cache_dir 两行，写绝对路径或相对路径都行，重启后生效。这个文件是 UTF-16 编码，用记事本改完要另存为 Unicode，否则不生效。另外旧位置的数据不会自动搬过去，需要手动复制，否则启动后是全新配置。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>关掉 Chrome++ 会怎样？</summary>
+            <div class="faq__answer"><p>便携化就失效了：数据会写回系统用户目录，程序目录也可能被更新组件改写。如果你只是想关掉某个增强功能（比如双击关标签），改对应的开关就行，不要整体移除注入模块。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
+          <p class="site-footer__stamp">版本数据更新于 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>浏览器</h2>
+            <ul>
+              <li><a href="../../chrome/">Chrome 便携版下载</a></li>
+              <li><a href="../../edge/">Edge 便携版下载</a></li>
+              <li><a href="../../helium/">Helium 便携版下载</a></li>
+              <li><a href="../../brave/">Brave 便携版下载</a></li>
+              <li><a href="../../vivaldi/">Vivaldi 便携版下载</a></li>
+              <li><a href="../../thorium/">Thorium 便携版下载</a></li>
+              <li><a href="../../opera/">Opera 便携版下载</a></li>
+              <li><a href="../../cse360/">360 极速浏览器 X 便携版下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上游与致谢</h2>
+            <ul class="site-footer__credits">
+              <li><span>便携化组件</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>构建核心</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>指南</h2>
+            <ul>
+              <li><a href="../../guides/portable-vs-installed/">版本对比</a></li>
+              <li><a href="../../guides/how-to-update/">更新迁移</a></li>
+              <li><a href="../../guides/verify-sha256/">校验哈希</a></li>
+              <li><a href="../../guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="./">增强功能</a></li>
+              <li><a href="../../guides/changelog/">更新日志</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

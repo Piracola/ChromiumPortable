@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>版本更新日志 - 各浏览器便携版的构建记录</title>
+    <meta name="description" content="本站按上游发版自动构建。这个页面说明构建记录怎么读、版本号从哪来、为什么有些产品线更新慢，历史版本表格见下方。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/changelog/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/changelog/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Chromium 便携版构建" />
+    <meta property="og:title" content="版本更新日志 - 各浏览器便携版的构建记录" />
+    <meta property="og:description" content="本站按上游发版自动构建。这个页面说明构建记录怎么读、版本号从哪来、为什么有些产品线更新慢，历史版本表格见下方。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/guides/changelog/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="版本更新日志 - 各浏览器便携版的构建记录" />
+    <meta name="twitter:description" content="本站按上游发版自动构建。这个页面说明构建记录怎么读、版本号从哪来、为什么有些产品线更新慢，历史版本表格见下方。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/changelog/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/guides/changelog/",
+            "name": "版本更新日志 - 各浏览器便携版的构建记录",
+            "description": "本站按上游发版自动构建。这个页面说明构建记录怎么读、版本号从哪来、为什么有些产品线更新慢，历史版本表格见下方。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "指南",
+                "item": "https://piracola.github.io/ChromiumPortable/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "版本更新日志",
+                "item": "https://piracola.github.io/ChromiumPortable/guides/changelog/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/guides/changelog/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "为什么某个浏览器很久没更新？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可能是上游没发新版、构建没通过校验，或者这条产品线的版本信息源滞后。去对应的产品仓库看 Releases 和 Actions 记录，通常能看到具体卡在哪一步。构建失败不会出包，这是设计如此。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "能下载旧版本吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "通常可以。每个上游版本都会单独发布，历史资产一般保留在 Releases 里。但历史资产不承诺永久保留，依赖特定版本的话建议下载后在本地留一份。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "记录里的时间和上游发版时间不一样？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "正常。这里的日期是 GitHub Release 的发布日期。仓库是滚动发布，同一个 Release 里的资产可能被重新打包过，所以发布日期不一定等于这一版的打包日期，也不等于上游发版时间——中间隔着检查周期和构建耗时。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../">
+          <img class="brand__mark" src="../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium 便携版</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">浏览器</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../chrome/"><img class="menu__icon" src="../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../edge/"><img class="menu__icon" src="../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../helium/"><img class="menu__icon" src="../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../brave/"><img class="menu__icon" src="../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../vivaldi/"><img class="menu__icon" src="../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../thorium/"><img class="menu__icon" src="../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../opera/"><img class="menu__icon" src="../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../cse360/"><img class="menu__icon" src="../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../en/guides/changelog/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../ja/guides/changelog/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>指南</span>
+        <span aria-hidden="true">/</span>
+        <span>版本更新日志</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>版本更新日志</h1>
+            <p class="hero__lede">每次构建都对应一个上游版本。下面的表格记录各产品线的构建情况，本页只说明怎么读它。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>这些记录是怎么来的</h2>
+        <p>这个页面上的每一条构建记录都由流水线产生，没有手工填写。流程是固定的：定期检查上游有没有发新版，有就取官方安装包、核对哈希、解包、注入、打包、验证，最后写入记录并发布。</p>
+        <p>所以「记录里的时间」是 GitHub Release 的发布日期。仓库是滚动发布，同一个 Release 里的资产可能被重新打包过，所以发布日期不一定等于这一版的打包日期；它也不等于上游发版的时间——中间隔着检查周期和构建耗时。上游刚发版时，记录可能还停在前一个版本，属于正常现象。</p>
+      </section>
+
+      <section class="prose">
+        <h2>版本号从哪来</h2>
+        <p>版本号一律取自上游，不做任何改写。不同产品线的取法不同，这决定了它们的更新速度。</p>
+        <p>有的上游提供版本接口，能精确查到最新版本，这类产品线基本能在发版当天跟上。有的上游只在发布页或 Release 资产名里体现版本，需要抓页面解析，速度取决于发布节奏。还有的上游既不提供接口也不提供稳定的发布页，只能靠社区维护的清单跟进，这类就会明显滞后。</p>
+        <p>滞后不代表构建有问题，只代表信息源在别人手上。需要最新版时可以自己下载官方安装包，用构建核心在本地打包。</p>
+      </section>
+
+      <section class="prose">
+        <h2>为什么有些版本没有</h2>
+        <p>几个常见原因。一是上游没发，那就没有可构建的版本。二是构建没通过校验——下载的安装包哈希对不上、注入结果验证失败、启动验证发现数据没落在解压目录，任何一步不过都不会出包。这是设计如此：宁可不出，也不出一个便携性没保证的包。</p>
+        <p>三是产品线的信息源滞后，构建根本不知道有新版本。四是上游临时撤回了某个版本，这类情况构建会跟着跳过。</p>
+        <p>如果你发现某条线很久没更新，先去对应的产品仓库看 Releases 和 Actions 记录，通常能看到具体卡在哪一步。</p>
+      </section>
+
+      <section class="prose">
+        <h2>怎么读下面的表格</h2>
+        <p>表格按产品线分组，架构写在分组标题行里。组内每条记录是版本号、发布日期和体积，点右侧的「下载」直接取对应的压缩包；SHA256 和构建日志在各自的 GitHub Release 页面。</p>
+        <p>需要回退到旧版本时，直接在 Release 列表里找历史记录。每个上游版本都会单独发布，旧资产通常保留，可以按需下载。</p>
+        <p>下载后建议先校验 SHA256 再解压，具体做法见校验指南。</p>
+      </section>
+
+      <section class="prose">
+        <h2>关于旧版本的保留</h2>
+        <p>历史构建一般会保留，但不承诺永久保留。长期占用存储的旧资产有可能被清理，尤其是体积大的压缩包。</p>
+        <p>如果你依赖某个特定版本，建议下载后在本地留一份。这样即使上游资产被清理，也不影响你使用。</p>
+        <p>另外提醒一句：长期停在旧版本意味着放弃这一段区间的安全修复。浏览器的主要攻击面在渲染引擎，除非有明确的兼容性理由，否则不建议长期不更新。</p>
+      </section>
+
+      <section class="prose">
+        <h2>构建记录里能看到什么</h2>
+        <p>一次构建留下的痕迹比想象中多。最直接的是 Release 页面：标题里有产品名和版本号，正文里列出本次产出的所有压缩包、各自的大小和 SHA256，还有对应的构建日志入口。</p>
+        <p>点进构建日志，能看到每一步的实际输出：从哪个地址取的安装包、计算出的哈希是多少、和预期值是否一致、解包后识别到的主程序在哪、注入是否成功、启动验证有没有通过。这些不是摘要，是原始日志，出问题时可以据此判断故障出在哪一环。</p>
+        <p>对想核对来源的人来说，这条链路是完整的：你能看到文件从哪来、经过了什么处理、最后产出了什么。它不能证明项目本身值得信任，但能让「信任」这件事有据可依。</p>
+      </section>
+
+      <section class="prose">
+        <h2>记录不承诺的事</h2>
+        <p>有两个预期需要先摆正。</p>
+        <p>第一，更新不是实时的。检查有周期，构建要时间，验证要真启动一次，所以从上游发版到你看到新包之间必然有延迟。上游刚发版就来找，很可能还看不到。</p>
+        <p>第二，历史版本不承诺永久保留。旧资产占用存储，长期看有可能被清理。如果你依赖某个特定版本（比如某个内部系统只在那个版本上正常），下载后在本地留一份，别指望它一直在那儿。</p>
+      </section>
+
+      <section class="prose">
+        <h2>为什么不出「打包合集」</h2>
+        <p>本站不提供把八个浏览器打成一个的合集，理由是体积和更新节奏都对不上。每个压缩包解压后都是几百 MB，八个加起来是一次相当大的下载，而多数人实际只会用其中一两个。</p>
+        <p>更麻烦的是节奏。八条产品线的更新频率完全不同，有的每天可能变，有的靠社区清单跟进、几个月不动。做成合集就意味着每次都有一半以上的内容没变却要重下，而且任何一个产品线出问题，整个合集都得重新打包验证。</p>
+        <p>分成八个独立仓库、各发各的包，换来的是「只下你要的那个」和「哪条线坏了不影响其他线」。这个结构也更符合它们各自的来源——上游不同、许可不同、维护节奏不同，硬绑在一起只会互相拖累。</p>
+      </section>
+
+      <section class="prose">
+        <h2>记录的作用</h2>
+        <p>最后说一句这个页面存在的意义：它让「这个包是什么时候从哪个版本做出来的」这个问题有据可查，而不是只能凭文件名猜。</p>
+      </section>
+
+      <section class="prose">
+        <h2>历史版本</h2>
+        <div class="table-wrap">
+          <table class="prose__table">
+            <thead>
+              <tr>
+                <th scope="col">版本</th>
+                <th scope="col">发布日期</th>
+                <th scope="col">体积</th>
+                <th scope="col">下载</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">146 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.80</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_stable_156.0.8078.80_2026-10-30.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.85</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_stable_155.0.8059.85_2026-10-16.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.98</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_stable_154.0.8037.98_2026-10-02.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.53</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_stable_153.0.8010.53_2026-09-18.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.7977.83</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">142 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_stable_152.0.7977.83_2026-09-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.174</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">141 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_stable_151.0.7922.174_2026-08-21.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.187</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_stable_150.0.7871.187_2026-07-24.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.7827.201</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_stable_149.0.7827.201_2026-06-26.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.108</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_stable_arm64_158.0.8127.108_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.8103.79</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_stable_arm64_157.0.8103.79_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome 便携版 Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">213 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">151 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.2</td>
+                <td class="dl-table__mono">2026-10-21</td>
+                <td class="dl-table__mono">150 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v156.0.8078.80/Chrome%2B%2B_beta_158.0.8127.2_2026-10-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.16</td>
+                <td class="dl-table__mono">2026-10-07</td>
+                <td class="dl-table__mono">205 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v155.0.8059.85/Chrome%2B%2B_beta_156.0.8078.16_2026-10-20.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.8078.4</td>
+                <td class="dl-table__mono">2026-09-23</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v154.0.8037.98/Chrome%2B%2B_beta_156.0.8078.4_2026-09-30.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.8059.5</td>
+                <td class="dl-table__mono">2026-09-09</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v153.0.8010.53/Chrome%2B%2B_beta_155.0.8059.5_2026-09-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.8037.0</td>
+                <td class="dl-table__mono">2026-08-26</td>
+                <td class="dl-table__mono">144 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v152.0.7977.83/Chrome%2B%2B_beta_154.0.8037.0_2026-09-03.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.8010.5</td>
+                <td class="dl-table__mono">2026-07-30</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v151.0.7922.174/Chrome%2B%2B_beta_153.0.8010.5_2026-08-21.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.7922.47</td>
+                <td class="dl-table__mono">2026-07-01</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v150.0.7871.187/Chrome%2B%2B_beta_151.0.7922.47_2026-07-23.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.7871.46</td>
+                <td class="dl-table__mono">2026-06-03</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v149.0.7827.201/Chrome%2B%2B_beta_150.0.7871.46_2026-06-25.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Chrome 便携版 Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.8195.7</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">185 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v158.0.8127.108/Chrome%2B%2B_beta_arm64_160.0.8195.7_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.8154.6</td>
+                <td class="dl-table__mono">2026-11-04</td>
+                <td class="dl-table__mono">136 MB</td>
+                <td><a href="https://github.com/Piracola/Chrome-Portable/releases/download/v157.0.8103.79/Chrome%2B%2B_beta_arm64_159.0.8154.6_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">194 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_Win64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">156.0.4314.58</td>
+                <td class="dl-table__mono">2026-10-23</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v156.0.4314.58/Edge_Portable_Win64_156.0.4314.58_2026-10-31.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">155.0.4283.62</td>
+                <td class="dl-table__mono">2026-10-09</td>
+                <td class="dl-table__mono">193 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v155.0.4283.62/Edge_Portable_Win64_155.0.4283.62_2026-10-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">154.0.4258.62</td>
+                <td class="dl-table__mono">2026-09-25</td>
+                <td class="dl-table__mono">191 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v154.0.4258.62/Edge_Portable_Win64_154.0.4258.62_2026-10-06.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">153.0.4234.48</td>
+                <td class="dl-table__mono">2026-09-11</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v153.0.4234.48/Edge_Portable_Win64_153.0.4234.48_2026-09-19.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">152.0.4191.66</td>
+                <td class="dl-table__mono">2026-08-28</td>
+                <td class="dl-table__mono">236 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v152.0.4191.66/Edge_Portable_Win64_152.0.4191.66_2026-09-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">151.0.4129.107</td>
+                <td class="dl-table__mono">2026-08-01</td>
+                <td class="dl-table__mono">192 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v151.0.4129.107/Edge_Portable_Win64_151.0.4129.107_2026-08-25.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">150.0.4078.105</td>
+                <td class="dl-table__mono">2026-07-03</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v150.0.4078.105/Edge_Portable_Win64_150.0.4078.105_2026-07-28.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">149.0.4022.98</td>
+                <td class="dl-table__mono">2026-06-05</td>
+                <td class="dl-table__mono">184 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v149.0.4022.98/Edge_Portable_Win64_149.0.4022.98_2026-06-27.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.4370.61</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_158.0.4370.61_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">157.0.4341.60</td>
+                <td class="dl-table__mono">2026-11-06</td>
+                <td class="dl-table__mono">179 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v157.0.4341.60/Edge_Portable_arm64_157.0.4341.60_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版 Beta</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">269 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版 Beta ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">159.0.4402.43</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">231 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Beta_159.0.4402.43_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版 Dev</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">268 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_Win64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Edge 便携版 Dev ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">160.0.4435.0</td>
+                <td class="dl-table__mono">2026-11-20</td>
+                <td class="dl-table__mono">230 MB</td>
+                <td><a href="https://github.com/Piracola/Edge_Portable/releases/download/v158.0.4370.61/Edge_Portable_arm64_Dev_160.0.4435.0_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">120 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">119 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">118 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">115 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_0.21.1.1_2026-11-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.20.3.1</td>
+                <td class="dl-table__mono">2026-10-31</td>
+                <td class="dl-table__mono">113 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.20.3.1/Helium_0.20.3.1_2026-10-31.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Helium 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.7.1</td>
+                <td class="dl-table__mono">2026-12-05</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.7.1/Helium_arm64_0.22.7.1_2026-12-05.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.6.1</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.6.1/Helium_arm64_0.22.6.1_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.5.1</td>
+                <td class="dl-table__mono">2026-11-26</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.5.1/Helium_arm64_0.22.5.1_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.4.1</td>
+                <td class="dl-table__mono">2026-11-25</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.4.1/Helium_arm64_0.22.4.1_2026-11-25.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.2.1</td>
+                <td class="dl-table__mono">2026-11-21</td>
+                <td class="dl-table__mono">104 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.2.1/Helium_arm64_0.22.2.1_2026-11-21.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.22.1.1</td>
+                <td class="dl-table__mono">2026-11-18</td>
+                <td class="dl-table__mono">103 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.22.1.1/Helium_arm64_0.22.1.1_2026-11-18.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.3.1</td>
+                <td class="dl-table__mono">2026-11-14</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.3.1/Helium_arm64_0.21.3.1_2026-11-17.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.2.1</td>
+                <td class="dl-table__mono">2026-11-10</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.2.1/Helium_arm64_0.21.2.1_2026-11-10.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">0.21.1.1</td>
+                <td class="dl-table__mono">2026-11-05</td>
+                <td class="dl-table__mono">102 MB</td>
+                <td><a href="https://github.com/Piracola/Helium_Portable/releases/download/v0.21.1.1/Helium_arm64_0.21.1.1_2026-11-08.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">158 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_x64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">157 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_x64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Brave 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.62</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.62/Brave_Portable_arm64_1.100.62_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">1.100.59</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">143 MB</td>
+                <td><a href="https://github.com/Piracola/Brave_Portable/releases/download/v1.100.59/Brave_Portable_arm64_1.100.59_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_x64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">145 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_x64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Vivaldi 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.52</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.52/Vivaldi_Portable_arm64_8.3.4191.52_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">8.3.4191.47</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">134 MB</td>
+                <td><a href="https://github.com/Piracola/Vivaldi_Portable/releases/download/v8.3.4191.47/Vivaldi_Portable_arm64_8.3.4191.47_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">224 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_x64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Thorium 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">158.0.8127.41</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">183 MB</td>
+                <td><a href="https://github.com/Piracola/Thorium_Portable/releases/download/v158.0.8127.41/Thorium_Portable_arm64_158.0.8127.41_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_x64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">138 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_x64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">Opera 便携版 ARM64</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.55</td>
+                <td class="dl-table__mono">2026-12-04</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">141.0.6089.33</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">127 MB</td>
+                <td><a href="https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.33/Opera_Portable_arm64_141.0.6089.33_2026-11-29.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4">360 极速浏览器 X 便携版</th>
+              </tr>
+              <tr>
+                <td class="dl-table__mono">23.1.1312.64</td>
+                <td class="dl-table__mono">2026-11-29</td>
+                <td class="dl-table__mono">140 MB</td>
+                <td><a href="https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-04.7z" target="_blank" rel="noopener">下载 .7z</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>为什么某个浏览器很久没更新？</summary>
+            <div class="faq__answer"><p>可能是上游没发新版、构建没通过校验，或者这条产品线的版本信息源滞后。去对应的产品仓库看 Releases 和 Actions 记录，通常能看到具体卡在哪一步。构建失败不会出包，这是设计如此。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>能下载旧版本吗？</summary>
+            <div class="faq__answer"><p>通常可以。每个上游版本都会单独发布，历史资产一般保留在 Releases 里。但历史资产不承诺永久保留，依赖特定版本的话建议下载后在本地留一份。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>记录里的时间和上游发版时间不一样？</summary>
+            <div class="faq__answer"><p>正常。这里的日期是 GitHub Release 的发布日期。仓库是滚动发布，同一个 Release 里的资产可能被重新打包过，所以发布日期不一定等于这一版的打包日期，也不等于上游发版时间——中间隔着检查周期和构建耗时。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">开源的 Chromium 系便携版自动构建项目。浏览器版权归各自厂商所有，构建脚本遵循 MIT 许可证。</p>
+          <p class="site-footer__stamp">版本数据更新于 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360极速浏览器X 的名称与图标归其各自所有者所有，本站仅用于标识所对应的软件产品，不代表任何合作、授权或背书关系。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>浏览器</h2>
+            <ul>
+              <li><a href="../../chrome/">Chrome 便携版下载</a></li>
+              <li><a href="../../edge/">Edge 便携版下载</a></li>
+              <li><a href="../../helium/">Helium 便携版下载</a></li>
+              <li><a href="../../brave/">Brave 便携版下载</a></li>
+              <li><a href="../../vivaldi/">Vivaldi 便携版下载</a></li>
+              <li><a href="../../thorium/">Thorium 便携版下载</a></li>
+              <li><a href="../../opera/">Opera 便携版下载</a></li>
+              <li><a href="../../cse360/">360 极速浏览器 X 便携版下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上游与致谢</h2>
+            <ul class="site-footer__credits">
+              <li><span>便携化组件</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上游</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>构建核心</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>指南</h2>
+            <ul>
+              <li><a href="../../guides/portable-vs-installed/">版本对比</a></li>
+              <li><a href="../../guides/how-to-update/">更新迁移</a></li>
+              <li><a href="../../guides/verify-sha256/">校验哈希</a></li>
+              <li><a href="../../guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="../../guides/chrome-plus-features/">增强功能</a></li>
+              <li><a href="./">更新日志</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome++ Features: What It Adds and How to Toggle Them</title>
+    <meta name="description" content="Chrome++ makes Chromium browsers portable and adds a few tab and password conveniences. What each option does, where chrome++.ini lives, and how to turn it off." />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/chrome-plus-features/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/chrome-plus-features/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Chromium Portable Builds" />
+    <meta property="og:title" content="Chrome++ Features: What It Adds and How to Toggle Them" />
+    <meta property="og:description" content="Chrome++ makes Chromium browsers portable and adds a few tab and password conveniences. What each option does, where chrome++.ini lives, and how to turn it off." />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chrome++ Features: What It Adds and How to Toggle Them" />
+    <meta name="twitter:description" content="Chrome++ makes Chromium browsers portable and adds a few tab and password conveniences. What each option does, where chrome++.ini lives, and how to turn it off." />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/",
+            "name": "Chrome++ Features: What It Adds and How to Toggle Them",
+            "description": "Chrome++ makes Chromium browsers portable and adds a few tab and password conveniences. What each option does, where chrome++.ini lives, and how to turn it off.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://piracola.github.io/ChromiumPortable/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "What Chrome++ adds",
+                "item": "https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/en/guides/chrome-plus-features/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where is chrome++.ini and do I need to edit it at all?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is inside the browser folder in your extracted copy. For most people there is nothing to edit: the defaults already put the profile and cache next to the program, which is the point. The reason to open it is if you want the data somewhere else, or want one of the tab and password conveniences turned off."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "My edit to chrome++.ini had no effect. Why?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The file is UTF-16, and saving it as UTF-8 from a text editor leaves a file the browser does not read as expected, so your change is silently ignored. Re-save as Unicode. Also confirm you edited the copy inside your extracted folder rather than a repository copy, and that the browser was fully restarted — the values are read at startup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I disable the double-click-to-close-tab behaviour?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It is one of the options in chrome++.ini, and setting it to off restores the standard behaviour where a double-click on a tab does nothing. The same applies to tab bar scrolling, address-bar opening and the rest of the list — each has its own key, and none of them are forced."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does viewing saved passwords without a Windows prompt make the profile less safe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It removes one barrier that would otherwise stop someone with access to your running browser session from reading stored passwords. If the machine is shared, or the folder travels on a stick, that is worth knowing. The setting can be turned off in chrome++.ini, and the underlying protection is the same as everywhere else here: the folder is unencrypted, so physical control of the folder is the real boundary."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../en/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">Browsers</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../en/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../en/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../en/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../en/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../en/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../en/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../en/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../en/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/chrome-plus-features/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="./" lang="en" hreflang="en" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="../../../ja/guides/chrome-plus-features/" lang="ja" hreflang="ja"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Guides</span>
+        <span aria-hidden="true">/</span>
+        <span>What Chrome++ adds</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>What Chrome++ adds</h1>
+            <p class="hero__lede">The portability layer is also the reason a handful of extra behaviours appear. All of them are configurable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>What it is</h2>
+        <p>Chrome++ is the component that makes a portable build possible. It is injected as a DLL into the browser’s import table by a relative path, so it loads whenever the browser starts, and its first job is the one that matters: redirecting the profile and cache into the Data and Cache folders next to the application instead of your Windows user directory.</p>
+        <p>That redirection is the whole definition of portability here. Without it you would have a browser that runs from a folder but writes its state into the system profile, which is portable until the first time you move it. Everything else Chrome++ does is secondary to that.</p>
+      </section>
+
+      <section class="prose">
+        <h2>The extras, and what each one changes</h2>
+        <p>Beyond redirection, Chrome++ adds a small set of interface conveniences. None of them change how pages render or what the browser reports; they change how tabs and a few dialogs behave.</p>
+        <ul class="prose__list">
+          <li>Profile and cache live in the Data and Cache folders next to the app — the portability itself</li>
+          <li>Double-click a tab to close it, while keeping the last tab open so the window does not close by accident</li>
+          <li>Scroll the tab bar while hovering over it to move between tabs, instead of clicking each one</li>
+          <li>Text pasted or typed into the address bar, and bookmarks opened from the bar, open in a new foreground tab</li>
+          <li>View saved passwords without typing your Windows login password each time</li>
+          <li>Right-click close, boss key, hotkey remapping and other extras, off by default</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>Turning things off</h2>
+        <p>Every one of those lives in chrome++.ini inside the browser folder, and each can be changed or turned off there. The file is layered rather than monolithic: an upstream baseline is synced from Chrome++, a shared defaults file carries settings common to all eight browsers on this site, and a per-browser override file holds only the differences. When you edit your own copy, you are editing the composition of all three.</p>
+        <p>Two practical rules. First, edit the copy inside your extracted folder, not the ones in the repository — the repository copies are build inputs and will be replaced the next time you update. Second, if you add a key by copying it from documentation, check that it exists in the baseline: a key that is not already defined is a build error in the repository, and an unknown key in your own copy will simply have no effect.</p>
+        <p>The file is UTF-16. That matters more than it sounds: open it in Notepad, save it as UTF-8, and your change is silently ignored while the browser keeps behaving as before. Save it back as Unicode, or use an editor that preserves the encoding.</p>
+      </section>
+
+      <section class="prose">
+        <h2>Moving the data folder</h2>
+        <p>The most useful setting is also the one people ask about first: keeping the profile somewhere other than beside the program. Edit the data_dir and cache_dir lines in chrome++.ini and restart. The browser then reads and writes the profile at the location you named, which is useful when the browser lives on a USB stick but the profile should sit on a fast internal drive.</p>
+        <p>What it does not do is make the profile relocatable at runtime. Paths are read at startup, so changing them while the browser is running has no effect, and pointing two installations at the same directory is the same mistake as letting Stable and Beta share a profile — one of them will eventually meet a profile format it does not understand.</p>
+        <ol class="prose__steps">
+          <li>Quit the browser completely.</li>
+          <li>Open chrome++.ini inside the browser folder in an editor that preserves UTF-16.</li>
+          <li>Set data_dir and cache_dir to the paths you want, using absolute paths.</li>
+          <li>Save as Unicode, not UTF-8.</li>
+          <li>Move the existing Data and Cache folders to the new location before launching, or the browser will start with an empty profile.</li>
+          <li>Launch and confirm the profile path in the browser’s about page points where you intended.</li>
+        </ol>
+      </section>
+
+      <section class="prose">
+        <h2>What Chrome++ does not do</h2>
+        <p>It does not update the browser, and it is not a substitute for the removed vendor updaters. It does not block ads, does not change your search provider or homepage, and does not add extensions. Packaging here never modifies those things either, so a fresh extraction behaves like a fresh vendor install apart from where the data goes.</p>
+        <p>It also does not survive being overwritten. Because it is loaded from a file inside the program folder, replacing that file with an older or different version, or replacing the program folder without keeping the injected state, breaks the portability. That is why the update routine is a folder swap rather than a file copy: the injected binary and the layer must come from the same build.</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Where is chrome++.ini and do I need to edit it at all?</summary>
+            <div class="faq__answer"><p>It is inside the browser folder in your extracted copy. For most people there is nothing to edit: the defaults already put the profile and cache next to the program, which is the point. The reason to open it is if you want the data somewhere else, or want one of the tab and password conveniences turned off.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>My edit to chrome++.ini had no effect. Why?</summary>
+            <div class="faq__answer"><p>The file is UTF-16, and saving it as UTF-8 from a text editor leaves a file the browser does not read as expected, so your change is silently ignored. Re-save as Unicode. Also confirm you edited the copy inside your extracted folder rather than a repository copy, and that the browser was fully restarted — the values are read at startup.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can I disable the double-click-to-close-tab behaviour?</summary>
+            <div class="faq__answer"><p>Yes. It is one of the options in chrome++.ini, and setting it to off restores the standard behaviour where a double-click on a tab does nothing. The same applies to tab bar scrolling, address-bar opening and the rest of the list — each has its own key, and none of them are forced.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Does viewing saved passwords without a Windows prompt make the profile less safe?</summary>
+            <div class="faq__answer"><p>It removes one barrier that would otherwise stop someone with access to your running browser session from reading stored passwords. If the machine is shared, or the folder travels on a stick, that is worth knowing. The setting can be turned off in chrome++.ini, and the underlying protection is the same as everywhere else here: the folder is unencrypted, so physical control of the folder is the real boundary.</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">An open-source automatic build project for Chromium-family portable browsers. Browser copyright stays with each vendor; the build scripts are MIT licensed.</p>
+          <p class="site-footer__stamp">Version data updated 2026-12-05</p>
+          <p class="footer__note">Chrome, Edge, Brave, Opera, Vivaldi, Thorium, Helium and 360 Extreme Explorer X, together with their names and logos, are trademarks of their respective owners. They are used here only to identify the software being downloaded; no partnership, authorisation or endorsement is implied.</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>Browsers</h2>
+            <ul>
+              <li><a href="../../../en/chrome/">Chrome Portable Download</a></li>
+              <li><a href="../../../en/edge/">Edge Portable Download</a></li>
+              <li><a href="../../../en/helium/">Helium Portable Download</a></li>
+              <li><a href="../../../en/brave/">Brave Portable Download</a></li>
+              <li><a href="../../../en/vivaldi/">Vivaldi Portable Download</a></li>
+              <li><a href="../../../en/thorium/">Thorium Portable Download</a></li>
+              <li><a href="../../../en/opera/">Opera Portable Download</a></li>
+              <li><a href="../../../en/cse360/">360 Extreme Explorer X Portable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Upstream &amp; credits</h2>
+            <ul class="site-footer__credits">
+              <li><span>Portability layer</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium upstream</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>Builder core</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Guides</h2>
+            <ul>
+              <li><a href="../../../en/guides/portable-vs-installed/">Compare</a></li>
+              <li><a href="../../../en/guides/how-to-update/">Updating</a></li>
+              <li><a href="../../../en/guides/verify-sha256/">Verify</a></li>
+              <li><a href="../../../en/guides/windows-on-arm/">ARM64</a></li>
+              <li><a href="./">Chrome++</a></li>
+              <li><a href="../../../en/guides/changelog/">Changelog</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Windows on Arm 向け ARM64 ポータブル版</title>
+    <meta name="description" content="Snapdragon X 系などの Windows on Arm 搭載機で使う ARM64 ポータブル版。x64 版との違い、選び方、対応状況と制限をまとめました。" />
+    <meta name="author" content="Piracola" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://piracola.github.io/ChromiumPortable/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="en" href="https://piracola.github.io/ChromiumPortable/en/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="ja" href="https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/" />
+    <link rel="alternate" hreflang="x-default" href="https://piracola.github.io/ChromiumPortable/guides/windows-on-arm/" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=2dce7f82" />
+    <link rel="manifest" href="../../../site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="Chromium ポータブルビルド" />
+    <meta property="og:title" content="Windows on Arm 向け ARM64 ポータブル版" />
+    <meta property="og:description" content="Snapdragon X 系などの Windows on Arm 搭載機で使う ARM64 ポータブル版。x64 版との違い、選び方、対応状況と制限をまとめました。" />
+    <meta property="og:url" content="https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/" />
+    <meta property="og:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Windows on Arm 向け ARM64 ポータブル版" />
+    <meta name="twitter:description" content="Snapdragon X 系などの Windows on Arm 搭載機で使う ARM64 ポータブル版。x64 版との違い、選び方、対応状況と制限をまとめました。" />
+    <meta name="twitter:image" content="https://piracola.github.io/ChromiumPortable/assets/og.png" />
+    <link rel="stylesheet" href="../../../styles.css?v=5a6304bc" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("cp-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/#webpage",
+            "url": "https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/",
+            "name": "Windows on Arm 向け ARM64 ポータブル版",
+            "description": "Snapdragon X 系などの Windows on Arm 搭載機で使う ARM64 ポータブル版。x64 版との違い、選び方、対応状況と制限をまとめました。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@id": "https://piracola.github.io/ChromiumPortable/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Windows on Arm と ARM64 ポータブル版",
+                "item": "https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://piracola.github.io/ChromiumPortable/ja/guides/windows-on-arm/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ARM64 版と x64 版でデータを共有できますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "同じ版同士であれば、Data フォルダーをコピーして移せます。ただし同時に同じ Data を使うことは避けてください。アーキテクチャーが違うプログラムが同じデータを同時に触ると、破損の原因になります。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ARM64 版は動作確認されていますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ビルド時に、主プログラムと注入する DLL のアーキテクチャーが一致していることを静的に確認しています。ただし実際の起動テストは ARM64 の実機でしか行えないため、このサイトのビルドでは実施していません。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Snapdragon X 以外の Arm 搭載機でも使えますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Arm 版の Windows が動いていれば、ARM64 版のアーカイブは使える想定です。ただしこのサイトで動作を確認しているわけではないため、まずは展開して起動を試してください。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <header class="site-header" data-header data-stuck="false">
+      <div class="site-header__inner">
+        <a class="brand" href="../../../ja/">
+          <img class="brand__mark" src="../../../assets/chromium.svg" alt="" width="28" height="28" />
+          <span class="brand__text">Chromium Portable</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <div class="menu" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="menu__text">ブラウザー</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../ja/chrome/"><img class="menu__icon" src="../../../assets/chrome.svg" alt="" width="18" height="18" loading="lazy" /><span>Chrome</span></a>
+          <a class="menu__item" style="--i:1" href="../../../ja/edge/"><img class="menu__icon" src="../../../assets/edge.svg" alt="" width="18" height="18" loading="lazy" /><span>Edge</span></a>
+          <a class="menu__item" style="--i:2" href="../../../ja/helium/"><img class="menu__icon" src="../../../assets/helium.svg" alt="" width="18" height="18" loading="lazy" /><span>Helium</span></a>
+          <a class="menu__item" style="--i:3" href="../../../ja/brave/"><img class="menu__icon" src="../../../assets/brave.svg" alt="" width="18" height="18" loading="lazy" /><span>Brave</span></a>
+          <a class="menu__item" style="--i:4" href="../../../ja/vivaldi/"><img class="menu__icon" src="../../../assets/vivaldi.svg" alt="" width="18" height="18" loading="lazy" /><span>Vivaldi</span></a>
+          <a class="menu__item" style="--i:5" href="../../../ja/thorium/"><img class="menu__icon" src="../../../assets/thorium.svg" alt="" width="18" height="18" loading="lazy" /><span>Thorium</span></a>
+          <a class="menu__item" style="--i:6" href="../../../ja/opera/"><img class="menu__icon" src="../../../assets/opera.svg" alt="" width="18" height="18" loading="lazy" /><span>Opera</span></a>
+          <a class="menu__item" style="--i:7" href="../../../ja/cse360/"><img class="menu__icon" src="../../../assets/cse360.png" alt="" width="18" height="18" loading="lazy" /><span>360极速X</span></a>
+            </div>
+          </div>
+          <div class="menu menu--end" data-menu data-open="false">
+            <button class="menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true">
+              <svg class="menu__mark" viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="menu__text">language</span>
+              <svg class="menu__chevron" viewBox="0 0 12 12" aria-hidden="true" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="menu__panel">
+          <a class="menu__item" style="--i:0" href="../../../guides/windows-on-arm/" lang="zh-CN" hreflang="zh-CN"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/cn.svg" alt="" width="20" height="15" loading="lazy" /><span>简体中文</span></a>
+            <a class="menu__item" style="--i:1" href="../../../en/guides/windows-on-arm/" lang="en" hreflang="en"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/us.svg" alt="" width="20" height="15" loading="lazy" /><span>English</span></a>
+            <a class="menu__item" style="--i:2" href="./" lang="ja" hreflang="ja" aria-current="true"><img class="menu__icon menu__icon--flag" src="../../../assets/flags/jp.svg" alt="" width="20" height="15" loading="lazy" /><span>日本語</span></a>
+            </div>
+          </div>
+          <a class="nav__link nav__link--external" href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav__text">GitHub</span><svg class="nav__external" viewBox="0 0 12 12" aria-hidden="true" width="11" height="11"><path d="M4 2.5h5.5V8M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="../../../ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>ガイド</span>
+        <span aria-hidden="true">/</span>
+        <span>Windows on Arm と ARM64 ポータブル版</span>
+      </nav>
+
+      <section class="hero hero--page">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <h1>Windows on Arm と ARM64 ポータブル版</h1>
+            <p class="hero__lede">Windows on Arm 搭載機では、x64 版と ARM64 版のどちらを選ぶかで動作が変わります。判断基準と現状の制限を整理します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>Windows on Arm とは</h2>
+        <p>Windows on Arm は、Arm アーキテクチャーのプロセッサーで Windows を動かす環境です。Snapdragon X シリーズを搭載したノート PC などが該当します。</p>
+        <p>従来の Windows PC は x64 と呼ばれる命令セットで動いています。Arm 版の Windows は、x64 向けのアプリをエミュレーションで動かせますが、Arm 向けに作られたアプリのほうが余計な変換が入りません。</p>
+        <p>自分の PC がどちらかを確認するには、設定の「システム」から「バージョン情報」を開き、「システムの種類」を見ます。ARM ベースのプロセッサと書かれていれば Arm 版です。</p>
+      </section>
+
+      <section class="prose">
+        <h2>どちらを選ぶか</h2>
+        <p>Arm 搭載機では ARM64 版を選んでください。x64 版でもエミュレーションで起動しますが、余計な変換が入るぶん、動作が重くなったり、特定の機能が正しく動かなかったりする可能性があります。</p>
+        <p>x64 搭載機では ARM64 版は動きません。通常のデスクトップ PC とノート PC は x64 版を選んでください。</p>
+        <p>ファイル名で見分けられます。名前に arm64 が入っているものが ARM64 版です。</p>
+        <ul class="prose__list">
+          <li>Arm 搭載機: ARM64 版を選ぶ</li>
+          <li>x64 搭載機: x64 版を選ぶ。ARM64 版は動かない</li>
+          <li>判別方法: 設定の「システム」→「バージョン情報」→「システムの種類」</li>
+          <li>ファイル名: arm64 が入っていれば ARM64 版</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>対応しているブラウザー</h2>
+        <p>Chrome、Edge、Helium、Brave、Vivaldi、Thorium、Opera は、x64 と ARM64 の両方を用意しています。360 极速浏览器 X は x64 のみの提供です。</p>
+        <p>ARM64 版のアーカイブは、x64 のビルド環境で作られています。ビルド後の検証では、主プログラムと注入する DLL のアーキテクチャーが一致しているかを確認しています。</p>
+        <p>ただし、x64 の環境では ARM64 のプログラムを起動できないため、起動テストは ARM64 の実機でしか行えません。この点は検証の限界として認識しておいてください。</p>
+      </section>
+
+      <section class="prose">
+        <h2>ARM64 版の制限</h2>
+        <p>ARM64 版にも制限はあります。まず、起動テストがビルド時に行われていません。実際に動くかどうかは、ARM64 の実機で確かめる必要があります。</p>
+        <p>次に、拡張機能の一部が Arm に対応していないことがあります。Chromium の拡張機能はアーキテクチャーに依存しないものが大半ですが、ネイティブのコードを含む拡張機能は Arm 版が別途必要な場合があります。</p>
+        <p>Thorium の x64 版は AVX2 が必須ですが、ARM64 版にはこの制限はありません。AVX2 は x64 向けの命令セットだからです。</p>
+        <p>360 极速浏览器 X は ARM64 版がないため、Arm 搭載機ではエミュレーションで動かすことになります。IE 互換モードが正しく動かない可能性があるため、想定していません。</p>
+        <ul class="prose__list">
+          <li>起動テストは ARM64 実機でのみ可能。ビルド時は静的検証まで</li>
+          <li>ネイティブコードを含む拡張機能は Arm 版が必要なことがある</li>
+          <li>360 极速浏览器 X は ARM64 版がない</li>
+          <li>Thorium の AVX2 制限は x64 版のみ。ARM64 版には関係しない</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>Arm 搭載機で使うときの注意</h2>
+        <p>Arm 搭載機は省電力と引き換えに、x64 のアプリを動かすときは変換のコストがかかります。ポータブル版を使う場合も、ARM64 版を選ぶことでこのコストを避けられます。</p>
+        <p>USB メモリーで持ち歩く場合、Arm 搭載機と x64 搭載機の両方で使いたいことがあります。その場合は、それぞれのアーキテクチャーのアーカイブを別のフォルダーに展開し、Data を共有しないでください。プログラムのアーキテクチャーが違うためです。</p>
+        <p>Data の中身はアーキテクチャーに依存しないため、片方で作ったデータをもう片方へコピーすることはできます。ただし同じ版同士で行ってください。</p>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>ARM64 版と x64 版でデータを共有できますか？</summary>
+            <div class="faq__answer"><p>同じ版同士であれば、Data フォルダーをコピーして移せます。ただし同時に同じ Data を使うことは避けてください。アーキテクチャーが違うプログラムが同じデータを同時に触ると、破損の原因になります。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>ARM64 版は動作確認されていますか？</summary>
+            <div class="faq__answer"><p>ビルド時に、主プログラムと注入する DLL のアーキテクチャーが一致していることを静的に確認しています。ただし実際の起動テストは ARM64 の実機でしか行えないため、このサイトのビルドでは実施していません。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Snapdragon X 以外の Arm 搭載機でも使えますか？</summary>
+            <div class="faq__answer"><p>Arm 版の Windows が動いていれば、ARM64 版のアーカイブは使える想定です。ただしこのサイトで動作を確認しているわけではないため、まずは展開して起動を試してください。</p></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__tagline">Chromium 系ポータブル版のオープンソース自動ビルドプロジェクト。ブラウザーの著作権は各ベンダーに帰属し、ビルドスクリプトは MIT ライセンスです。</p>
+          <p class="site-footer__stamp">バージョン情報の更新日 2026-12-05</p>
+          <p class="footer__note">Chrome、Edge、Brave、Opera、Vivaldi、Thorium、Helium、360 ブラウザ X の名称およびロゴは各所有者に帰属します。本サイトではダウンロード対象のソフトウェアを識別する目的でのみ使用しており、提携・許諾・推奨を示すものではありません。</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <h2>ブラウザー</h2>
+            <ul>
+              <li><a href="../../../ja/chrome/">Chrome ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/edge/">Edge ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/helium/">Helium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/brave/">Brave ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/vivaldi/">Vivaldi ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/thorium/">Thorium ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/opera/">Opera ポータブル版ダウンロード</a></li>
+              <li><a href="../../../ja/cse360/">360 极速浏览器 X ポータブル版</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>上流とクレジット</h2>
+            <ul class="site-footer__credits">
+              <li><span>ポータブル化レイヤー</span><a href="https://github.com/Bush2021/chrome_plus" target="_blank" rel="noopener">Bush2021/chrome_plus</a></li>
+              <li><span>Helium 上流</span><a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">imputnet/helium</a></li>
+              <li><span>ビルダーコア</span><a href="https://github.com/Piracola/ChromiumPortable" target="_blank" rel="noopener">Piracola/ChromiumPortable</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>ガイド</h2>
+            <ul>
+              <li><a href="../../../ja/guides/portable-vs-installed/">比較</a></li>
+              <li><a href="../../../ja/guides/how-to-update/">更新</a></li>
+              <li><a href="../../../ja/guides/verify-sha256/">検証</a></li>
+              <li><a href="./">ARM64</a></li>
+              <li><a href="../../../ja/guides/chrome-plus-features/">Chrome++</a></li>
+              <li><a href="../../../ja/guides/changelog/">更新履歴</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../../app.js?v=0495a3b5" defer></script>
+  </body>
+</html>

@@ -502,7 +502,6 @@
           ]
         }
       ],
-      "targetQueries": "Chrome ポータブル, portable Chrome Windows, Chrome インストール不要, Chrome++ portable",
       "anchorText": "Chrome ポータブル版ダウンロード",
       "faq": [
         {
@@ -729,7 +728,6 @@
           ]
         }
       ],
-      "targetQueries": "Edge ポータブル, portable Edge Windows, Microsoft Edge インストール不要",
       "anchorText": "Edge ポータブル版ダウンロード",
       "faq": [
         {
@@ -963,7 +961,6 @@
           ]
         }
       ],
-      "targetQueries": "Helium ポータブル, Helium ブラウザー ダウンロード, 広告ブロック Chromium, 軽量ブラウザー",
       "anchorText": "Helium ポータブル版ダウンロード",
       "faq": [
         {
@@ -1205,7 +1202,6 @@
           ]
         }
       ],
-      "targetQueries": "Brave ポータブル, Brave グリーン版, Brave インストール不要, Brave Portable, 広告ブロック ブラウザー",
       "anchorText": "Brave ポータブル版ダウンロード",
       "faq": [
         {
@@ -1443,7 +1439,6 @@
           ]
         }
       ],
-      "targetQueries": "Vivaldi ポータブル, Vivaldi グリーン版, Vivaldi インストール不要, Vivaldi Portable, カスタマイズ ブラウザー",
       "anchorText": "Vivaldi ポータブル版ダウンロード",
       "faq": [
         {
@@ -1681,7 +1676,6 @@
           ]
         }
       ],
-      "targetQueries": "Thorium ポータブル, Thorium ブラウザー ダウンロード, Thorium Portable, AVX2 ブラウザー, 高速 Chromium",
       "anchorText": "Thorium ポータブル版ダウンロード",
       "faq": [
         {
@@ -1854,7 +1848,7 @@
           "heading": "opera_elf.dll に注入している理由",
           "paragraphs": [
             "この配布物では、ポータブル化のための version.dll を opera.exe ではなく opera_elf.dll へ注入しています。",
-            "理由はデジタル署名です。実行ファイルを書き換えると署名が無効になります。opera_elf.dll 側を書き換える形にすれば、opera.exe は手つかずのまま残り、署名も有効なままです。動作としては Chrome 系と同じで、ポータブル化の効果に違いはありません。",
+            "実行ファイルを書き換えると署名が無効になります。opera_elf.dll 側を書き換える形にしているため、opera.exe は手つかずのまま残り、署名も有効なままです。動作としては Chrome 系と同じで、ポータブル化の効果に違いはありません。",
             "ビルド後の検証も、この opera_elf.dll のインポートテーブルを読んで、version.dll が相対パスで入っていることを確認する形にしています。"
           ]
         },
@@ -1925,7 +1919,6 @@
           ]
         }
       ],
-      "targetQueries": "Opera ポータブル, Opera グリーン版, Opera インストール不要, Opera Portable, 内蔵 VPN ブラウザー",
       "anchorText": "Opera ポータブル版ダウンロード",
       "faq": [
         {
@@ -2155,7 +2148,6 @@
           ]
         }
       ],
-      "targetQueries": "360极速浏览器X ポータブル, 360极速浏览器 グリーン版, 360csex インストール不要, IE 互換モード ブラウザー",
       "anchorText": "360 极速浏览器 X ポータブル版",
       "faq": [
         {

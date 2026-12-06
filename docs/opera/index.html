@@ -138,7 +138,7 @@
                 "name": "为什么注入的是 opera_elf.dll 而不是主程序？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "为了保住 opera.exe 的官方数字签名。主程序文件一个字节都不改，便携化通过辅助模块加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。"
+                  "text": "主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。"
                 }
               },
               {
@@ -644,7 +644,7 @@
           </details>
           <details class="faq__item">
             <summary>为什么注入的是 opera_elf.dll 而不是主程序？</summary>
-            <div class="faq__answer"><p>为了保住 opera.exe 的官方数字签名。主程序文件一个字节都不改，便携化通过辅助模块加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。</p></div>
+            <div class="faq__answer"><p>主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。</p></div>
           </details>
           <details class="faq__item">
             <summary>侧边栏面板会拖慢浏览器吗？</summary>

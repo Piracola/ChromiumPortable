@@ -1032,10 +1032,11 @@ def guide_jsonld(site: dict, locale: dict, code: str, guide: dict) -> dict:
                     "item": abs_url(site, locale, None),
                 },
                 {
+                    # 站点没有 /guides/ 索引页，这一级在页面上也是不可点的文本，
+                    # 所以不给 item，免得和 position 1 指向同一个 URL。
                     "@type": "ListItem",
                     "position": 2,
                     "name": guide_label(site, code),
-                    "item": abs_url(site, locale, None),
                 },
                 {
                     "@type": "ListItem",

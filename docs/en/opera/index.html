@@ -138,7 +138,7 @@
                 "name": "Why does the portable build modify opera_elf.dll instead of opera.exe?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "To keep the main executable’s digital signature valid. Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched."
+                  "text": "Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, so its digital signature stays valid, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched."
                 }
               },
               {
@@ -361,7 +361,7 @@
 
       <section class="prose">
         <h2>Why the injection target here is a DLL, not the executable</h2>
-        <p>Most browsers on this site have the portability layer injected into their main executable. Opera is one of the exceptions: the target is opera_elf.dll rather than opera.exe. The reason is signature preservation — the main executable stays exactly as Opera shipped it, so its digital signature remains valid, and the verification step asserts the import table of the module that was actually modified.</p>
+        <p>Most browsers on this site have the portability layer injected into their main executable. Opera is one of the exceptions: the target is opera_elf.dll rather than opera.exe. The main executable stays exactly as Opera shipped it, so its digital signature remains valid, and the verification step asserts the import table of the module that was actually modified.</p>
         <p>The practical consequence for you is a rule about updates: never patch the folder by mixing files from different versions. A folder assembled from more than one Opera build is the usual cause of a browser that starts to a blank window and exits. Replace the whole Opera folder from the archive, not selected files inside it.</p>
       </section>
 
@@ -462,7 +462,7 @@
           </details>
           <details class="faq__item">
             <summary>Why does the portable build modify opera_elf.dll instead of opera.exe?</summary>
-            <div class="faq__answer"><p>To keep the main executable’s digital signature valid. Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched.</p></div>
+            <div class="faq__answer"><p>Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, so its digital signature stays valid, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched.</p></div>
           </details>
           <details class="faq__item">
             <summary>My Opera starts to a blank window and exits. What is wrong?</summary>

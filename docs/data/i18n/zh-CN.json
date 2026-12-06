@@ -634,7 +634,6 @@
           ]
         }
       ],
-      "targetQueries": "Chrome 便携版, Chrome 绿色版, Chrome 免安装, 谷歌浏览器便携版, Chrome++ 便携版",
       "anchorText": "Chrome 便携版下载",
       "faq": [
         {
@@ -1007,7 +1006,6 @@
           ]
         }
       ],
-      "targetQueries": "Edge 便携版, Edge 绿色版, Edge 免安装, Microsoft Edge 便携版, Edge Portable",
       "anchorText": "Edge 便携版下载",
       "faq": [
         {
@@ -1389,7 +1387,6 @@
           ]
         }
       ],
-      "targetQueries": "Helium 便携版, Helium 浏览器下载, Helium Portable, 去遥测 Chromium, 轻量浏览器",
       "anchorText": "Helium 便携版下载",
       "faq": [
         {
@@ -1762,7 +1759,6 @@
           ]
         }
       ],
-      "targetQueries": "Brave 便携版, Brave 绿色版, Brave 免安装, Brave Portable, 去广告浏览器",
       "anchorText": "Brave 便携版下载",
       "faq": [
         {
@@ -2128,7 +2124,6 @@
           ]
         }
       ],
-      "targetQueries": "Vivaldi 便携版, Vivaldi 绿色版, Vivaldi 免安装, Vivaldi Portable, 可定制浏览器",
       "anchorText": "Vivaldi 便携版下载",
       "faq": [
         {
@@ -2512,7 +2507,6 @@
           ]
         }
       ],
-      "targetQueries": "Thorium 便携版, Thorium 浏览器下载, Thorium Portable, AVX2 浏览器, 高性能 Chromium",
       "anchorText": "Thorium 便携版下载",
       "faq": [
         {
@@ -2895,7 +2889,6 @@
           ]
         }
       ],
-      "targetQueries": "Opera 便携版, Opera 绿色版, Opera 免安装, Opera Portable, 内置 VPN 浏览器",
       "anchorText": "Opera 便携版下载",
       "faq": [
         {
@@ -2904,7 +2897,7 @@
         },
         {
           "q": "为什么注入的是 opera_elf.dll 而不是主程序？",
-          "a": "为了保住 opera.exe 的官方数字签名。主程序文件一个字节都不改，便携化通过辅助模块加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。"
+          "a": "主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。"
         },
         {
           "q": "侧边栏面板会拖慢浏览器吗？",
@@ -3255,7 +3248,6 @@
           ]
         }
       ],
-      "targetQueries": "360极速浏览器X 便携版, 360极速浏览器 绿色版, 360csex 免安装, IE 兼容模式浏览器",
       "anchorText": "360 极速浏览器 X 便携版下载",
       "faq": [
         {

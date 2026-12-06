@@ -475,8 +475,7 @@
           "q": "What happens to my extensions when I update the folder?",
           "a": "They stay, because extensions live in the Data folder alongside the profile, not in the program directory. Replace the Chrome folder, put Data back, and every extension, its settings and its signed-in state is where it was. Only extensions that bundle native helper binaries are worth checking after a major version jump; those binaries must match the browser architecture."
         }
-      ],
-      "targetQueries": "Chrome Portable, portable Chrome Windows, Chrome no install, Chrome++ portable, green edition Chrome"
+      ]
     },
     "edge": {
       "navLabel": "Edge",
@@ -681,8 +680,7 @@
           "q": "The Edge Dev archive is older than what Microsoft publishes. Why?",
           "a": "Dev is rebuilt on a weekly rhythm rather than on every upstream publish, so the archive can lag the newest Dev build by days. If you need the exact current Dev build, it will not be here the same hour Microsoft ships it."
         }
-      ],
-      "targetQueries": "Edge Portable, portable Edge Windows, Microsoft Edge no install, Edge green edition"
+      ]
     },
     "helium": {
       "navLabel": "Helium",
@@ -880,8 +878,7 @@
           "q": "Do Chrome Web Store extensions work in Helium?",
           "a": "Yes. Helium is Chromium under the surface, so extensions from the Chrome Web Store install the same way they do in Chrome. The exceptions are extensions that depend on Google services Helium has removed — those install but cannot do their job, and the failure usually shows up as a sign-in error rather than an install error."
         }
-      ],
-      "targetQueries": "Helium Portable, Helium browser download, de-Googled Chromium, lightweight browser, ad-block Chromium"
+      ]
     },
     "brave": {
       "navLabel": "Brave",
@@ -1092,8 +1089,7 @@
           "q": "My bookmarks and Shields exceptions disappeared after an update. What went wrong?",
           "a": "The Data folder was not carried across. Preferences, Shields exceptions and bookmarks all live in Data in the extraction root, not inside the Brave folder. If you extract the new Brave folder and skip restoring Data, you get a clean profile. Restore the backup you took before deleting the old folder and everything comes back."
         }
-      ],
-      "targetQueries": "Brave Portable, Brave portable Windows, Brave no install, Brave green edition, ad-blocking browser"
+      ]
     },
     "vivaldi": {
       "navLabel": "Vivaldi",
@@ -1299,8 +1295,7 @@
           "q": "Vivaldi starts more slowly than Chrome here. Is the portable build at fault?",
           "a": "Almost certainly not. Vivaldi loads considerably more of its own interface, panel and command machinery at startup than plain Chromium does, and that cost exists in the installed version too. The portability layer adds a DLL load, not a startup routine. If startup got dramatically worse after an update rather than gradually, check that you restored Data rather than starting on a fresh profile."
         }
-      ],
-      "targetQueries": "Vivaldi Portable, Vivaldi portable Windows, Vivaldi no install, Vivaldi green edition, customizable browser"
+      ]
     },
     "thorium": {
       "navLabel": "Thorium",
@@ -1504,8 +1499,7 @@
           "q": "Can I get a non-AVX2 build from here?",
           "a": "No. Only the AVX2 x64 build and the ARM64 build are published. Upstream ships prebuilt SSE3 and SSE4 Windows archives on its own Release page, but this product line does not repackage them — and taken from upstream directly, an archive has no portability layer: no Chrome++ injection, no launcher batch file, and the profile does not stay in the extraction folder."
         }
-      ],
-      "targetQueries": "Thorium Portable, Thorium browser download, Thorium portable Windows, AVX2 browser, high-performance Chromium"
+      ]
     },
     "opera": {
       "navLabel": "Opera",
@@ -1593,7 +1587,7 @@
         {
           "heading": "Why the injection target here is a DLL, not the executable",
           "paragraphs": [
-            "Most browsers on this site have the portability layer injected into their main executable. Opera is one of the exceptions: the target is opera_elf.dll rather than opera.exe. The reason is signature preservation — the main executable stays exactly as Opera shipped it, so its digital signature remains valid, and the verification step asserts the import table of the module that was actually modified.",
+            "Most browsers on this site have the portability layer injected into their main executable. Opera is one of the exceptions: the target is opera_elf.dll rather than opera.exe. The main executable stays exactly as Opera shipped it, so its digital signature remains valid, and the verification step asserts the import table of the module that was actually modified.",
             "The practical consequence for you is a rule about updates: never patch the folder by mixing files from different versions. A folder assembled from more than one Opera build is the usual cause of a browser that starts to a blank window and exits. Replace the whole Opera folder from the archive, not selected files inside it."
           ]
         },
@@ -1696,7 +1690,7 @@
         },
         {
           "q": "Why does the portable build modify opera_elf.dll instead of opera.exe?",
-          "a": "To keep the main executable’s digital signature valid. Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched."
+          "a": "Injecting into a DLL leaves opera.exe byte-for-byte as Opera shipped it, so its digital signature stays valid, while the portability layer still loads. Verification then asserts the import table of the module that was actually changed, rather than the one nobody touched."
         },
         {
           "q": "My Opera starts to a blank window and exits. What is wrong?",
@@ -1706,8 +1700,7 @@
           "q": "Can I use the sidebar messaging services without signing in to Opera?",
           "a": "The sidebar services authenticate individually with their own providers, so using them does not require an Opera account. Signing in to Opera itself is a separate thing that enables sync. Both work the same as in an installed copy, and both leave credentials inside the Data folder — which is the part to think about if the folder travels on a stick."
         }
-      ],
-      "targetQueries": "Opera Portable, Opera portable Windows, Opera no install, Opera green edition, browser with built-in VPN"
+      ]
     },
     "cse360": {
       "navLabel": "360极速X",
@@ -1907,8 +1900,7 @@
           "q": "Can I verify the download against 360’s own checksum?",
           "a": "No, because 360 does not publish one next to its installer. The only published hash is the SHA256 of the archive produced here, which confirms the file arrived intact and matches what the build produced. The public build log records what was downloaded and when. Vivaldi is the other product line here without an upstream digest."
         }
-      ],
-      "targetQueries": "360 极速浏览器 X Portable, 360 极速浏览器 green edition, 360csex no install, IE compatibility mode browser"
+      ]
     }
   },
   "faq": {

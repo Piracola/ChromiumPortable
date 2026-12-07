@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import html
 import json
@@ -21,6 +22,12 @@ DATA = DOCS / "data"
 SITE_JSON = DATA / "site.json"
 I18N_DIR = DATA / "i18n"
 RELEASES_JSON = DATA / "releases.json"
+LASTMOD_JSON = DATA / "lastmod.json"
+
+# 页脚那行「版本数据更新于 X」在 footer_html 里生成，比对内容变化时要先抹掉里面的日期。
+FOOTER_STAMP_RE = re.compile(r'(<p class="site-footer__stamp">)(.*?)(</p>)')
+STAMP_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+LASTMOD_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 GITHUB_RELEASES_API = "https://api.github.com/repos/{owner}/{repo}/releases?per_page=10"
 
@@ -1451,33 +1458,39 @@ def render_page(site: dict, locale: dict, code: str, page: dict, releases: dict)
 """
 
 
-def render_sitemap(site: dict, releases: dict) -> str:
-    lastmod = releases.get("fetchedAt") or ""
+def render_sitemap(site: dict, lastmod: dict[str, str]) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
         ' xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
 
-    entries: list[tuple[str, float, str | None, str]] = []
+    entries: list[tuple[str, float, str | None, str, dict]] = []
     for locale in locales(site):
-        prefix = locale["path"]
-        entries.append((f"{site['meta']['siteUrl']}{prefix}", 1.0, None, ""))
+        base = site["meta"]["siteUrl"]
+        entries.append((f"{base}{page_dir(locale, None)}", 1.0, None, "", locale))
         for page in site["pages"]:
             entries.append(
-                (f"{site['meta']['siteUrl']}{prefix}{page['slug']}/", 0.9, page["slug"], "")
+                (
+                    f"{base}{page_dir(locale, page['slug'])}",
+                    0.9,
+                    page["slug"],
+                    "",
+                    locale,
+                )
             )
         for guide in all_guides(site, locale["code"]):
             entries.append(
                 (
-                    f"{site['meta']['siteUrl']}{prefix}{GUIDES_SUBDIR}{guide['slug']}/",
+                    f"{base}{page_dir(locale, guide['slug'], GUIDES_SUBDIR)}",
                     0.8,
                     guide["slug"],
                     GUIDES_SUBDIR,
+                    locale,
                 )
             )
 
-    for url, priority, slug, subdir in entries:
+    for url, priority, slug, subdir, locale in entries:
         lines.append("  <url>")
         lines.append(f"    <loc>{url}</loc>")
         targets = guide_locales(site, slug) if (subdir and slug) else locales(site)
@@ -1491,8 +1504,9 @@ def render_sitemap(site: dict, releases: dict) -> str:
         lines.append(
             f'    <xhtml:link rel="alternate" hreflang="x-default" href="{abs_url(site, x_default, slug, subdir)}" />'
         )
-        if lastmod:
-            lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        stamp = lastmod.get(page_dir(locale, slug, subdir))
+        if stamp:
+            lines.append(f"    <lastmod>{stamp}</lastmod>")
         lines.append("    <changefreq>daily</changefreq>")
         lines.append(f"    <priority>{priority}</priority>")
         lines.append("  </url>")
@@ -1502,10 +1516,8 @@ def render_sitemap(site: dict, releases: dict) -> str:
 
 
 
-def build_outputs(site: dict, releases: dict) -> dict[Path, str]:
-    outputs: dict[Path, str] = {
-        DOCS / "sitemap.xml": render_sitemap(site, releases),
-    }
+def build_pages(site: dict, releases: dict) -> dict[Path, str]:
+    outputs: dict[Path, str] = {}
     for locale in locales(site):
         code = locale["code"]
         prefix = locale["path"]
@@ -1519,6 +1531,67 @@ def build_outputs(site: dict, releases: dict) -> dict[Path, str]:
             out = DOCS / prefix / GUIDES_SUBDIR / guide["slug"] / "index.html"
             outputs[out] = render_guide(site, locale, code, guide, releases)
     return outputs
+
+
+def content_signature(html: str) -> str:
+    """判断「内容有没有变」用的签名：把页脚那行里的日期抹掉，文案本身留着。
+
+    页脚的「版本数据更新于 X」跟着上游发版天天变，但那只是数据抓取时间，
+    和版权日期同理，不算 Google 说的重大更新。不抹掉的话，上游一发版，
+    45 个页面会全被判定为已更新。留着文案是为了改页脚文案时仍然算更新。
+    """
+    return FOOTER_STAMP_RE.sub(
+        lambda m: m.group(1) + STAMP_DATE_RE.sub("", m.group(2)) + m.group(3), html
+    )
+
+
+def load_lastmod() -> dict[str, str]:
+    if not LASTMOD_JSON.exists():
+        return {}
+    try:
+        data = load_json(LASTMOD_JSON)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise SystemExit(f"{LASTMOD_JSON.relative_to(DOCS)} 不是合法的 UTF-8 JSON：{exc}") from exc
+    if not isinstance(data, dict):
+        raise SystemExit(f"{LASTMOD_JSON.relative_to(DOCS)} 必须是一个对象（页面路径 -> 日期）")
+    for key, value in data.items():
+        if not isinstance(value, str) or not LASTMOD_DATE_RE.fullmatch(value):
+            raise SystemExit(
+                f"{LASTMOD_JSON.relative_to(DOCS)} 的 {key!r} 不是 YYYY-MM-DD 格式的日期：{value!r}"
+            )
+        try:
+            datetime.date.fromisoformat(value)
+        except ValueError:
+            raise SystemExit(
+                f"{LASTMOD_JSON.relative_to(DOCS)} 的 {key!r} 不是真实存在的日期：{value!r}"
+            ) from None
+    return data
+
+
+def page_lastmod(pages: dict[Path, str], previous: dict[str, str]) -> dict[str, str]:
+    """每个页面自己的 lastmod：内容变了才记今天，没变就沿用上一次的日期。
+
+    Google 只在 lastmod「持续且可验证地准确」时才采用它。给全部页面写同一个日期
+    （比如上游最新发版日）会让指南页这类内容没变的页面谎报更新，信号就废了。
+    内容没变又没有任何历史记录的页面不写日期，sitemap 里也就不出 <lastmod>：
+    宁可不说，也不要谎报。
+    """
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    result: dict[str, str] = {}
+    for path, content in pages.items():
+        if path.name != "index.html":
+            continue
+        parent = path.parent.relative_to(DOCS).as_posix()
+        key = "" if parent == "." else f"{parent}/"
+        unchanged = path.exists() and content_signature(
+            path.read_text(encoding="utf-8")
+        ) == content_signature(content)
+        if unchanged:
+            if key in previous:
+                result[key] = previous[key]
+        else:
+            result[key] = today
+    return result
 
 
 def main() -> int:
@@ -1540,13 +1613,18 @@ def main() -> int:
     else:
         releases = load_json(RELEASES_JSON) if RELEASES_JSON.exists() else {}
 
-    outputs = build_outputs(site, releases)
+    pages = build_pages(site, releases)
+    lastmod = page_lastmod(pages, load_lastmod())
+    outputs = {DOCS / "sitemap.xml": render_sitemap(site, lastmod), **pages}
+    lastmod_text = json.dumps(lastmod, ensure_ascii=False, indent=2) + "\n"
 
     if args.check:
         stale = []
         for path, content in outputs.items():
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 stale.append(path.relative_to(DOCS).as_posix())
+        if not LASTMOD_JSON.exists() or LASTMOD_JSON.read_text(encoding="utf-8") != lastmod_text:
+            stale.append(LASTMOD_JSON.relative_to(DOCS).as_posix())
         if stale:
             print("以下文件与 data/site.json 不同步，请运行 python tools/generate.py：", file=sys.stderr)
             for name in stale:
@@ -1561,6 +1639,8 @@ def main() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
         print(f"已生成 {path.relative_to(DOCS).as_posix()}")
+    LASTMOD_JSON.write_text(lastmod_text, encoding="utf-8")
+    print(f"已生成 {LASTMOD_JSON.relative_to(DOCS).as_posix()}")
     return 0
 
 

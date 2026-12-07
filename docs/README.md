@@ -15,6 +15,7 @@ docs/
 ├── data/site.json        # 技术字段：站点元信息、仓库、构建目标、页面清单
 ├── data/i18n/*.json      # 文案，按语言拆开（zh-CN / en / ja），三语可各自独立修改
 ├── data/releases.json    # 由脚本抓取的各仓库最新 Release（版本 / 体积 / 日期 / SHA256）
+├── data/lastmod.json     # 每个页面自己的 lastmod，由生成器按产物实际变化维护，不要手改
 ├── tools/generate.py     # 渲染器：产出下面所有 HTML 与 sitemap.xml
 ├── tools/make_og.py      # 生成 assets/og.png 社交预览图（本地手动跑）
 ├── index.html            # ← 生成产物（中文首页），不要手改
@@ -39,6 +40,14 @@ python tools/generate.py --check    # 只校验产物是否与数据源同步（
 ```
 
 `--check` 由 `.github/workflows/docs-site.yml` 在每次改动 `docs/` 时执行，手改产物会导致 CI 失败。
+
+`data/lastmod.json` 记的是每个页面自己「上次重大更新」的日期，sitemap 的 `<lastmod>` 从它取值。
+生成器的做法是拿渲染结果和磁盘上已提交的 HTML 比对：内容变了就记今天，没变就沿用旧日期。
+比对前会先抹掉页脚的「版本数据更新于 X」——那行跟着上游发版天天变，但和版权日期同理，不算重大更新；
+不抹掉的话上游一发版，45 个页面会全被判定为已更新。
+别把 lastmod 改回全局一个日期（比如上游最新发版日）——Google 只在 lastmod「持续且可验证地准确」时才采用它，
+指南页这类内容没变的页面一旦跟着上游发版天天跳，这个信号就废了。
+内容没变又没有任何历史记录的页面不写日期，sitemap 里也就不出 `<lastmod>`。
 页面内容全部预渲染成静态 HTML，`app.js` 只负责交互，禁用 JavaScript 时页面依然完整可读。
 
 ## 版本号从哪来
@@ -51,8 +60,8 @@ $env:GITHUB_TOKEN="<token>"          # 可选，避开未认证的 60 次/小时
 python tools/generate.py --fetch-releases
 ```
 
-同一个工作流每天定时跑一次并自动提交，所以页面版本号会自己跟上，`sitemap.xml` 的 `lastmod`
-也取自这份数据。抓取失败时保留上一次的结果，不会把页面清空。
+同一个工作流每天定时跑一次并自动提交，所以页面版本号会自己跟上。抓取失败时保留上一次的结果，
+不会把页面清空。
 
 ## 新增一个浏览器
 

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05",
+  "fetchedAt": "2026-12-07",
   "repos": {
     "chrome": {
       "tag": "v158.0.8127.108",
@@ -152,21 +152,21 @@
       ]
     },
     "opera": {
-      "tag": "v141.0.6089.55",
-      "publishedAt": "2026-12-04T11:54:15Z",
-      "htmlUrl": "https://github.com/Piracola/Opera_Portable/releases/tag/v141.0.6089.55",
+      "tag": "v142.0.6098.9",
+      "publishedAt": "2026-12-07T18:49:56Z",
+      "htmlUrl": "https://github.com/Piracola/Opera_Portable/releases/tag/v142.0.6098.9",
       "assets": [
         {
-          "name": "Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z",
-          "size": 133179741,
-          "url": "https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z",
-          "digest": "sha256:199d2af79ef366ccdaf5fc200812574f0496a2d527b2cdb85c5425a81331983c"
+          "name": "Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+          "size": 134792356,
+          "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+          "digest": "sha256:8d11ce7003f892245a37ab9bf61a2c40c89ead7bb4b50a90d2e8df51e28c8a28"
         },
         {
-          "name": "Opera_Portable_x64_141.0.6089.55_2026-12-04.7z",
-          "size": 144946073,
-          "url": "https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_x64_141.0.6089.55_2026-12-04.7z",
-          "digest": "sha256:a7ecfbaf729518e41570576dad8a9b765a612582974cd51abdfdf92f5d289a57"
+          "name": "Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+          "size": 146749308,
+          "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+          "digest": "sha256:670368679f6aa369cd85108b2b04782fdbac3cf67a4ff9201f216fe37c525d58"
         }
       ]
     },
@@ -330,20 +330,20 @@
       "publishedAt": "2026-11-29T07:33:23Z"
     },
     "opera-stable": {
-      "version": "141.0.6089.55",
-      "assetName": "Opera_Portable_x64_141.0.6089.55_2026-12-04.7z",
-      "size": 144946073,
-      "url": "https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_x64_141.0.6089.55_2026-12-04.7z",
-      "sha256": "a7ecfbaf729518e41570576dad8a9b765a612582974cd51abdfdf92f5d289a57",
-      "publishedAt": "2026-12-04T11:54:15Z"
+      "version": "142.0.6098.9",
+      "assetName": "Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+      "size": 146749308,
+      "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+      "sha256": "670368679f6aa369cd85108b2b04782fdbac3cf67a4ff9201f216fe37c525d58",
+      "publishedAt": "2026-12-07T18:49:56Z"
     },
     "opera-stable-arm64": {
-      "version": "141.0.6089.55",
-      "assetName": "Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z",
-      "size": 133179741,
-      "url": "https://github.com/Piracola/Opera_Portable/releases/download/v141.0.6089.55/Opera_Portable_arm64_141.0.6089.55_2026-12-04.7z",
-      "sha256": "199d2af79ef366ccdaf5fc200812574f0496a2d527b2cdb85c5425a81331983c",
-      "publishedAt": "2026-12-04T11:54:15Z"
+      "version": "142.0.6098.9",
+      "assetName": "Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+      "size": 134792356,
+      "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+      "sha256": "8d11ce7003f892245a37ab9bf61a2c40c89ead7bb4b50a90d2e8df51e28c8a28",
+      "publishedAt": "2026-12-07T18:49:56Z"
     },
     "cse360-stable": {
       "version": "23.1.1312.64",
@@ -945,6 +945,14 @@
     ],
     "opera-stable": [
       {
+        "version": "142.0.6098.9",
+        "publishedAt": "2026-12-07T18:49:56Z",
+        "assetName": "Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+        "size": 146749308,
+        "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_x64_142.0.6098.9_2026-12-07.7z",
+        "sha256": "670368679f6aa369cd85108b2b04782fdbac3cf67a4ff9201f216fe37c525d58"
+      },
+      {
         "version": "141.0.6089.55",
         "publishedAt": "2026-12-04T11:54:15Z",
         "assetName": "Opera_Portable_x64_141.0.6089.55_2026-12-04.7z",
@@ -962,6 +970,14 @@
       }
     ],
     "opera-stable-arm64": [
+      {
+        "version": "142.0.6098.9",
+        "publishedAt": "2026-12-07T18:49:56Z",
+        "assetName": "Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+        "size": 134792356,
+        "url": "https://github.com/Piracola/Opera_Portable/releases/download/v142.0.6098.9/Opera_Portable_arm64_142.0.6098.9_2026-12-07.7z",
+        "sha256": "8d11ce7003f892245a37ab9bf61a2c40c89ead7bb4b50a90d2e8df51e28c8a28"
+      },
       {
         "version": "141.0.6089.55",
         "publishedAt": "2026-12-04T11:54:15Z",

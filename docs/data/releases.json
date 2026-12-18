@@ -33,45 +33,45 @@
       ]
     },
     "edge": {
-      "tag": "v159.0.4402.55",
+      "tag": "v159.0.4402.70",
       "publishedAt": "2026-12-12T01:59:31Z",
-      "htmlUrl": "https://github.com/Piracola/Edge_Portable/releases/tag/v159.0.4402.55",
+      "htmlUrl": "https://github.com/Piracola/Edge_Portable/releases/tag/v159.0.4402.70",
       "assets": [
         {
-          "name": "Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-          "size": 242249990,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-          "digest": "sha256:86c11725464d746983650fad99312f3b7b971ca48215539d382ad19db2c3ce42"
+          "name": "Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+          "size": 241834723,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+          "digest": "sha256:199a8071dae387d860ba6047057fe0849eac6438487391da4342d616cd30d255"
         },
         {
-          "name": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-          "size": 242049465,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-          "digest": "sha256:42f0cd636819fefe5003c0a02406a103804dea4d1e182f63662200dc2bd67444"
+          "name": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+          "size": 242049464,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+          "digest": "sha256:7b7e39d5bac45f30b370640749f10ae470a833e5e64cdee6fa64307810cbfaa6"
         },
         {
-          "name": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-          "size": 240413321,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-          "digest": "sha256:7487a81f42ac9ebe41a0bb61da9dfd9423bf4a629acd14f29708d087cc30b4a5"
+          "name": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+          "size": 240413325,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+          "digest": "sha256:12887cafa30596b7d999ba6fc4b0fa82c449c87f772b13bdc598801ddebfd67c"
         },
         {
-          "name": "Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-          "size": 281954352,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-          "digest": "sha256:80a3b4c89c633ea186b9296acd18579671e553fdf87ea71911b69cf70aa88019"
+          "name": "Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+          "size": 281807489,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+          "digest": "sha256:14b7ad7ed352edaec62083b5fc49951904f33514069aa5375fe35e73bfd6cb52"
         },
         {
-          "name": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
+          "name": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
           "size": 282410759,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
-          "digest": "sha256:bf560e9821dfac24c10473be3b541e782484aede789e643c27c0a227ff9daf4a"
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
+          "digest": "sha256:e837767f224edf5aec7f3242c6c336239ecaa3cb01af47355fca258e971682a5"
         },
         {
-          "name": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-          "size": 284862498,
-          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-          "digest": "sha256:9541aa03a21c616607680c7bec00605dc8948f4a148cbaba61788e058584f95e"
+          "name": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+          "size": 284862499,
+          "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+          "digest": "sha256:28e49bc3841ea5c0d98342858afb80bc6f699361bf85d2b1d4f0d7f842a15ea2"
         }
       ]
     },
@@ -218,19 +218,19 @@
       "publishedAt": "2026-12-09T03:35:51Z"
     },
     "edge-stable": {
-      "version": "159.0.4402.55",
-      "assetName": "Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-      "size": 281954352,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-      "sha256": "80a3b4c89c633ea186b9296acd18579671e553fdf87ea71911b69cf70aa88019",
+      "version": "159.0.4402.70",
+      "assetName": "Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+      "size": 281807489,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+      "sha256": "14b7ad7ed352edaec62083b5fc49951904f33514069aa5375fe35e73bfd6cb52",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "edge-stable-arm64": {
-      "version": "159.0.4402.55",
-      "assetName": "Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-      "size": 242249990,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-      "sha256": "86c11725464d746983650fad99312f3b7b971ca48215539d382ad19db2c3ce42",
+      "version": "159.0.4402.70",
+      "assetName": "Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+      "size": 241834723,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+      "sha256": "199a8071dae387d860ba6047057fe0849eac6438487391da4342d616cd30d255",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "helium-stable": {
@@ -251,34 +251,34 @@
     },
     "edge-beta": {
       "version": "160.0.4443.21",
-      "assetName": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
+      "assetName": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
       "size": 282410759,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
-      "sha256": "bf560e9821dfac24c10473be3b541e782484aede789e643c27c0a227ff9daf4a",
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
+      "sha256": "e837767f224edf5aec7f3242c6c336239ecaa3cb01af47355fca258e971682a5",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "edge-beta-arm64": {
       "version": "160.0.4443.21",
-      "assetName": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-      "size": 242049465,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-      "sha256": "42f0cd636819fefe5003c0a02406a103804dea4d1e182f63662200dc2bd67444",
+      "assetName": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+      "size": 242049464,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+      "sha256": "7b7e39d5bac45f30b370640749f10ae470a833e5e64cdee6fa64307810cbfaa6",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "edge-dev": {
       "version": "161.0.4465.0",
-      "assetName": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-      "size": 284862498,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-      "sha256": "9541aa03a21c616607680c7bec00605dc8948f4a148cbaba61788e058584f95e",
+      "assetName": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+      "size": 284862499,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+      "sha256": "28e49bc3841ea5c0d98342858afb80bc6f699361bf85d2b1d4f0d7f842a15ea2",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "edge-dev-arm64": {
       "version": "161.0.4465.0",
-      "assetName": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-      "size": 240413321,
-      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-      "sha256": "7487a81f42ac9ebe41a0bb61da9dfd9423bf4a629acd14f29708d087cc30b4a5",
+      "assetName": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+      "size": 240413325,
+      "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+      "sha256": "12887cafa30596b7d999ba6fc4b0fa82c449c87f772b13bdc598801ddebfd67c",
       "publishedAt": "2026-12-12T01:59:31Z"
     },
     "brave-stable": {
@@ -573,12 +573,12 @@
     ],
     "edge-stable": [
       {
-        "version": "159.0.4402.55",
+        "version": "159.0.4402.70",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-        "size": 281954352,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_159.0.4402.55_2026-12-17.7z",
-        "sha256": "80a3b4c89c633ea186b9296acd18579671e553fdf87ea71911b69cf70aa88019"
+        "assetName": "Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+        "size": 281807489,
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_159.0.4402.70_2026-12-18.7z",
+        "sha256": "14b7ad7ed352edaec62083b5fc49951904f33514069aa5375fe35e73bfd6cb52"
       },
       {
         "version": "158.0.4370.61",
@@ -655,12 +655,12 @@
     ],
     "edge-stable-arm64": [
       {
-        "version": "159.0.4402.55",
+        "version": "159.0.4402.70",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-        "size": 242249990,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_159.0.4402.55_2026-12-17.7z",
-        "sha256": "86c11725464d746983650fad99312f3b7b971ca48215539d382ad19db2c3ce42"
+        "assetName": "Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+        "size": 241834723,
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_159.0.4402.70_2026-12-18.7z",
+        "sha256": "199a8071dae387d860ba6047057fe0849eac6438487391da4342d616cd30d255"
       },
       {
         "version": "158.0.4370.61",
@@ -683,10 +683,10 @@
       {
         "version": "160.0.4443.21",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
+        "assetName": "Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
         "size": 282410759,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-17.7z",
-        "sha256": "bf560e9821dfac24c10473be3b541e782484aede789e643c27c0a227ff9daf4a"
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Beta_160.0.4443.21_2026-12-18.7z",
+        "sha256": "e837767f224edf5aec7f3242c6c336239ecaa3cb01af47355fca258e971682a5"
       },
       {
         "version": "160.0.4443.8",
@@ -701,10 +701,10 @@
       {
         "version": "160.0.4443.21",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-        "size": 242049465,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-17.7z",
-        "sha256": "42f0cd636819fefe5003c0a02406a103804dea4d1e182f63662200dc2bd67444"
+        "assetName": "Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+        "size": 242049464,
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Beta_160.0.4443.21_2026-12-18.7z",
+        "sha256": "7b7e39d5bac45f30b370640749f10ae470a833e5e64cdee6fa64307810cbfaa6"
       },
       {
         "version": "160.0.4443.8",
@@ -719,10 +719,10 @@
       {
         "version": "161.0.4465.0",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-        "size": 284862498,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-17.7z",
-        "sha256": "9541aa03a21c616607680c7bec00605dc8948f4a148cbaba61788e058584f95e"
+        "assetName": "Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+        "size": 284862499,
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_Win64_Dev_161.0.4465.0_2026-12-18.7z",
+        "sha256": "28e49bc3841ea5c0d98342858afb80bc6f699361bf85d2b1d4f0d7f842a15ea2"
       },
       {
         "version": "161.0.4451.0",
@@ -737,10 +737,10 @@
       {
         "version": "161.0.4465.0",
         "publishedAt": "2026-12-12T01:59:31Z",
-        "assetName": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-        "size": 240413321,
-        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.55/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-17.7z",
-        "sha256": "7487a81f42ac9ebe41a0bb61da9dfd9423bf4a629acd14f29708d087cc30b4a5"
+        "assetName": "Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+        "size": 240413325,
+        "url": "https://github.com/Piracola/Edge_Portable/releases/download/v159.0.4402.70/Edge_Portable_arm64_Dev_161.0.4465.0_2026-12-18.7z",
+        "sha256": "12887cafa30596b7d999ba6fc4b0fa82c449c87f772b13bdc598801ddebfd67c"
       },
       {
         "version": "161.0.4451.0",

@@ -1,32 +1,39 @@
-//! The XML POST body, channel appid/ap table and the `nextversion=""` field
+//! The XML POST body shape, channel appid/ap values and the `nextversion=""` field
 //! are frozen verbatim - the Omaha server is sensitive to those exact strings
 //! (migration doc S4.3).
+//!
+//! The `<os version>` is not frozen: it must be a Windows build Chrome still
+//! serves. Chrome 161 (beta 2026-12-16) stopped offering updates below Windows 10
+//! 1809 (build 17763) and answers `status="noupdate"` without a manifest.
+//! `version="10.0"` parses as 10.0.0.0 and now hits that.
 
 use anyhow::{bail, Result};
 use serde_json::{json, Value};
 
 pub const DEFAULT_UPDATE_URL: &str = "https://tools.google.com/service/update2";
 
-/// CHANNELS attribute strings are frozen byte-for-byte (Omaha server contract).
+/// CHANNELS attributes: appid/ap values are frozen byte-for-byte (Omaha server
+/// contract), while the reported `<os version>` tracks Chrome's minimum supported
+/// Windows build.
 pub const CHANNELS: [(&str, &str, &str); 4] = [
     (
         "win_stable_x64",
-        "platform=\"win\" version=\"10.0\" sp=\"\" arch=\"x64\"",
+        "platform=\"win\" version=\"10.0.26100.1742\" sp=\"\" arch=\"x64\"",
         "appid=\"{8A69D345-D564-463C-AFF1-A69D9E530F96}\" version=\"\" nextversion=\"\" lang=\"en\" brand=\"\" installage=\"-1\" installdate=\"-1\" iid=\"{11111111-1111-1111-1111-111111111111}\"",
     ),
     (
         "win_beta_x64",
-        "platform=\"win\" version=\"10.0\" arch=\"x64\"",
+        "platform=\"win\" version=\"10.0.26100.1742\" arch=\"x64\"",
         "appid=\"{8A69D345-D564-463C-AFF1-A69D9E530F96}\" ap=\"x64-beta-multi-chrome\"",
     ),
     (
         "win_dev_x64",
-        "platform=\"win\" version=\"10.0\" arch=\"x64\"",
+        "platform=\"win\" version=\"10.0.26100.1742\" arch=\"x64\"",
         "appid=\"{8A69D345-D564-463C-AFF1-A69D9E530F96}\" ap=\"x64-dev-multi-chrome\"",
     ),
     (
         "win_canary_x64",
-        "platform=\"win\" version=\"10.0\" arch=\"x64\"",
+        "platform=\"win\" version=\"10.0.26100.1742\" arch=\"x64\"",
         "appid=\"{4EA16AC7-FD5A-47C3-875B-DBF4A2008C20}\" ap=\"x64-canary\"",
     ),
 ];
@@ -467,5 +474,25 @@ mod tests {
         assert!(body.contains("    <data name=\"install\" index=\"empty\"/>"));
         assert!(body.ends_with("</request>"));
         assert!(body.contains("nextversion=\"\""));
+    }
+
+    #[test]
+    fn channel_os_versions_are_supported_windows_builds() {
+        for (channel, os, _) in CHANNELS {
+            let version = os
+                .split("version=\"")
+                .nth(1)
+                .and_then(|rest| rest.split('"').next())
+                .unwrap_or_else(|| panic!("{channel}: missing os version"));
+            let build: u32 = version
+                .split('.')
+                .nth(2)
+                .and_then(|part| part.parse().ok())
+                .unwrap_or(0);
+            assert!(
+                build >= 17763,
+                "{channel}: os version {version} is below Chrome 161's Windows 10 1809 floor"
+            );
+        }
     }
 }

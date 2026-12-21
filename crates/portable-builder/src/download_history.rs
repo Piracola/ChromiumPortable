@@ -302,8 +302,10 @@ mod tests {
 
     #[test]
     fn unknown_version_is_rejected() {
-        let mut history = DownloadHistory::default();
-        history.version = 2;
+        let history = DownloadHistory {
+            version: 2,
+            ..Default::default()
+        };
         assert!(history.validate().is_err());
     }
 }

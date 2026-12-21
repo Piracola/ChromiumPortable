@@ -4,6 +4,7 @@ use anyhow::{anyhow, bail, Result};
 use regex::RegexBuilder;
 use serde_json::Value;
 
+use crate::download_history::{self, DownloadHistory};
 use crate::github_env::{build_run_url, write_env};
 use crate::log_fmt::info;
 use crate::tools::human_size;
@@ -157,7 +158,7 @@ pub fn github_headers() -> Vec<(String, String)> {
 /// reqwest 默认不发——迁移时这条隐式依赖，在客户端构造处统一补上。
 pub const DEFAULT_USER_AGENT: &str = "portable-builder/2";
 
-fn api_client() -> Result<reqwest::blocking::Client> {
+pub(crate) fn api_client() -> Result<reqwest::blocking::Client> {
     Ok(reqwest::blocking::Client::builder()
         .user_agent(DEFAULT_USER_AGENT)
         .timeout(std::time::Duration::from_secs(60))
@@ -904,29 +905,37 @@ pub fn download_release_asset(asset: &Value, destination: &Path) -> Result<PathB
     Ok(destination.to_path_buf())
 }
 
-pub fn delete_target_assets(release_id: i64, target: &Value) -> Result<()> {
+/// 在删除旧附件之前，把它们此刻的 download_count 记进账本。
+/// 删除之后 GitHub 就不再提供这个附件的计数了。
+/// 返回值就是接下来要按 id 删掉的那份列表；不要重新匹配，否则两次请求之间
+/// 新冒出来的附件会没记账就被删。
+pub fn snapshot_target_download_counts(
+    release_id: i64,
+    target: &Value,
+    history: &mut DownloadHistory,
+) -> Result<Vec<Value>> {
     let assets = get_release_assets(release_id)?;
-    let (matches, description) = matching_assets_for_target(&assets, target)?;
-    let mut deleted = 0usize;
+    let (matches, _) = matching_assets_for_target(&assets, target)?;
     for asset in &matches {
+        history.record_asset(asset)?;
+    }
+    Ok(matches.into_iter().cloned().collect())
+}
+
+/// 只删刚才已经记进账本的附件 id。失败时快照还在，下一次更新会重新记账后重试。
+pub fn delete_snapshotted_assets(assets: &[Value]) -> Result<()> {
+    let mut deleted = 0usize;
+    for asset in assets {
         let name = asset.get("name").and_then(Value::as_str).unwrap_or("");
         info(format!("Deleting old asset: {name}"));
-        let id = asset.get("id").and_then(Value::as_i64).unwrap_or_default();
+        let id = asset
+            .get("id")
+            .and_then(Value::as_i64)
+            .ok_or_else(|| anyhow!("旧附件缺少 id: {name}"))?;
         delete_release_asset(id)?;
         deleted += 1;
     }
-
-    let target_label = target_str(target, "target")
-        .or_else(|| target_str(target, "name"))
-        .unwrap_or("target");
-    if deleted == 0 {
-        info(format!(
-            "Deleted 0 old assets for {target_label} using {}.",
-            description.unwrap_or_else(|| "no matcher".to_string())
-        ));
-    } else {
-        info(format!("Deleted {deleted} old assets for {target_label}."));
-    }
+    info(format!("Deleted {deleted} old assets."));
     Ok(())
 }
 
@@ -939,7 +948,12 @@ pub fn update_release(target: &Value, workdir: &Path) -> Result<()> {
     let release_id: i64 = release_id.parse()?;
 
     let release_info = render_release(target, workdir, None, None)?;
-    delete_target_assets(release_id, target)?;
+    let mut history = DownloadHistory::load(workdir)?;
+    let assets_to_delete = snapshot_target_download_counts(release_id, target, &mut history)?;
+    if !assets_to_delete.is_empty() {
+        download_history::persist(workdir, &history)?;
+    }
+    delete_snapshotted_assets(&assets_to_delete)?;
 
     let repo = std::env::var("GITHUB_REPOSITORY").unwrap_or_default();
     let body = std::fs::read_to_string(

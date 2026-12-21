@@ -103,42 +103,42 @@ Chromium 系和 Firefox 系各有一个构建核心，两个仓库独立维护�
 [link-repo]: https://github.com/Piracola/ChromiumPortable
 
 [badge-chrome-release]: https://img.shields.io/github/v/release/Piracola/Chrome-Portable?display_name=tag&style=flat-square&color=d8653f&label=
-[badge-chrome-downloads]: https://img.shields.io/github/downloads/Piracola/Chrome-Portable/total?style=flat-square&color=2ea043&label=
+[badge-chrome-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fchrome.json&style=flat-square&color=2ea043&label=
 [badge-chrome-stars]: https://img.shields.io/github/stars/Piracola/Chrome-Portable?style=flat-square&color=2f81f7&label=
 [link-chrome]: https://github.com/Piracola/Chrome-Portable/releases/latest
 
 [badge-edge-release]: https://img.shields.io/github/v/release/Piracola/Edge_Portable?display_name=tag&style=flat-square&color=1d7c84&label=
-[badge-edge-downloads]: https://img.shields.io/github/downloads/Piracola/Edge_Portable/total?style=flat-square&color=2ea043&label=
+[badge-edge-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fedge.json&style=flat-square&color=2ea043&label=
 [badge-edge-stars]: https://img.shields.io/github/stars/Piracola/Edge_Portable?style=flat-square&color=2f81f7&label=
 [link-edge]: https://github.com/Piracola/Edge_Portable/releases
 
 [badge-helium-release]: https://img.shields.io/github/v/release/Piracola/Helium_Portable?display_name=tag&style=flat-square&color=5b5bd6&label=
-[badge-helium-downloads]: https://img.shields.io/github/downloads/Piracola/Helium_Portable/total?style=flat-square&color=2ea043&label=
+[badge-helium-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fhelium.json&style=flat-square&color=2ea043&label=
 [badge-helium-stars]: https://img.shields.io/github/stars/Piracola/Helium_Portable?style=flat-square&color=2f81f7&label=
 [link-helium]: https://github.com/Piracola/Helium_Portable/releases/latest
 
 [badge-brave-release]: https://img.shields.io/github/v/release/Piracola/Brave_Portable?display_name=tag&style=flat-square&color=fb542b&label=
-[badge-brave-downloads]: https://img.shields.io/github/downloads/Piracola/Brave_Portable/total?style=flat-square&color=2ea043&label=
+[badge-brave-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fbrave.json&style=flat-square&color=2ea043&label=
 [badge-brave-stars]: https://img.shields.io/github/stars/Piracola/Brave_Portable?style=flat-square&color=2f81f7&label=
 [link-brave]: https://github.com/Piracola/Brave_Portable/releases/latest
 
 [badge-vivaldi-release]: https://img.shields.io/github/v/release/Piracola/Vivaldi_Portable?display_name=tag&style=flat-square&color=ef3939&label=
-[badge-vivaldi-downloads]: https://img.shields.io/github/downloads/Piracola/Vivaldi_Portable/total?style=flat-square&color=2ea043&label=
+[badge-vivaldi-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fvivaldi.json&style=flat-square&color=2ea043&label=
 [badge-vivaldi-stars]: https://img.shields.io/github/stars/Piracola/Vivaldi_Portable?style=flat-square&color=2f81f7&label=
 [link-vivaldi]: https://github.com/Piracola/Vivaldi_Portable/releases/latest
 
 [badge-thorium-release]: https://img.shields.io/github/v/release/Piracola/Thorium_Portable?display_name=tag&style=flat-square&color=2e7d5b&label=
-[badge-thorium-downloads]: https://img.shields.io/github/downloads/Piracola/Thorium_Portable/total?style=flat-square&color=2ea043&label=
+[badge-thorium-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fthorium.json&style=flat-square&color=2ea043&label=
 [badge-thorium-stars]: https://img.shields.io/github/stars/Piracola/Thorium_Portable?style=flat-square&color=2f81f7&label=
 [link-thorium]: https://github.com/Piracola/Thorium_Portable/releases/latest
 
 [badge-opera-release]: https://img.shields.io/github/v/release/Piracola/Opera_Portable?display_name=tag&style=flat-square&color=ff1b2d&label=
-[badge-opera-downloads]: https://img.shields.io/github/downloads/Piracola/Opera_Portable/total?style=flat-square&color=2ea043&label=
+[badge-opera-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fopera.json&style=flat-square&color=2ea043&label=
 [badge-opera-stars]: https://img.shields.io/github/stars/Piracola/Opera_Portable?style=flat-square&color=2f81f7&label=
 [link-opera]: https://github.com/Piracola/Opera_Portable/releases/latest
 
 [badge-cse360-release]: https://img.shields.io/github/v/release/Piracola/CSE360_Portable?display_name=tag&style=flat-square&color=1ea34a&label=
-[badge-cse360-downloads]: https://img.shields.io/github/downloads/Piracola/CSE360_Portable/total?style=flat-square&color=2ea043&label=
+[badge-cse360-downloads]: https://img.shields.io/endpoint?url=https%3A%2F%2Fpiracola.github.io%2FChromiumPortable%2Fdata%2Fdownloads%2Fcse360.json&style=flat-square&color=2ea043&label=
 [badge-cse360-stars]: https://img.shields.io/github/stars/Piracola/CSE360_Portable?style=flat-square&color=2f81f7&label=
 [link-cse360]: https://github.com/Piracola/CSE360_Portable/releases/latest
 

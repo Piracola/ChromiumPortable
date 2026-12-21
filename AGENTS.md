@@ -44,12 +44,16 @@ GUI `crates/builder-app`：Tauri 2 + WebView2）、7-Zip/`7zr.exe`（外部工�
 - `crates/builder-app/` — Tauri 2 图形构建器；`ui/` 静态资产 + `src/main.rs` 命令面 + `capabilities/`
 - `scripts/` — `update_chrome_plus.py`（维护者 CI 专用）、`dispatch_child_builds.py`、
   `stage-dist.ps1`（发行包暂存清单，build.ps1 与 release-engine.yml 共用）、
-  `update_readme_releases.py`（用 `docs/data/releases.json` 回填 README 的发布日期，docs-site.yml 每天跑）
+  `update_readme_releases.py`（用 `docs/data/releases.json` 回填 README 的发布日期，docs-site.yml 每天跑）、
+  `update_download_counts.py`（累计下载量 = 现存附件 + 被替换附件的快照，产出 shields 端点 JSON）
 - `catalog/browser_catalog.json` — 在线 target；非产品必须 `Unofficial` + Disclaimer
 - `installers/` — 用户投放安装包（已 ignore）；`bin/` — 回归样本（已 ignore，勿提交）
 - `docs/` — GitHub Pages 下载站；HTML 是生成产物，改 `data/site.json` 后重跑生成器
 - README 仅中英双语；下载站 `docs/` 三语（zh-CN / en / ja），中文只有简体
 - 徽标用 shields `flat-square`，表内数字只出现在徽标里；发布日期与 `docs/data/releases.json` 对齐
+- 删除旧附件前必须先写 `download-history.json`（`release.rs` 的 `snapshot_target_download_counts` →
+  `download_history::persist`，写失败必须中止，不能先删）；刷新时对仍在仓库里的附件 id 只算实时值，
+  否则会重复加。总下载量徽标是 shields endpoint，数据在 `docs/data/downloads/<repo id>.json`
 - 独立更新器**在构建期物理删除**（`tools::SELF_UPDATER_FILE_NAMES` / `SELF_UPDATER_DIR_NAMES`，
   `strip_self_updaters`）：它们是独立进程，不读 `chrome++.ini`，参数屏蔽管不住，跑起来就会替换注入目标或
   重建程序目录，所以不能像 `forbidden_file_names` 那样只断言（名单重叠时，构建期那条断言已失效，只剩验包期）。

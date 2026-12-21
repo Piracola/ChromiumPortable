@@ -13,6 +13,7 @@ pub mod brave_bundle;
 pub mod builder;
 pub mod config;
 pub mod discovery;
+pub mod download_history;
 pub mod github_env;
 pub mod ini_overlay;
 pub mod log_fmt;

@@ -6,10 +6,14 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "scripts/update_download_counts.py"
+      - "scripts/test_update_download_counts.py"
       - ".github/workflows/docs-site.yml"
   pull_request:
     paths:
       - "docs/**"
+      - "scripts/update_download_counts.py"
+      - "scripts/test_update_download_counts.py"
   schedule:
     # 每天 03:20 UTC，排在子仓库的构建计划之后，尽量取到当天的新版本
     - cron: "20 3 * * *"
@@ -37,6 +41,9 @@ jobs:
         working-directory: docs
         run: python tools/generate.py --check
 
+      - name: 校验累计下载量脚本
+        run: python -m unittest discover -s scripts -p "test_update_download_counts.py"
+
   refresh:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -53,6 +60,11 @@ jobs:
           # 只读取公开 Release，用默认 token 即可，作用是避开未认证的 60 次/小时限额
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/generate.py --fetch-releases
+
+      - name: 刷新累计下载量徽标
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_download_counts.py
 
       # 「当前项目」表格里只有发布日期是手写的，其余是 shields 徽标。
       # 用上面刚抓下来的 releases.json 回填，和站点「更新」列同一个来源。

@@ -256,6 +256,11 @@ DLL——主程序可能静态导入内置更新库（Helium 的 `WinSparkle.dll
 
 Release 正文中的版本号会被 `version_pattern` 重新读取，因此正文文案和正则必须一起维护。正文支持版本、日期、压缩包名称、大小、SHA256、Chrome++ 版本和工作流链接等占位符。多目标项目使用带 target 前缀的占位符，例如 `{chrome_stable_version}`。`release.create_new_release_on` 可配置何时新建 Release（相对「仅更新已有资产」），多 target 共享发行时也可写在 target 的 `release` 上。
 
+删除旧附件之前，引擎会把这些附件的 `download_count` 合并写进子仓库根目录的 `download-history.json`
+（GitHub Contents API 提交到默认分支）；写不进去就中止更新，不会先删附件。之后每天刷新的
+`scripts/update_download_counts.py` 会把已删除附件的快照和现存附件的计数相加，输出 shields 端点徽标用 JSON，
+所以原地覆盖后「总下载量」不会跟着掉。快照按附件 id 去重：附件还活着时只用实时计数。
+
 ## 版本管理
 
 构建核心发布新版本时应创建 tag，并让子仓库逐个升级 `uses` 和 `builder-ref`。涉及目录解析、注入或验证的改动，应先用 Chrome、Edge 和 Helium 的实际配置完成回归测试。

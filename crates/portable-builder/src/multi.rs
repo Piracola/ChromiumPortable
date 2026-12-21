@@ -5,12 +5,14 @@ use regex::RegexBuilder;
 use serde_json::{json, Value};
 
 use crate::config::get_target;
+use crate::download_history::{self, DownloadHistory};
 use crate::github_env::{build_run_url, write_env};
 use crate::log_fmt::{info, warn};
 use crate::release::{
-    assert_body_versions, delete_target_assets, download_release_asset, find_latest_target_asset,
-    format_value, get_version_info, github_headers, latest_release, render_release,
-    target_match_description, target_release_config, today,
+    assert_body_versions, delete_snapshotted_assets, download_release_asset,
+    find_latest_target_asset, format_value, get_version_info, github_headers, latest_release,
+    render_release, snapshot_target_download_counts, target_match_description,
+    target_release_config, today,
 };
 use crate::tools::{human_size, sha256_file};
 use crate::versions::{is_upgrade, should_create_new_release};
@@ -658,13 +660,23 @@ pub fn update_multi_release(config: &Value, target_names: &[String], workdir: &P
     let release_id: i64 = release_id.parse()?;
 
     let release_info = render_multi_release(config, target_names, workdir)?;
+    let mut history = DownloadHistory::load(workdir)?;
+    let mut assets_to_delete: Vec<Value> = Vec::new();
     for target_name in target_names {
         let target = get_target(config, target_name)?;
         let prefix = env_prefix_of(&target, target_name);
         if env_or_empty(&format!("{prefix}_UPDATE")).to_lowercase() == "true" {
-            delete_target_assets(release_id, &target)?;
+            assets_to_delete.extend(snapshot_target_download_counts(
+                release_id,
+                &target,
+                &mut history,
+            )?);
         }
     }
+    if !assets_to_delete.is_empty() {
+        download_history::persist(workdir, &history)?;
+    }
+    delete_snapshotted_assets(&assets_to_delete)?;
 
     let repo = std::env::var("GITHUB_REPOSITORY").unwrap_or_default();
     let body = std::fs::read_to_string(

@@ -15,6 +15,7 @@ docs/
 ├── data/site.json        # 技术字段：站点元信息、仓库、构建目标、页面清单
 ├── data/i18n/*.json      # 文案，按语言拆开（zh-CN / en / ja），三语可各自独立修改
 ├── data/releases.json    # 由脚本抓取的各仓库最新 Release（版本 / 体积 / 日期 / SHA256）
+├── data/downloads/*.json # shields 端点徽标用的累计下载量（脚本刷新）
 ├── data/lastmod.json     # 每个页面自己的 lastmod，由生成器按产物实际变化维护，不要手改
 ├── tools/generate.py     # 渲染器：产出下面所有 HTML 与 sitemap.xml
 ├── tools/make_og.py      # 生成 assets/og.png 社交预览图（本地手动跑）
@@ -62,6 +63,15 @@ python tools/generate.py --fetch-releases
 
 同一个工作流每天定时跑一次并自动提交，所以页面版本号会自己跟上。抓取失败时保留上一次的结果，
 不会把页面清空。
+
+## 累计下载量
+
+GitHub 的 `download_count` 只挂在现存附件上：原地更新删掉旧附件，那部分下载数就没了。
+引擎在删除前把即将消失的附件快照写进子仓库根目录的 `download-history.json`（以附件 id 为键），
+`scripts/update_download_counts.py` 再把「现存附件的实时计数 + 已被删除附件的快照」写成
+`data/downloads/<repo id>.json`，供 README 的 shields 端点徽标读取。仍存活的附件 id 只用实时计数，
+不会拿旧快照重复加；某个仓库抓取失败时保留它上一次的 JSON。这个机制从部署那次删除起才开始记账，
+之前已经丢掉的下载数 GitHub 已经不提供，补不回来。
 
 ## 新增一个浏览器
 

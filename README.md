@@ -27,10 +27,10 @@
 | **Google Chrome 便携版** | [Chrome-Portable][link-chrome] | [![][badge-chrome-release]][link-chrome] | 2026-12-09 | [![][badge-chrome-downloads]][link-chrome] | [![][badge-chrome-stars]][link-chrome] |
 | **Microsoft Edge 便携版** | [Edge_Portable][link-edge] | [![][badge-edge-release]][link-edge] | 2026-12-12 | [![][badge-edge-downloads]][link-edge] | [![][badge-edge-stars]][link-edge] |
 | **Helium 便携版** | [Helium_Portable][link-helium] | [![][badge-helium-release]][link-helium] | 2026-12-18 | [![][badge-helium-downloads]][link-helium] | [![][badge-helium-stars]][link-helium] |
-| **Brave 便携版** | [Brave_Portable][link-brave] | [![][badge-brave-release]][link-brave] | 2026-12-18 | [![][badge-brave-downloads]][link-brave] | [![][badge-brave-stars]][link-brave] |
+| **Brave 便携版** | [Brave_Portable][link-brave] | [![][badge-brave-release]][link-brave] | 2026-12-22 | [![][badge-brave-downloads]][link-brave] | [![][badge-brave-stars]][link-brave] |
 | **Vivaldi 便携版** | [Vivaldi_Portable][link-vivaldi] | [![][badge-vivaldi-release]][link-vivaldi] | 2026-12-18 | [![][badge-vivaldi-downloads]][link-vivaldi] | [![][badge-vivaldi-stars]][link-vivaldi] |
 | **Thorium 便携版** | [Thorium_Portable][link-thorium] | [![][badge-thorium-release]][link-thorium] | 2026-12-19 | [![][badge-thorium-downloads]][link-thorium] | [![][badge-thorium-stars]][link-thorium] |
-| **Opera 便携版** | [Opera_Portable][link-opera] | [![][badge-opera-release]][link-opera] | 2026-12-07 | [![][badge-opera-downloads]][link-opera] | [![][badge-opera-stars]][link-opera] |
+| **Opera 便携版** | [Opera_Portable][link-opera] | [![][badge-opera-release]][link-opera] | 2026-12-22 | [![][badge-opera-downloads]][link-opera] | [![][badge-opera-stars]][link-opera] |
 | **360 极速浏览器 X 便携版** | [CSE360_Portable][link-cse360] | [![][badge-cse360-release]][link-cse360] | 2026-11-29 | [![][badge-cse360-downloads]][link-cse360] | [![][badge-cse360-stars]][link-cse360] |
 
 更多下载、版本信息和文件校验值见 [便携版下载页面](https://piracola.github.io/ChromiumPortable/)。

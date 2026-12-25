@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-25",
   "repos": {
     "chrome": {
       "tag": "v159.0.8154.113",
@@ -171,15 +171,15 @@
       ]
     },
     "cse360": {
-      "tag": "v23.1.1312.64",
-      "publishedAt": "2026-11-29T07:41:53Z",
-      "htmlUrl": "https://github.com/Piracola/CSE360_Portable/releases/tag/v23.1.1312.64",
+      "tag": "v23.1.1341.64",
+      "publishedAt": "2026-12-25T06:10:35Z",
+      "htmlUrl": "https://github.com/Piracola/CSE360_Portable/releases/tag/v23.1.1341.64",
       "assets": [
         {
-          "name": "360csex_Portable_23.1.1312.64_2026-12-21.7z",
-          "size": 146918926,
-          "url": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-21.7z",
-          "digest": "sha256:ad69d8817d948e6db0659d81a41a5bdd8236bcdcc0e3486968a6f241740f15e6"
+          "name": "360csex_Portable_23.1.1341.64_2026-12-25.7z",
+          "size": 147782522,
+          "url": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1341.64/360csex_Portable_23.1.1341.64_2026-12-25.7z",
+          "digest": "sha256:97a3b9a28f34b4cedd7d0371f62c5c656728f7f7feb657caad44093d7fb0b166"
         }
       ]
     }
@@ -346,12 +346,12 @@
       "publishedAt": "2026-12-22T16:00:57Z"
     },
     "cse360-stable": {
-      "version": "23.1.1312.64",
-      "assetName": "360csex_Portable_23.1.1312.64_2026-12-21.7z",
-      "size": 146918926,
-      "url": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1312.64/360csex_Portable_23.1.1312.64_2026-12-21.7z",
-      "sha256": "ad69d8817d948e6db0659d81a41a5bdd8236bcdcc0e3486968a6f241740f15e6",
-      "publishedAt": "2026-11-29T07:41:53Z"
+      "version": "23.1.1341.64",
+      "assetName": "360csex_Portable_23.1.1341.64_2026-12-25.7z",
+      "size": 147782522,
+      "url": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1341.64/360csex_Portable_23.1.1341.64_2026-12-25.7z",
+      "sha256": "97a3b9a28f34b4cedd7d0371f62c5c656728f7f7feb657caad44093d7fb0b166",
+      "publishedAt": "2026-12-25T06:10:35Z"
     }
   },
   "history": {
@@ -1252,6 +1252,14 @@
       }
     ],
     "cse360-stable": [
+      {
+        "version": "23.1.1341.64",
+        "publishedAt": "2026-12-25T06:10:35Z",
+        "assetName": "360csex_Portable_23.1.1341.64_2026-12-25.7z",
+        "size": 147782522,
+        "url": "https://github.com/Piracola/CSE360_Portable/releases/download/v23.1.1341.64/360csex_Portable_23.1.1341.64_2026-12-25.7z",
+        "sha256": "97a3b9a28f34b4cedd7d0371f62c5c656728f7f7feb657caad44093d7fb0b166"
+      },
       {
         "version": "23.1.1312.64",
         "publishedAt": "2026-11-29T07:41:53Z",

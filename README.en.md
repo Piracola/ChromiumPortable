@@ -31,7 +31,7 @@ These eight channels have dedicated release repositories and ongoing builds.
 | **Vivaldi Portable** | [Vivaldi_Portable][link-vivaldi] | [![][badge-vivaldi-release]][link-vivaldi] | 2026-12-18 | [![][badge-vivaldi-downloads]][link-vivaldi] | [![][badge-vivaldi-stars]][link-vivaldi] |
 | **Thorium Portable** | [Thorium_Portable][link-thorium] | [![][badge-thorium-release]][link-thorium] | 2026-12-19 | [![][badge-thorium-downloads]][link-thorium] | [![][badge-thorium-stars]][link-thorium] |
 | **Opera Portable** | [Opera_Portable][link-opera] | [![][badge-opera-release]][link-opera] | 2026-12-22 | [![][badge-opera-downloads]][link-opera] | [![][badge-opera-stars]][link-opera] |
-| **360 Chrome X Portable** | [CSE360_Portable][link-cse360] | [![][badge-cse360-release]][link-cse360] | 2026-11-29 | [![][badge-cse360-downloads]][link-cse360] | [![][badge-cse360-stars]][link-cse360] |
+| **360 Chrome X Portable** | [CSE360_Portable][link-cse360] | [![][badge-cse360-release]][link-cse360] | 2026-12-25 | [![][badge-cse360-downloads]][link-cse360] | [![][badge-cse360-stars]][link-cse360] |
 
 See the [download site](https://piracola.github.io/ChromiumPortable/) for files, versions, and checksums.
 

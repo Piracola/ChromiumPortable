@@ -223,7 +223,7 @@ portable-builder.exe prepare-target --browser brave_stable --output build\select
 
 构建器使用 setdll 把 `lz32.dll` 加入浏览器主程序的 PE 导入表，并使用相对路径引用 DLL。注入后会检查第一条导入项、DLL 路径、setdll 备份和禁止发布的文件。
 
-`verify` 会重新解压最终 7z，再次检查注入结果，并默认启动浏览器执行烟雾测试，确认 Chrome++ 把用户数据写入便携目录。可通过 `smoke_args`、`smoke_data_dir`、`smoke_timeout`、`smoke_data_timeout` 和 `forbidden_file_names` 调整验证。
+`verify` 会重新解压最终 7z，再次检查注入结果，并默认启动浏览器执行烟雾测试，确认 Chrome++ 把用户数据写入便携目录；检测到数据目录后结束浏览器进程树（上游 chrome++ 1.21.0 起无头启动的启动器会一直等到浏览器退出，不再依赖无头进程自行退出）。可通过 `smoke_args`、`smoke_data_dir`、`smoke_timeout`、`smoke_data_timeout` 和 `forbidden_file_names` 调整验证。
 
 仅调试时可以使用 `verify --no-smoke` 跳过启动测试，正式发布应保留完整验证。
 

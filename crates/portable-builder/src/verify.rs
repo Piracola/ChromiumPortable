@@ -297,22 +297,54 @@ pub fn smoke_test(
                 .collect()
         })
         .unwrap_or_else(|| DEFAULT_SMOKE_ARGS.iter().map(|s| s.to_string()).collect());
-    run_browser(
-        executable,
-        &smoke_args,
-        Duration::from_secs(smoke_timeout + 60),
-        app_root,
-    )?;
-
     let data_timeout = target
         .get("smoke_data_timeout")
         .and_then(Value::as_u64)
         .unwrap_or(60);
-    if !wait_for_directory(
-        &data_dir,
-        Duration::from_secs(data_timeout),
-        Duration::from_millis(500),
-    ) {
+    let mut command_text = executable.to_string_lossy().into_owned();
+    for arg in &smoke_args {
+        command_text.push(' ');
+        command_text.push_str(arg);
+    }
+    info(format!("Running {command_text}"));
+    let mut child = Command::new(executable)
+        .args(&smoke_args)
+        .current_dir(app_root)
+        .spawn()
+        .map_err(|exc| anyhow!("Browser failed to start: {exc}"))?;
+    let deadline = Instant::now() + Duration::from_secs(data_timeout);
+    let mut data_ready = false;
+    let mut exited_ok = false;
+    loop {
+        if !exited_ok {
+            let status = match child.try_wait() {
+                Ok(status) => status,
+                Err(exc) => {
+                    terminate_browser(&mut child);
+                    return Err(exc.into());
+                }
+            };
+            if let Some(status) = status {
+                let code = status.code().unwrap_or(-1);
+                if code != 0 {
+                    bail!("Browser exited with code {code}: {command_text}");
+                }
+                exited_ok = true;
+            }
+        }
+        if data_dir.is_dir() {
+            data_ready = true;
+            break;
+        }
+        if Instant::now() >= deadline {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(500));
+    }
+    if !exited_ok {
+        terminate_browser(&mut child);
+    }
+    if !data_ready {
         bail!("Chrome++ did not create the portable data directory '{data_dir_name}', so the profile went to the user profile instead. Extracted tree: {}", describe_tree(extracted_root, 2));
     }
     info(format!(
@@ -320,6 +352,33 @@ pub fn smoke_test(
         data_dir.display()
     ));
     Ok(())
+}
+
+fn terminate_browser(child: &mut std::process::Child) {
+    #[cfg(windows)]
+    {
+        let killed = Command::new("taskkill")
+            .args(["/PID", &child.id().to_string(), "/T", "/F"])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false);
+        if !killed {
+            let _ = child.kill();
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = child.kill();
+    }
+    let deadline = Instant::now() + Duration::from_secs(5);
+    while Instant::now() < deadline {
+        match child.try_wait() {
+            Ok(Some(_)) | Err(_) => return,
+            Ok(None) => std::thread::sleep(Duration::from_millis(100)),
+        }
+    }
 }
 
 pub fn cleanup(extracted_root: &Path, attempts: u32, delay: Duration) -> bool {

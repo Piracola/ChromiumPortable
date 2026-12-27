@@ -31,8 +31,7 @@
 //! | verify_architecture     | `True` (builder.py:322)                          | `bool = true`                        |
 //! | forbidden_file_names    | `[]` (tools.py:370)                              | `Vec<String> = []`                   |
 //! | smoke_data_dir          | `"Data"` (verify.py:132)                         | `String = "Data"`                    |
-//! | smoke_timeout           | `120` for --version probe, `180` for the      | `Option<u64> = None` (split default) |
-//! |                         | GUI smoke run (verify.py:145 vs :148)           |                                            |
+//! | smoke_timeout           | `120` for the --version probe                  | `Option<u64> = None`                 |
 //! | smoke_data_timeout      | `60` (verify.py:152)                             | `u64 = 60`                           |
 //! | smoke_args              | `DEFAULT_SMOKE_ARGS` (verify.py:147)             | `Option<Vec<String>> = None`         |
 //! | start_script            | `"开始.bat"` (builder.py:372)                     | `String = "开始.bat"`                 |

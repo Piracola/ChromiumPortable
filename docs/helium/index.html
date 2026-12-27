@@ -536,7 +536,7 @@
                 <td>不能，删了便携化失效</td>
               </tr>
               <tr>
-                <td>version.dll</td>
+                <td>lz32.dll</td>
                 <td>注入模块</td>
                 <td>不能，删了便携化失效</td>
               </tr>
@@ -550,12 +550,12 @@
         <p>多数问题不是浏览器坏了，而是解压结构、权限或残留进程导致的，按顺序试一遍通常能定位。</p>
         <ul class="prose__list">
           <li>启动是全新配置：先看 Data 目录在不在，是否与 Helium 文件夹同级</li>
-          <li>数据写回系统用户目录：检查 version.dll 和 chrome++.ini 有没有解压到位</li>
+          <li>数据写回系统用户目录：检查 lz32.dll 和 chrome++.ini 有没有解压到位</li>
           <li>提示配置文件正在使用：后台还有残留进程，结束掉再启动</li>
           <li>解压报文件被占用：旧进程没退干净，或目录在实时同步的网盘里</li>
           <li>改了 chrome++.ini 不生效：文件是 UTF-16 编码，记事本改完要另存为 Unicode</li>
           <li>启动闪退：可能 Data 被更高版本写过，先备份再试新版</li>
-          <li>杀毒软件杀掉 version.dll：把目录加进白名单，或本地自行构建</li>
+          <li>杀毒软件杀掉 lz32.dll：把目录加进白名单，或本地自行构建</li>
         </ul>
       </section>
 
@@ -707,7 +707,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

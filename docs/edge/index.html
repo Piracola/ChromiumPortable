@@ -242,7 +242,7 @@
                 "name": "为什么 msedge.exe 的签名还在？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "因为注入目标不是主程序，而是 Edge 的辅助模块 msedge_elf.dll。主程序文件一个字节都没改，微软的数字签名保持有效，便携化通过辅助模块加载 version.dll 生效。"
+                  "text": "因为注入目标不是主程序，而是 Edge 的辅助模块 msedge_elf.dll。主程序文件一个字节都没改，微软的数字签名保持有效，便携化通过辅助模块加载 lz32.dll 生效。"
                 }
               },
               {
@@ -593,8 +593,8 @@
 
       <section class="prose">
         <h2>注入目标是 msedge_elf.dll，这是为什么</h2>
-        <p>Chromium 系浏览器的便携化，常见做法是改写主程序的 PE 导入表，让它启动时加载同目录的 version.dll。这套做法对 Chrome 很顺，但对 Edge 有个副作用：msedge.exe 带着微软的数字签名，一旦文件被改写，签名就失效了。</p>
-        <p>Edge 的构建因此把注入目标换成 msedge_elf.dll，这是一个 Edge 自身的辅助模块。主程序 msedge.exe 一个字节都不动，签名保持有效，而 version.dll 通过这个模块照样被加载。发布前的校验也相应改为解析这个模块的导入表，确认注入真的成功。</p>
+        <p>Chromium 系浏览器的便携化，常见做法是改写主程序的 PE 导入表，让它启动时加载同目录的 lz32.dll。这套做法对 Chrome 很顺，但对 Edge 有个副作用：msedge.exe 带着微软的数字签名，一旦文件被改写，签名就失效了。</p>
+        <p>Edge 的构建因此把注入目标换成 msedge_elf.dll，这是一个 Edge 自身的辅助模块。主程序 msedge.exe 一个字节都不动，签名保持有效，而 lz32.dll 通过这个模块照样被加载。发布前的校验也相应改为解析这个模块的导入表，确认注入真的成功。</p>
         <p>这个细节的实际意义是：你在任务管理器或者文件属性里看到的 msedge.exe，仍然是微软签名的原版文件。这不是绕过校验，而是让改动落在不影响签名的地方。</p>
       </section>
 
@@ -697,7 +697,7 @@
                 <td>不能，删了便携化失效</td>
               </tr>
               <tr>
-                <td>version.dll</td>
+                <td>lz32.dll</td>
                 <td>注入模块，必须能被加载到</td>
                 <td>不能，删了便携化失效</td>
               </tr>
@@ -711,12 +711,12 @@
         <p>多数问题不是浏览器坏了，而是解压结构、权限或残留进程导致的，按顺序试一遍通常能定位。</p>
         <ul class="prose__list">
           <li>启动是全新配置、书签全没了：先看 Data 目录在不在，是否与 Microsoft 文件夹同级</li>
-          <li>数据写回了系统用户目录：检查 version.dll 和 chrome++.ini 是否解压到位</li>
+          <li>数据写回了系统用户目录：检查 lz32.dll 和 chrome++.ini 是否解压到位</li>
           <li>提示配置文件正在使用：后台还有 msedge.exe 残留，结束掉再启动</li>
           <li>解压报文件被占用：旧进程没退干净，或目录在实时同步的网盘里</li>
           <li>改了 chrome++.ini 不生效：文件是 UTF-16 编码，记事本改完要另存为 Unicode</li>
           <li>启动闪退：可能 Data 被更高版本写过，先备份再试新版，别急着回退</li>
-          <li>杀毒软件杀掉 version.dll：把目录加进白名单，或本地自行构建</li>
+          <li>杀毒软件杀掉 lz32.dll：把目录加进白名单，或本地自行构建</li>
         </ul>
       </section>
 
@@ -790,7 +790,7 @@
           </details>
           <details class="faq__item">
             <summary>为什么 msedge.exe 的签名还在？</summary>
-            <div class="faq__answer"><p>因为注入目标不是主程序，而是 Edge 的辅助模块 msedge_elf.dll。主程序文件一个字节都没改，微软的数字签名保持有效，便携化通过辅助模块加载 version.dll 生效。</p></div>
+            <div class="faq__answer"><p>因为注入目标不是主程序，而是 Edge 的辅助模块 msedge_elf.dll。主程序文件一个字节都没改，微软的数字签名保持有效，便携化通过辅助模块加载 lz32.dll 生效。</p></div>
           </details>
           <details class="faq__item">
             <summary>Stable、Beta、Dev 能装在一起吗？</summary>
@@ -855,7 +855,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

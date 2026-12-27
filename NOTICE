@@ -2,7 +2,7 @@ ChromiumPortable — third-party components, trademarks, and redistribution
 =======================================================================
 
 This repository (MIT) contains a portable-build toolchain that patches
-Chromium-family browsers with Chrome++ (version.dll injection). The toolchain
+Chromium-family browsers with Chrome++ (lz32.dll injection). The toolchain
 source is MIT-licensed. Browser binaries, Chrome++, and brand names are not.
 
 1. Productized distribution (Chrome / Edge / Helium)

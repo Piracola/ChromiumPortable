@@ -8,7 +8,7 @@ use crate::discovery::{analyze_package, AnalyzeResult};
 use crate::github_env::write_env;
 use crate::ini_overlay::{merge_ini, parse_overrides, read_ini_text, write_ini_text};
 use crate::log_fmt::{info, warn};
-use crate::pe::assert_portable_version_import;
+use crate::pe::{assert_portable_version_import, PORTABLE_DLL_NAME};
 use crate::tools::{
     assert_no_forbidden_files, assert_no_self_updaters, download_file, extract_with_7z,
     find_7z_tool, find_child_dir, find_child_file, find_version_dir, human_size, remove_path,
@@ -659,12 +659,8 @@ fn resolve_chrome_plus_ini(
     Ok(Some((text, encoding)))
 }
 
-pub fn default_setdll_name(arch: &str) -> String {
-    if arch == "arm64" && cfg!(target_arch = "aarch64") {
-        "setdll-arm64.exe".to_string()
-    } else {
-        "setdll-x64.exe".to_string()
-    }
+pub fn default_setdll_name() -> String {
+    "setdll.exe".to_string()
 }
 
 pub fn copy_chrome_plus(
@@ -681,12 +677,12 @@ pub fn copy_chrome_plus(
         .get("version_dll_name")
         .and_then(Value::as_str)
         .map(str::to_string)
-        .unwrap_or_else(|| format!("version-{arch}.dll"));
+        .unwrap_or_else(|| format!("lz32-{arch}.dll"));
     let setdll_name = target
         .get("setdll_name")
         .and_then(Value::as_str)
         .map(str::to_string)
-        .unwrap_or_else(|| default_setdll_name(arch));
+        .unwrap_or_else(default_setdll_name);
 
     let (setdll_src_dir, version_dll_src, setdll_src) = if let Some(builder_dir) = builder_dir {
         let setdll_src_dir = builder_dir.join("setdll");
@@ -730,7 +726,7 @@ pub fn copy_chrome_plus(
     } else {
         staged.app_root.clone()
     };
-    let dll_path = dll_dir.join("version.dll");
+    let dll_path = dll_dir.join(PORTABLE_DLL_NAME);
     std::fs::copy(&version_dll_src, &dll_path)?;
 
     let setdll_path = staged.app_root.join(&setdll_name);
@@ -809,28 +805,23 @@ fn collect_files(root: &Path) -> Vec<PathBuf> {
     out
 }
 
-fn relpath_from(dll: &Path, from_dir: &Path) -> String {
-    let dll_comps: Vec<_> = dll.components().collect();
-    let dir_comps: Vec<_> = from_dir.components().collect();
-    let mut common = 0usize;
-    while common < dll_comps.len()
-        && common < dir_comps.len()
-        && dll_comps[common] == dir_comps[common]
-    {
-        common += 1;
+fn place_portable_dll(dll: &Path, target_dir: &Path) -> Result<PathBuf> {
+    let target_dir = target_dir
+        .canonicalize()
+        .unwrap_or_else(|_| target_dir.to_path_buf());
+    let current_dir = dll.parent().and_then(|p| p.canonicalize().ok());
+    if current_dir.as_deref() == Some(target_dir.as_path()) {
+        return Ok(dll.to_path_buf());
     }
-    let mut rel = PathBuf::new();
-    for _ in common..dir_comps.len() {
-        rel.push("..");
-    }
-    for comp in &dll_comps[common..] {
-        rel.push(comp);
-    }
-    if rel.as_os_str().is_empty() {
-        dll.to_string_lossy().into_owned()
-    } else {
-        rel.to_string_lossy().into_owned()
-    }
+    let destination = target_dir.join(PORTABLE_DLL_NAME);
+    std::fs::copy(dll, &destination).map_err(|exc| {
+        anyhow!(
+            "Failed to place {PORTABLE_DLL_NAME} next to {}: {exc}",
+            target_dir.display()
+        )
+    })?;
+    remove_path(dll);
+    Ok(destination)
 }
 
 /// The module setdll patches. `inject_target` names one (Edge: `msedge_elf.dll`,
@@ -911,7 +902,7 @@ pub fn inject_dll(target: &Value, staged: &mut Staged) -> Result<()> {
     let version_dll = staged
         .version_dll
         .clone()
-        .ok_or_else(|| anyhow!("version.dll was not staged"))?;
+        .ok_or_else(|| anyhow!("{PORTABLE_DLL_NAME} was not staged"))?;
 
     let setdll_abs = setdll.canonicalize().unwrap_or_else(|_| setdll.clone());
     let version_dll = version_dll
@@ -923,7 +914,7 @@ pub fn inject_dll(target: &Value, staged: &mut Staged) -> Result<()> {
         .unwrap_or(true)
     {
         if let Ok(output) = Command::new(&setdll_abs)
-            .args(["/t", &setdll_target.to_string_lossy()])
+            .arg(format!("/t:{}", setdll_target.to_string_lossy()))
             .output()
         {
             print!("{}", decode_oem_output(&output.stdout));
@@ -934,43 +925,17 @@ pub fn inject_dll(target: &Value, staged: &mut Staged) -> Result<()> {
         .parent()
         .map(Path::to_path_buf)
         .unwrap_or_else(|| PathBuf::from("."));
-    fn strip_verbatim(path: &Path) -> PathBuf {
-        let text = path.to_string_lossy();
-        let text = text
-            .strip_prefix(r"\\?\UNC\")
-            .map(|rest| format!(r"\\{rest}"))
-            .unwrap_or_else(|| {
-                text.strip_prefix(r"\\?\")
-                    .map(str::to_string)
-                    .unwrap_or_else(|| text.into_owned())
-            });
-        PathBuf::from(text)
-    }
-    let dll_plain = strip_verbatim(&version_dll);
-    let exe_dir_plain = strip_verbatim(&exe_parent);
-    let same_drive = || {
-        let dll_drive = dll_plain
-            .components()
-            .next()
-            .map(|c| c.as_os_str().to_string_lossy().into_owned());
-        let exe_drive = exe_dir_plain
-            .components()
-            .next()
-            .map(|c| c.as_os_str().to_string_lossy().into_owned());
-        match (dll_drive, exe_drive) {
-            (Some(d), Some(e)) => d.eq_ignore_ascii_case(&e),
-            _ => false,
-        }
-    };
-    let dll_arg_value = if same_drive() {
-        relpath_from(&dll_plain, &exe_dir_plain)
-    } else {
-        dll_plain.to_string_lossy().into_owned()
-    };
-    let dll_arg = format!("/d:{dll_arg_value}");
+    // setdll 1.21+ 会把 /d: 的相对路径解析成绝对路径写进导入表，只能把 DLL
+    // 放在主程序同目录（Windows 按 exe 目录解析裸文件名导入），传纯文件名。
+    let exe_dir = target_exe
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| PathBuf::from("."));
+    staged.version_dll = Some(place_portable_dll(&version_dll, &exe_dir)?);
+    let dll_arg = format!("/d:{PORTABLE_DLL_NAME}");
 
     info(format!(
-        "Injecting version.dll into {}",
+        "Injecting {PORTABLE_DLL_NAME} into {}",
         setdll_target.display()
     ));
     let output = Command::new(&setdll_abs)
@@ -1441,43 +1406,25 @@ mod tests {
     }
 
     #[test]
-    fn relpath_from_matches_os_path_relpath() {
-        let cases: [(Vec<&str>, Vec<&str>, Vec<&str>); 3] = [
-            (
-                vec!["App", "version.dll"],
-                vec!["App", "120.0.1", "chrome"],
-                vec!["..", "..", "version.dll"],
-            ),
-            (
-                vec!["App", "v", "version.dll"],
-                vec!["App", "v"],
-                vec!["version.dll"],
-            ),
-            (
-                vec!["App", "bin", "version.dll"],
-                vec!["App", "v"],
-                vec!["..", "bin", "version.dll"],
-            ),
-        ];
-        for (dll_parts, dir_parts, want_parts) in cases {
-            let mut dll = PathBuf::new();
-            for p in &dll_parts {
-                dll.push(p);
-            }
-            let mut dir = PathBuf::new();
-            for p in &dir_parts {
-                dir.push(p);
-            }
-            let mut want = PathBuf::new();
-            for p in &want_parts {
-                want.push(p);
-            }
-            assert_eq!(
-                relpath_from(&dll, &dir),
-                want.to_string_lossy(),
-                "{dll:?} from {dir:?}"
-            );
-        }
+    fn portable_dll_moves_next_to_the_executable() {
+        let root = std::env::temp_dir().join(format!("cpb_place_dll_{}", std::process::id()));
+        remove_path(&root);
+        let app_root = root.join("App");
+        let exe_dir = app_root.join("120.0.1");
+        std::fs::create_dir_all(&exe_dir).expect("mkdir");
+        let dll = app_root.join(PORTABLE_DLL_NAME);
+        std::fs::write(&dll, b"stub").expect("dll");
+
+        let placed = place_portable_dll(&dll, &exe_dir).expect("moves beside exe");
+        assert_eq!(placed.file_name().unwrap(), PORTABLE_DLL_NAME);
+        assert_eq!(std::fs::read(&placed).unwrap(), b"stub");
+        assert!(exe_dir.join(PORTABLE_DLL_NAME).is_file());
+        assert!(!dll.exists());
+
+        let again = place_portable_dll(&placed, &exe_dir).expect("same dir is a no-op");
+        assert_eq!(again, placed);
+        assert!(exe_dir.join(PORTABLE_DLL_NAME).is_file());
+        remove_path(&root);
     }
 
     #[test]
@@ -1732,9 +1679,7 @@ mod tests {
 
     #[cfg(not(target_arch = "aarch64"))]
     #[test]
-    fn setdll_default_follows_the_host_not_the_target() {
-        assert_eq!(default_setdll_name("arm64"), "setdll-x64.exe");
-        assert_eq!(default_setdll_name("x64"), "setdll-x64.exe");
-        assert_eq!(default_setdll_name("x86"), "setdll-x64.exe");
+    fn setdll_default_is_the_single_upstream_tool() {
+        assert_eq!(default_setdll_name(), "setdll.exe");
     }
 }

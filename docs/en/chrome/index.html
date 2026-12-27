@@ -511,7 +511,7 @@
       <section class="prose">
         <h2>Known limitations and caveats</h2>
         <p>The important one is the absence of automatic updates. When a Chrome release fixes a security issue, this build does not get it until a new archive is published and you swap the folder. The repositories check upstream daily and publish the same day, so the archive on the Release page is normally current — but applying it is your call, and a portable folder is easy to let sit for months.</p>
-        <p>Second, antivirus and SmartScreen. The build is made portable by adding version.dll to Chrome’s import table, which is the same mechanism malware uses to hijack DLL loading. Reputable security products may flag the archive or the extracted folder, and SmartScreen shows “unknown” for files without download reputation. The scripts, workflows and every build log are public, and each archive carries a SHA256 you can check yourself. If that is still not enough, build it locally from the same sources.</p>
+        <p>Second, antivirus and SmartScreen. The build is made portable by adding lz32.dll to Chrome’s import table, which is the same mechanism malware uses to hijack DLL loading. Reputable security products may flag the archive or the extracted folder, and SmartScreen shows “unknown” for files without download reputation. The scripts, workflows and every build log are public, and each archive carries a SHA256 you can check yourself. If that is still not enough, build it locally from the same sources.</p>
         <p>Third, a portable build is not protected against physical access. Nothing in the folder is encrypted. If it holds a signed-in profile, anyone who gets the drive or the stick can read the cookies and saved passwords with ordinary tools. Treat the extraction root like a password manager database.</p>
         <ul class="prose__list">
           <li>No self-update; replacing the folder is a manual step</li>
@@ -601,7 +601,7 @@
           </details>
           <details class="faq__item">
             <summary>Antivirus or SmartScreen flags the archive. What now?</summary>
-            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
+            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting lz32.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>

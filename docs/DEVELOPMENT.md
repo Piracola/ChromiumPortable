@@ -52,11 +52,11 @@ workflow 的版本检查运行在 Linux，只有需要重新构建时才启动 W
 字段是**严格校验**的：每个 target 会按引擎的 schema 反序列化一次，写错的键（`archtecture`、`output_dirs`）会直接报错并指出 target 名，而不是悄悄退回 x64 / `Browser` 默认值。新增字段要同时加进 `crates/portable-builder/src/config.rs` 的 `Target`。
 
 - `name`、`display_name`、`output_dir`：项目及产物名称。`output_dir` 可以是相对路径：Edge 设为 `Microsoft\Edge\Application`，因为 Edge 按主程序路径识别渠道，只有官方形态才会被认作 Stable。
-- `architecture`：目标架构，`x64`（默认）或 `arm64`，决定注入哪个 Chrome++ DLL。两种架构的组件都由引擎包提供（`version-x64.dll` / `version-arm64.dll`），不需要子仓库自己下载。`arm64` 包在 x64 runner 上构建并静态校验：`verify` 会断言主程序与 `version.dll` 的 PE 机器类型，并在这个主机跑不动该架构时自动跳过启动测试（真正的启动测试只有 ARM64 真机能做）。
+- `architecture`：目标架构，`x64`（默认）或 `arm64`，决定注入哪个 Chrome++ DLL。两种架构的组件都由引擎包提供（`lz32-x64.dll` / `lz32-arm64.dll`，上游 1.21.0 起注入名是 `lz32.dll`），不需要子仓库自己下载。`arm64` 包在 x64 runner 上构建并静态校验：`verify` 会断言主程序与 `lz32.dll` 的 PE 机器类型，并在这个主机跑不动该架构时自动跳过启动测试（真正的启动测试只有 ARM64 真机能做）。
 - `provider`：上游版本和安装包来源。
 - `version_root`、`inner_archive`、`layout`：安装包解压结构。
 - `exe_name`：相对于版本目录的浏览器主程序路径，也可以包含 `..`。
-- `ini_location`、`version_dll_location`：Chrome++ 配置和 DLL 的放置位置。
+- `ini_location`、`version_dll_location`：Chrome++ 配置和 DLL 的放置位置。上游 setdll 1.21+ 会把带路径的 `/d:` 解析成绝对路径，构建时 `lz32.dll` 最终会放到主程序同目录并用纯文件名注入。
 - `inject_target`：要被 setdll 改写导入表的模块，省略时是主程序本身。Edge 设成 `msedge_elf.dll`，这样 `msedge.exe` 的数字签名保持有效（主程序文件一个字节都不动），`verify` 也改为断言这个模块的导入表。
 - `archive_name`：最终压缩包名称。
 - `release`：Release 标题、正文、版本提取和资产匹配规则。
@@ -217,11 +217,11 @@ portable-builder.exe prepare-target --browser brave_stable --output build\select
 
 子仓库仍可提供完整 `chrome++.ini`，但它会覆盖上游基线，构建时会显示警告。覆盖文件中的键必须已经存在于基线中，拼写错误会直接导致构建失败。
 
-`scripts/update_chrome_plus.py` 和 `.github/workflows/update-chrome-plus.yml` 负责同步 Chrome++ 文件。目前自动同步 `version-x64.dll`、`setdll-x64.exe`、`version-arm64.dll`、`setdll-arm64.exe`、`README.md` 和 `chrome++.ini`，并把上游 tag 记进 `version.txt`。二进制有变化时，工作流会把滚动的 `v2` tag 推到该提交；`release-engine.yml` 上传完引擎包后自己派发八个子仓库的构建——子仓库的 `setdll/` 只存在于引擎包里，派发早于上传就会拿到上一版。
+`scripts/update_chrome_plus.py` 和 `.github/workflows/update-chrome-plus.yml` 负责同步 Chrome++ 文件。目前自动同步 `setdll.exe`、`lz32-x64.dll`、`lz32-arm64.dll`、`README.md`、`chrome++.ini`、`LICENSE.txt` 和 `THIRD_PARTY_LICENSES.txt`，并把上游 tag 记进 `version.txt`。二进制有变化时，工作流会把滚动的 `v2` tag 推到该提交；`release-engine.yml` 上传完引擎包后自己派发八个子仓库的构建——子仓库的 `setdll/` 只存在于引擎包里，派发早于上传就会拿到上一版。
 
 ## 注入和成品验证
 
-构建器使用 setdll 把 `version.dll` 加入浏览器主程序的 PE 导入表，并使用相对路径引用 DLL。注入后会检查第一条导入项、DLL 路径、setdll 备份和禁止发布的文件。
+构建器使用 setdll 把 `lz32.dll` 加入浏览器主程序的 PE 导入表，并使用相对路径引用 DLL。注入后会检查第一条导入项、DLL 路径、setdll 备份和禁止发布的文件。
 
 `verify` 会重新解压最终 7z，再次检查注入结果，并默认启动浏览器执行烟雾测试，确认 Chrome++ 把用户数据写入便携目录。可通过 `smoke_args`、`smoke_data_dir`、`smoke_timeout`、`smoke_data_timeout` 和 `forbidden_file_names` 调整验证。
 
@@ -243,7 +243,7 @@ portable-builder.exe prepare-target --browser brave_stable --output build\select
   没人会发现。漏删是可见失败（断言挂），误删是静默失败。
 
 为什么是删除而不是只断言：这些更新器是独立 exe，不读 `chrome++.ini`，参数屏蔽对它无效；它一旦跑起来就会替换注入
-目标或重建整个程序目录，`version.dll` 的导入消失，便携层失效、用户数据静默回到系统目录。文件名清单里刻意没有
+目标或重建整个程序目录，`lz32.dll` 的导入消失，便携层失效、用户数据静默回到系统目录。文件名清单里刻意没有
 DLL——主程序可能静态导入内置更新库（Helium 的 `WinSparkle.dll`），删了会启动崩溃，这类只能继续靠
 `chrome++/chrome++.override.ini` 把更新地址指向 `https://updates.invalid/` 来屏蔽。
 

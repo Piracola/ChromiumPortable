@@ -241,7 +241,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("brave_bundle_{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let source =
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../setdll/setdll-x64.exe");
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../setdll/setdll.exe");
         if !source.is_file() {
             return;
         }

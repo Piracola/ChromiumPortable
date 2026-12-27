@@ -202,7 +202,7 @@
                 "name": "为什么启动后没有生成 Data 目录？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "先确认你是通过「开始.bat」或者 Chrome 文件夹里的 chrome.exe 启动的。如果直接运行了别处的 chrome.exe，或者解压时漏掉了同级的 chrome++.ini 和 version.dll，注入就不生效，数据会写回系统用户目录。另外检查一下目录是否有写入权限，放在只读介质上也会这样。"
+                  "text": "先确认你是通过「开始.bat」或者 Chrome 文件夹里的 chrome.exe 启动的。如果直接运行了别处的 chrome.exe，或者解压时漏掉了同级的 chrome++.ini 和 lz32.dll，注入就不生效，数据会写回系统用户目录。另外检查一下目录是否有写入权限，放在只读介质上也会这样。"
                 }
               },
               {
@@ -385,7 +385,7 @@
 
       <section class="prose">
         <h2>系统要求与支持范围</h2>
-        <p>只提供 64 位构建，分 x64 和 ARM64 两种架构。x64 适用于绝大多数 Intel 和 AMD 平台的 Windows 电脑；ARM64 适用于骁龙 X 系列、微软 Surface Pro X 这类 Windows on Arm 设备，以及苹果芯片 Mac 上的 Windows 虚拟机。两种包的内核一样，只是编译目标和注入的 version.dll 不同，装错了不会「降速运行」，而是直接起不来。</p>
+        <p>只提供 64 位构建，分 x64 和 ARM64 两种架构。x64 适用于绝大多数 Intel 和 AMD 平台的 Windows 电脑；ARM64 适用于骁龙 X 系列、微软 Surface Pro X 这类 Windows on Arm 设备，以及苹果芯片 Mac 上的 Windows 虚拟机。两种包的内核一样，只是编译目标和注入的 lz32.dll 不同，装错了不会「降速运行」，而是直接起不来。</p>
         <p>系统版本跟随上游。Chrome 早已停止支持 Windows 7 和 8.1，这两个系统上官方安装包本身就跑不起来，本站也不提供对应构建。实际可用的是 Windows 10 和 Windows 11，建议保持系统补丁更新。Windows Server 2016 及更新的版本通常也能用，但没有专门测试。</p>
         <p>本页提供四条产品线：Stable x64、Stable ARM64、Beta x64、Beta ARM64，都在同一个 Release 下。</p>
         <div class="table-wrap">
@@ -564,7 +564,7 @@
 
       <section class="prose">
         <h2>杀毒软件报毒该怎么判断</h2>
-        <p>便携化的实现方式是让浏览器在启动时加载同目录的 version.dll，这在技术上属于 DLL 侧加载，和恶意软件的常见手法重合，所以启发式引擎有时会报警。加上压缩包是新文件、没有商业代码签名，SmartScreen 也会提示未知发布者。</p>
+        <p>便携化的实现方式是让浏览器在启动时加载同目录的 lz32.dll，这在技术上属于 DLL 侧加载，和恶意软件的常见手法重合，所以启发式引擎有时会报警。加上压缩包是新文件、没有商业代码签名，SmartScreen 也会提示未知发布者。</p>
         <p>这不代表一定安全，也不代表一定有问题，正确的做法是核对而不是猜。每个 Release 正文里都有压缩包的 SHA256，本地算一遍对上了，说明你拿到的文件就是构建产线产出的那一份；构建日志在 GitHub Actions 里，能看到它确实从官方地址下载了安装包并且哈希校验通过。两条都对得上，剩下要判断的只是「你信不信这个开源项目」，而这个可以读源码。</p>
         <p>如果公司安全策略不允许侧加载，没有折中方案，便携化的前提就是注入。这种情况建议用官方便携参数或干脆用安装版。</p>
       </section>
@@ -599,7 +599,7 @@
       <section class="prose">
         <h2>解压目录里都有什么</h2>
         <p>第一次解压完，目录结构很简单：一个 Chrome 文件夹装浏览器本体，一个「开始.bat」负责生成快捷方式，还有 Chrome++ 的配置文件。Data 和 Cache 是首次启动之后才出现的，所以刚解压时看不到它们属于正常现象。</p>
-        <p>认识这几个位置，出问题的时候能自己判断。比如「书签没了」，就看 Data 目录在不在、是不是被放错层级；「数据写回系统了」，就看 version.dll 和配置文件有没有跟着解压出来。</p>
+        <p>认识这几个位置，出问题的时候能自己判断。比如「书签没了」，就看 Data 目录在不在、是不是被放错层级；「数据写回系统了」，就看 lz32.dll 和配置文件有没有跟着解压出来。</p>
         <div class="table-wrap">
           <table class="prose__table">
             <thead>
@@ -636,7 +636,7 @@
                 <td>不能，删了便携化就失效</td>
               </tr>
               <tr>
-                <td>version.dll</td>
+                <td>lz32.dll</td>
                 <td>便携化注入模块，必须与主程序同目录</td>
                 <td>不能，删了便携化就失效</td>
               </tr>
@@ -662,12 +662,12 @@
         <p>便携版的问题绝大多数不是浏览器本身坏了，而是解压结构、权限或者后台残留进程导致的。下面几条覆盖了实践中遇到的大部分情况，按顺序试一遍通常能定位。</p>
         <ul class="prose__list">
           <li>启动后是全新配置、书签全没了：先看 Data 目录在不在。放错层级是最常见的原因——Data 必须和 Chrome 文件夹同级，不能在 Chrome 文件夹里面</li>
-          <li>数据写回了系统用户目录：检查 version.dll 和 chrome++.ini 是否与主程序在同一目录。少一个注入就不生效</li>
+          <li>数据写回了系统用户目录：检查 lz32.dll 和 chrome++.ini 是否与主程序在同一目录。少一个注入就不生效</li>
           <li>提示配置文件正在使用：还有 chrome.exe 残留在后台，任务管理器里结束掉再启动</li>
           <li>解压时报文件被占用：同样是旧进程没退干净，或者你把目录放进了会被实时同步的网盘目录</li>
           <li>改了 chrome++.ini 不生效：这个文件是 UTF-16 编码，用记事本改完必须另存为 Unicode，存成 ANSI 或 UTF-8 都会读不出来</li>
           <li>启动就闪退、之前能用的版本突然不行：可能是 Data 被更高版本写过，先备份 Data，再用新版启动试试，别急着回退旧版本</li>
-          <li>杀毒软件杀掉 version.dll：把解压目录加进白名单，或者改在本地自行构建</li>
+          <li>杀毒软件杀掉 lz32.dll：把解压目录加进白名单，或者改在本地自行构建</li>
         </ul>
       </section>
 
@@ -698,7 +698,7 @@
           </details>
           <details class="faq__item">
             <summary>为什么启动后没有生成 Data 目录？</summary>
-            <div class="faq__answer"><p>先确认你是通过「开始.bat」或者 Chrome 文件夹里的 chrome.exe 启动的。如果直接运行了别处的 chrome.exe，或者解压时漏掉了同级的 chrome++.ini 和 version.dll，注入就不生效，数据会写回系统用户目录。另外检查一下目录是否有写入权限，放在只读介质上也会这样。</p></div>
+            <div class="faq__answer"><p>先确认你是通过「开始.bat」或者 Chrome 文件夹里的 chrome.exe 启动的。如果直接运行了别处的 chrome.exe，或者解压时漏掉了同级的 chrome++.ini 和 lz32.dll，注入就不生效，数据会写回系统用户目录。另外检查一下目录是否有写入权限，放在只读介质上也会这样。</p></div>
           </details>
           <details class="faq__item">
             <summary>能装在 U 盘上随身带吗？</summary>
@@ -757,7 +757,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

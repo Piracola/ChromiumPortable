@@ -12,15 +12,17 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SETDLL_DIR = REPO_ROOT / "setdll"
 UPSTREAM_API = "https://api.github.com/repos/Bush2021/chrome_plus/releases/latest"
-REQUIRED_FILES = (
-    "version-x64.dll",
-    "setdll-x64.exe",
-    "version-arm64.dll",
-    "setdll-arm64.exe",
-    "README.md",
-    "chrome++.ini",
+SYNC_FILES = (
+    ("setdll.exe", "setdll.exe"),
+    ("x64/lz32.dll", "lz32-x64.dll"),
+    ("arm64/lz32.dll", "lz32-arm64.dll"),
+    ("README.md", "README.md"),
+    ("chrome++.ini", "chrome++.ini"),
+    ("LICENSE.txt", "LICENSE.txt"),
+    ("THIRD_PARTY_LICENSES.txt", "THIRD_PARTY_LICENSES.txt"),
 )
-REBUILD_TRIGGER_FILES = {"version-x64.dll", "setdll-x64.exe", "version-arm64.dll", "setdll-arm64.exe"}
+OBSOLETE_FILES = ("version-x64.dll", "version-arm64.dll", "setdll-x64.exe", "setdll-arm64.exe")
+REBUILD_TRIGGER_FILES = {"setdll.exe", "lz32-x64.dll", "lz32-arm64.dll"}
 
 
 def github_headers():
@@ -75,13 +77,6 @@ def extract_archive(archive_path, output_dir):
         raise RuntimeError(f"Failed to extract {archive_path}")
 
 
-def find_required_file(root, name):
-    matches = [path for path in root.rglob(name) if path.is_file()]
-    if not matches:
-        raise FileNotFoundError(f"{name} was not found in the upstream setdll archive.")
-    return min(matches, key=lambda path: len(path.parts))
-
-
 def set_output(name, value):
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
@@ -111,11 +106,24 @@ def main():
         download(asset["browser_download_url"], archive_path)
         extract_archive(archive_path, extract_dir)
 
-        for name in REQUIRED_FILES:
-            source = find_required_file(extract_dir, name)
-            destination = SETDLL_DIR / name
-            if not destination.exists() or not filecmp.cmp(source, destination, shallow=False):
+        missing = [source_rel for source_rel, _ in SYNC_FILES if not (extract_dir / source_rel).is_file()]
+        if missing:
+            raise FileNotFoundError(
+                f"{missing[0]} was not found in the upstream setdll archive."
+            )
+
+        for name in OBSOLETE_FILES:
+            obsolete = SETDLL_DIR / name
+            if obsolete.exists():
+                obsolete.unlink()
                 changed_files.append(name)
+                print(f"[INFO] Removed obsolete {obsolete.relative_to(REPO_ROOT)}")
+
+        for source_rel, dest_name in SYNC_FILES:
+            source = extract_dir / source_rel
+            destination = SETDLL_DIR / dest_name
+            if not destination.exists() or not filecmp.cmp(source, destination, shallow=False):
+                changed_files.append(dest_name)
                 shutil.copy2(source, destination)
                 print(f"[INFO] Updated {destination.relative_to(REPO_ROOT)}")
             else:

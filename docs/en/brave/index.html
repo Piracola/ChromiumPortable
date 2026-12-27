@@ -452,7 +452,7 @@
       <section class="prose">
         <h2>Known limitations and caveats</h2>
         <p>No automatic updates, as with every portable build here. When Brave ships a security fix, this folder keeps the old version until you replace it. The archive on the Release page is normally current, but applying it is a deliberate action.</p>
-        <p>Antivirus and SmartScreen may object to the injection. The portability layer works by adding version.dll to an import table by relative path, which is indistinguishable in mechanism from DLL side-loading malware. The sources are public, every build log is published, and each archive carries a SHA256. If a flag is not acceptable, build locally from the same sources.</p>
+        <p>Antivirus and SmartScreen may object to the injection. The portability layer works by adding lz32.dll to an import table by relative path, which is indistinguishable in mechanism from DLL side-loading malware. The sources are public, every build log is published, and each archive carries a SHA256. If a flag is not acceptable, build locally from the same sources.</p>
         <p>A portable folder has no system-level protection. Nothing about it is encrypted, and a signed-in profile on a USB stick can be read by ordinary tools. Deleting the folder deletes the profile, with no recycle bin on removable media.</p>
         <ul class="prose__list">
           <li>No self-update; replacing the folder is manual</li>
@@ -540,7 +540,7 @@
           </details>
           <details class="faq__item">
             <summary>Antivirus or SmartScreen flags the archive. What now?</summary>
-            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
+            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting lz32.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>

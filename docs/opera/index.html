@@ -138,7 +138,7 @@
                 "name": "为什么注入的是 opera_elf.dll 而不是主程序？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。"
+                  "text": "主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 lz32.dll 生效，发布前的校验也改为断言这个模块的导入表。"
                 }
               },
               {
@@ -528,7 +528,7 @@
                 <td>不能，删了便携化失效</td>
               </tr>
               <tr>
-                <td>version.dll</td>
+                <td>lz32.dll</td>
                 <td>注入模块</td>
                 <td>不能，删了便携化失效</td>
               </tr>
@@ -544,10 +544,10 @@
           <li>内置 VPN 连不上：先确认网络环境是否限制代理端口，换个网络试；这通常和便携化无关</li>
           <li>侧边栏面板空白：面板本身依赖对应网站可访问，网站被拦或需要登录时会显示空白</li>
           <li>启动是全新配置：先看 Data 目录在不在，是否与 Opera 文件夹同级</li>
-          <li>数据写回系统用户目录：检查 version.dll 和 chrome++.ini 有没有解压到位</li>
+          <li>数据写回系统用户目录：检查 lz32.dll 和 chrome++.ini 有没有解压到位</li>
           <li>解压报文件被占用：后台还有 opera.exe 残留，结束掉再试</li>
           <li>改了 chrome++.ini 不生效：文件是 UTF-16 编码，记事本改完要另存为 Unicode</li>
-          <li>杀毒软件杀掉 version.dll：把目录加进白名单，或本地自行构建</li>
+          <li>杀毒软件杀掉 lz32.dll：把目录加进白名单，或本地自行构建</li>
         </ul>
       </section>
 
@@ -644,7 +644,7 @@
           </details>
           <details class="faq__item">
             <summary>为什么注入的是 opera_elf.dll 而不是主程序？</summary>
-            <div class="faq__answer"><p>主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 version.dll 生效，发布前的校验也改为断言这个模块的导入表。</p></div>
+            <div class="faq__answer"><p>主程序 opera.exe 一个字节都不改，官方数字签名保持有效；便携化通过辅助模块 opera_elf.dll 加载 lz32.dll 生效，发布前的校验也改为断言这个模块的导入表。</p></div>
           </details>
           <details class="faq__item">
             <summary>侧边栏面板会拖慢浏览器吗？</summary>
@@ -709,7 +709,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

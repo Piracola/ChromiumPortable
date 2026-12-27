@@ -10,7 +10,7 @@ use crate::discovery::analyze_extracted_app;
 use crate::github_env::write_env;
 use crate::log_fmt::{info, warn};
 use crate::multi::env_name;
-use crate::pe::{assert_portable_version_import, read_pe_machine};
+use crate::pe::{assert_portable_version_import, read_pe_machine, PORTABLE_DLL_NAME};
 use crate::tools::{
     assert_no_forbidden_files, assert_no_self_updaters, extract_with_7z, find_7z_tool,
     find_version_dir, remove_path, sha256_file, SevenZipDownload,
@@ -468,6 +468,13 @@ fn assert_target_architecture(
         binaries.push(injected.to_path_buf());
     }
     let base_len = binaries.len();
+    let exe_dir = executable.parent().unwrap_or(Path::new("."));
+    if !exe_dir.join(PORTABLE_DLL_NAME).is_file() {
+        bail!(
+            "{PORTABLE_DLL_NAME} not found next to {}",
+            executable.display()
+        );
+    }
     let mut dirs = vec![app_root.to_path_buf()];
     if let Some(parent) = executable.parent() {
         dirs.push(parent.to_path_buf());
@@ -477,7 +484,7 @@ fn assert_target_architecture(
     }
     let mut seen: Vec<PathBuf> = Vec::new();
     for dir in dirs {
-        let dll = dir.join("version.dll");
+        let dll = dir.join(PORTABLE_DLL_NAME);
         if !dll.is_file() {
             continue;
         }
@@ -490,7 +497,7 @@ fn assert_target_architecture(
     }
     if binaries.len() == base_len {
         bail!(
-            "version.dll not found next to {} or in {}",
+            "{PORTABLE_DLL_NAME} not found next to {} or in {}",
             executable.display(),
             app_root.display()
         );
@@ -691,10 +698,9 @@ mod tests {
     #[test]
     fn architecture_assertion_checks_the_executable_and_the_dll() {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        let x64_exe = repo.join("setdll/setdll-x64.exe");
-        let x64_dll = repo.join("setdll/version-x64.dll");
-        let arm64_dll = repo.join("setdll/version-arm64.dll");
-        for fixture in [&x64_exe, &x64_dll, &arm64_dll] {
+        let x64_dll = repo.join("setdll/lz32-x64.dll");
+        let arm64_dll = repo.join("setdll/lz32-arm64.dll");
+        for fixture in [&x64_dll, &arm64_dll] {
             assert!(fixture.is_file(), "missing {}", fixture.display());
         }
 
@@ -702,8 +708,8 @@ mod tests {
         remove_path(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let exe = dir.join("chrome.exe");
-        let dll = dir.join("version.dll");
-        std::fs::copy(&x64_exe, &exe).unwrap();
+        let dll = dir.join("lz32.dll");
+        std::fs::copy(&x64_dll, &exe).unwrap();
 
         std::fs::copy(&x64_dll, &dll).unwrap();
         assert_target_architecture(
@@ -750,7 +756,7 @@ mod tests {
         )
         .unwrap_err()
         .to_string();
-        assert!(err.contains("version.dll not found"), "{err}");
+        assert!(err.contains("lz32.dll not found"), "{err}");
 
         remove_path(&dir);
     }

@@ -21,8 +21,8 @@
 //! | chrome_plus_dir         | `"chrome++"` (builder.py:207,268)                | `String = "chrome++"`                |
 //! | ini_name                | `"chrome++.ini"` (builder.py:208)                | `String = "chrome++.ini"`            |
 //! | ini_override_name       | `"chrome++.override.ini"` (builder.py:209)       | `String = "chrome++.override.ini"`   |
-//! | version_dll_name        | `f"version-{arch}.dll"` (builder.py:257)         | `Option<String> = None` (arch-derived)|
-//! | setdll_name             | `f"setdll-{arch}.exe"` (builder.py:258)          | `Option<String> = None` (arch-derived)|
+//! | version_dll_name        | `f"lz32-{arch}.dll"` (upstream 1.21.0+)         | `Option<String> = None` (arch-derived)|
+//! | setdll_name             | `"setdll.exe"` (upstream 1.21.0+)               | `Option<String> = None`              |
 //! | version_dll_location    | `"app_root"` (builder.py:279)                    | `String = "app_root"`                |
 //! | inject_target           | absent; Rust-era key, setdll patches exe by default | `Option<String> = None`        |
 //! | ini_location            | `"app_root"` (builder.py:296)                    | `String = "app_root"`                |

@@ -542,7 +542,7 @@
                 <td>不能，删了便携化失效</td>
               </tr>
               <tr>
-                <td>version.dll</td>
+                <td>lz32.dll</td>
                 <td>注入模块</td>
                 <td>不能，删了便携化失效</td>
               </tr>
@@ -559,7 +559,7 @@
           <li>老系统提示没装安全控件：控件需要管理员权限安装，便携版无法绕开</li>
           <li>页面提示浏览器不受支持：站点可能在检测 UA 而不是内核，需要改 UA 或走兼容入口</li>
           <li>启动是全新配置：先看 Data 目录在不在，是否与程序文件夹同级</li>
-          <li>数据写回系统用户目录：检查 version.dll 和 chrome++.ini 有没有解压到位</li>
+          <li>数据写回系统用户目录：检查 lz32.dll 和 chrome++.ini 有没有解压到位</li>
           <li>解压报文件被占用：后台还有残留进程，结束掉再试</li>
           <li>改了 chrome++.ini 不生效：文件是 UTF-16 编码，记事本改完要另存为 Unicode</li>
         </ul>
@@ -647,7 +647,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

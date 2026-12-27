@@ -441,7 +441,7 @@
         <h2>Known limitations and caveats</h2>
         <p>Stable-only is the first one: there is no Beta to try a fix early, and no nightly. When a regression lands in a stable release, your options are waiting for the next one or restoring the previous archive — which is why each upstream version keeps its own Release instead of being overwritten.</p>
         <p>The updater is blocked rather than removed, because WinSparkle.dll is statically imported and cannot be deleted without breaking startup. That is a deliberate trade: a browser that starts cleanly with a dead update feed beats a browser that cannot start at all. The launch test is what stands in for the stronger guarantee.</p>
-        <p>Antivirus and SmartScreen may object to the injection, for the same reason as everywhere on this site: adding version.dll to an import table is DLL side-loading by mechanism, and the intent is not visible to a scanner. The sources and build logs are public, and each archive has a SHA256 you can check. A portable folder is also unencrypted — treat a signed-in profile on a stick accordingly.</p>
+        <p>Antivirus and SmartScreen may object to the injection, for the same reason as everywhere on this site: adding lz32.dll to an import table is DLL side-loading by mechanism, and the intent is not visible to a scanner. The sources and build logs are public, and each archive has a SHA256 you can check. A portable folder is also unencrypted — treat a signed-in profile on a stick accordingly.</p>
         <ul class="prose__list">
           <li>No self-update; the folder is replaced by hand</li>
           <li>Stable channel only, with no Beta or Dev archive</li>
@@ -528,7 +528,7 @@
           </details>
           <details class="faq__item">
             <summary>Antivirus or SmartScreen flags the archive. What now?</summary>
-            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting version.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
+            <div class="faq__answer"><p>Chrome++ makes the build portable by injecting lz32.dll, which is DLL side-loading, and some security tools flag that. SmartScreen also tends to show “unknown” for new files. The scripts, workflows, and every build log are on GitHub, and each archive carries a SHA256 you can check yourself. If that still bothers you, build it locally.</p></div>
           </details>
           <details class="faq__item">
             <summary>Is 32-bit or Windows 7 supported?</summary>

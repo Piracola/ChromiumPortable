@@ -702,7 +702,7 @@
                 "name": "杀毒软件或 SmartScreen 报警怎么办？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。"
+                  "text": "Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。"
                 }
               },
               {
@@ -1376,7 +1376,7 @@
           <li>问上游要版本号。Chrome 走 Google 的更新接口，Edge 走微软的分发接口，Brave、Helium、Thorium 读上游 GitHub Release 的资产名，Vivaldi、Opera、360 极速浏览器 X 抓官方下载页解析。</li>
           <li>下载官方安装包，边下边算 SHA256，和上游给的摘要不一致就中止，不重试也不将就。</li>
           <li>解包并静态识别主程序位置，全程不运行安装包。</li>
-          <li>注入 Chrome++：把 version.dll 以相对路径写进导入表，再放便携配置。</li>
+          <li>注入 Chrome++：把 lz32.dll 以相对路径写进导入表，再放便携配置。</li>
           <li>删掉随包附带的独立更新器进程，这些程序不读便携配置，跑起来会替换注入目标。</li>
           <li>重新解压成品，解析 PE 导入表确认注入成功，再真启动一次确认数据落在解压目录。</li>
         </ol>
@@ -1469,7 +1469,7 @@
           </article>
           <article class="trust-card">
             <h3>注入结果有验证</h3>
-            <p>打包后解析 PE 导入表，确认 version.dll 真的以相对路径注入成功。</p>
+            <p>打包后解析 PE 导入表，确认 lz32.dll 真的以相对路径注入成功。</p>
           </article>
           <article class="trust-card">
             <h3>发布前启动一次</h3>
@@ -1641,7 +1641,7 @@
           </details>
           <details class="faq__item">
             <summary>杀毒软件或 SmartScreen 报警怎么办？</summary>
-            <div class="faq__answer"><p>Chrome++ 靠注入 version.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
+            <div class="faq__answer"><p>Chrome++ 靠注入 lz32.dll 实现便携化，属于 DLL 侧加载，部分安全软件会误报，SmartScreen 对新文件也常显示「未知」。脚本、工作流和每次构建的日志都在 GitHub 上，压缩包带 SHA256，可以自己核对；介意就在本地自行构建。</p></div>
           </details>
           <details class="faq__item">
             <summary>支持 32 位和 Windows 7 吗？</summary>

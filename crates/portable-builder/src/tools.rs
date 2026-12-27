@@ -534,7 +534,7 @@ pub fn assert_no_forbidden_files(root: &Path, forbidden: &[String]) -> Result<()
 
 /// 独立更新器的文件名（大小写不敏感）。
 ///
-/// 便携层只靠 setdll 把 `version.dll` 写成注入目标的第一条导入项，所以谁改得动那个
+/// 便携层只靠 setdll 把 `lz32.dll` 写成注入目标的第一条导入项，所以谁改得动那个
 /// 模块或整个程序目录，谁就能把用户数据悄悄顶回系统目录。独立运行的更新器进程
 /// （Omaha / EdgeUpdate / Opera autoupdate / Squirrel）正是这样的改写者，而且它不读
 /// `chrome++.ini`，参数屏蔽对它无效——只能在构建期物理移除。
@@ -592,7 +592,7 @@ fn self_updater_hit(path: &Path, files: &[String], dirs: &[String]) -> bool {
 /// 物理删除产物里的独立更新器，返回被删掉的相对路径。
 ///
 /// 只加参数不行：更新器是独立 exe，参数管不到它启动后做的事——它会替换注入目标或
-/// 重建整个程序目录，`version.dll` 的导入当场消失。从深到浅遍历，命中目录整个删掉，
+/// 重建整个程序目录，`lz32.dll` 的导入当场消失。从深到浅遍历，命中目录整个删掉，
 /// 子项随父目录一起消失（后续条目已不存在，`is_dir`/`is_file` 会自然跳过）。
 pub fn strip_self_updaters(root: &Path) -> Result<Vec<String>> {
     let (files, dirs) = self_updater_names();

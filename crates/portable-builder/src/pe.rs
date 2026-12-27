@@ -7,6 +7,7 @@ use pelite::image::{IMAGE_DIRECTORY_ENTRY_IMPORT, IMAGE_DIRECTORY_ENTRY_RESOURCE
 const MACHINE_X86: u16 = 0x014C;
 const MACHINE_X64: u16 = 0x8664;
 const MACHINE_ARM64: u16 = 0xAA64;
+pub const PORTABLE_DLL_NAME: &str = "lz32.dll";
 
 const FALLBACK_TRANSLATIONS: [(u16, u16); 3] =
     [(0x0409, 0x04B0), (0x0409, 0x04E4), (0x0804, 0x04B0)];
@@ -154,19 +155,12 @@ fn section_for_rva(file: &PeFile<'_>, rva: u32) -> Option<String> {
     None
 }
 
-static ABSOLUTE_VERSION_DLL: std::sync::LazyLock<regex::bytes::Regex> =
-    std::sync::LazyLock::new(|| {
-        regex::bytes::Regex::new(r#"(?i)[A-Za-z]:\\[^\x00]*version\.dll"#)
-            .expect("ABSOLUTE_VERSION_DLL regex is static and valid")
-    });
-
 /// The browser executable must load our injected, relatively-referenced
-/// version.dll FIRST (setdll/Detours prepends it so the loader resolves it
-/// before Chromium's system VERSION.dll), the first import must carry no
-/// drive or leading slash, and the raw file must contain no absolute
-/// `[A-Za-z]:\\...version.dll` string (absolute path = injection failed).
+/// lz32.dll FIRST (setdll/Detours prepends it), the first import must carry
+/// no drive or leading slash, and the raw file must contain no absolute
+/// `[A-Za-z]:\\...lz32.dll` string (absolute path = injection failed).
 pub fn assert_portable_version_import(path: &Path) -> Result<Vec<String>> {
-    assert_portable_version_import_named(path, "version.dll")
+    assert_portable_version_import_named(path, PORTABLE_DLL_NAME)
 }
 
 pub fn assert_portable_version_import_named(path: &Path, dll_name: &str) -> Result<Vec<String>> {
@@ -201,14 +195,19 @@ pub fn assert_portable_version_import_named(path: &Path, dll_name: &str) -> Resu
         anyhow::bail!("{path_str} imports {dll_name} through a non-portable path: {first}");
     }
 
-    let mut raw_matches: Vec<String> = ABSOLUTE_VERSION_DLL
+    let absolute_dll = regex::bytes::Regex::new(&format!(
+        r#"(?i)[A-Za-z]:\\[^\x00]*{}"#,
+        regex::escape(dll_name)
+    ))
+    .expect("escaped DLL name is a valid regex");
+    let mut raw_matches: Vec<String> = absolute_dll
         .find_iter(std::fs::read(path)?.as_slice())
         .map(|m| String::from_utf8_lossy(m.as_bytes()).into_owned())
         .collect();
     raw_matches.sort();
     raw_matches.dedup();
     if let Some(first_match) = raw_matches.first() {
-        anyhow::bail!("{path_str} contains non-portable version.dll import: {first_match}");
+        anyhow::bail!("{path_str} contains non-portable {dll_name} import: {first_match}");
     }
 
     crate::log_fmt::info(format!(
@@ -448,23 +447,25 @@ mod tests {
         let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("..")
             .join("..");
-        let source = repo.join("setdll/setdll-x64.exe");
+        let source = repo.join("setdll/setdll.exe");
         if !source.is_file() {
-            panic!("setdll/setdll-x64.exe missing; assert tests require it");
+            panic!("setdll/setdll.exe missing; assert tests require it");
         }
         let mut data = std::fs::read(&source).unwrap();
         let first = read_pe_import_names(&source).unwrap();
-        assert_eq!(first[0], "KERNEL32.dll");
+        assert_eq!(first[0], "COMCTL32.dll");
         if kind != "wrong_first" {
-            let needle = b"KERNEL32.dll\0SHE";
+            let needle = b"COMCTL32.dll\0d2d1.dll";
             let pos = data
                 .windows(needle.len())
                 .position(|w| w == needle)
-                .expect("KERNEL32.dll descriptor name not found");
-            data[pos..pos + 12].copy_from_slice(b"version.dll\0");
+                .expect("COMCTL32.dll descriptor name not found");
+            let mut replacement = [0u8; 13];
+            replacement[..9].copy_from_slice(b"lz32.dll\0");
+            data[pos..pos + 13].copy_from_slice(&replacement);
         }
         if kind == "absolute" {
-            data.extend_from_slice(b"C:\\Windows\\system32\\version.dll");
+            data.extend_from_slice(b"C:\\Windows\\system32\\lz32.dll");
         }
         let dir = std::env::temp_dir().join(format!("pe_assert_{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -477,7 +478,7 @@ mod tests {
     fn assert_version_import_accepts_relative_first() {
         let path = assert_fixture("clean");
         let imports = assert_portable_version_import(&path).unwrap();
-        assert_eq!(imports[0], "version.dll");
+        assert_eq!(imports[0], "lz32.dll");
     }
 
     #[test]
@@ -487,10 +488,10 @@ mod tests {
             .unwrap_err()
             .to_string();
         assert!(
-            err.contains("does not load version.dll first"),
+            err.contains("does not load lz32.dll first"),
             "unexpected error: {err}"
         );
-        assert!(err.contains("Imports: KERNEL32.dll"), "unexpected: {err}");
+        assert!(err.contains("Imports: COMCTL32.dll"), "unexpected: {err}");
     }
 
     #[test]
@@ -500,7 +501,7 @@ mod tests {
             .unwrap_err()
             .to_string();
         assert!(
-            err.contains("contains non-portable version.dll import: C:\\Windows"),
+            err.contains("contains non-portable lz32.dll import: C:\\Windows"),
             "unexpected error: {err}"
         );
     }
@@ -517,7 +518,7 @@ mod tests {
         assert_eq!(
             err,
             format!(
-                "{} has no import directory; it cannot load version.dll.",
+                "{} has no import directory; it cannot load lz32.dll.",
                 path.display()
             )
         );
@@ -542,19 +543,15 @@ mod tests {
     fn shipped_component_machines_are_stable() {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         assert_eq!(
-            read_pe_machine(&repo.join("setdll/setdll-x64.exe")).unwrap(),
+            read_pe_machine(&repo.join("setdll/setdll.exe")).unwrap(),
+            "x86"
+        );
+        assert_eq!(
+            read_pe_machine(&repo.join("setdll/lz32-x64.dll")).unwrap(),
             "x64"
         );
         assert_eq!(
-            read_pe_machine(&repo.join("setdll/version-x64.dll")).unwrap(),
-            "x64"
-        );
-        assert_eq!(
-            read_pe_machine(&repo.join("setdll/setdll-arm64.exe")).unwrap(),
-            "arm64"
-        );
-        assert_eq!(
-            read_pe_machine(&repo.join("setdll/version-arm64.dll")).unwrap(),
+            read_pe_machine(&repo.join("setdll/lz32-arm64.dll")).unwrap(),
             "arm64"
         );
     }

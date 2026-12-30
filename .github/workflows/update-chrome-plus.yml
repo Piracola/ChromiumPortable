@@ -1,12 +1,21 @@
+# chrome++ 自动更新带验证门禁：发现新版后先不提交、不碰 v2，
+# 而是用候选 setdll 在 Windows runner 上真实执行 build -> archive -> verify（含冒烟测试）。
+# 门禁全过才提交 setdll 到 main 并按需重指 v2；canary 测试构建不通过则不提交、不碰 v2，并开 Issue 告警。
 name: Update chrome++
 
 on:
   workflow_dispatch:
+    inputs:
+      test_canary:
+        description: 只跑 canary 测试构建验证（即使 chrome++ 无新版也跑），绝不提交也不改 v2；上游有新版时留待定时任务按门禁落地。
+        type: boolean
+        default: false
   schedule:
     - cron: "20 18 * * *"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-chrome-plus
@@ -15,7 +24,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      rebuild_needed: ${{ steps.update.outputs.rebuild_needed }}
+      version: ${{ steps.update.outputs.version }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -35,31 +48,211 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_chrome_plus.py
 
-      - name: Commit chrome++ update
+      - name: Upload candidate setdll for verification
+        if: steps.update.outputs.updated == 'true' || (github.event_name == 'workflow_dispatch' && inputs.test_canary == true)
+        uses: actions/upload-artifact@v7
+        with:
+          name: chrome-plus-candidate
+          path: setdll/
+          if-no-files-found: error
+          retention-days: 7
+
+  canary:
+    needs: update
+    if: needs.update.result == 'success' && (needs.update.outputs.rebuild_needed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.test_canary == true))
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: Piracola/Chrome-Portable
+            target: chrome_stable
+            label: Chrome x64（官方包 + 冒烟测试）
+          - repo: Piracola/Chrome-Portable
+            target: chrome_stable_arm64
+            label: Chrome ARM64（静态与导入断言）
+          - repo: Piracola/Edge_Portable
+            target: edge_stable
+            label: Edge x64（msedge_elf.dll 注入 + 冒烟测试）
+    steps:
+      - name: Checkout core
+        uses: actions/checkout@v7
+        with:
+          path: core
+
+      # 用公开 codeload zip 拉子仓库配置，不依赖 GITHUB_TOKEN 对其他仓库的访问范围。
+      - name: Fetch caller configuration (public archive)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zipPath = Join-Path $env:RUNNER_TEMP 'caller.zip'
+          # 显式解到独立子目录，不依赖通配目录名
+          $dest = Join-Path $env:RUNNER_TEMP 'caller-unpack'
+          Remove-Item $dest -Recurse -Force -ErrorAction SilentlyContinue
+          $ok = $false
+          foreach ($attempt in 1..3) {
+            try {
+              Invoke-WebRequest -Uri "https://codeload.github.com/${{ matrix.repo }}/zip/refs/heads/main" -OutFile $zipPath -UseBasicParsing
+              $ok = $true; break
+            } catch { Start-Sleep -Seconds 10 }
+          }
+          if (-not $ok) { throw "下载子仓库配置包失败" }
+          Expand-Archive -Path $zipPath -DestinationPath $dest -Force
+          $top = Get-ChildItem $dest -Directory | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path caller | Out-Null
+          Copy-Item "$($top.FullName)/*" caller -Recurse -Force
+
+      - name: Clear repo setdll before applying candidate
+        shell: pwsh
+        run: Remove-Item -Recurse -Force core/setdll
+
+      - name: Download candidate setdll
+        uses: actions/download-artifact@v8
+        with:
+          name: chrome-plus-candidate
+          path: core/setdll
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core -> target
+
+      - name: Build engine CLI
+        shell: pwsh
+        working-directory: core
+        run: cargo build --release --locked -p portable-builder
+
+      - name: Test build, archive and verify ${{ matrix.target }}
+        shell: pwsh
+        working-directory: caller
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_CP_VERSION: ${{ needs.update.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $core = Join-Path $env:GITHUB_WORKSPACE 'core'
+          $exe = Join-Path $core 'target/release/portable-builder.exe'
+          foreach ($required in @('lz32-x64.dll', 'lz32-arm64.dll', 'setdll.exe', 'chrome++.defaults.ini', 'version.txt')) {
+            if (-not (Test-Path (Join-Path $core "setdll/$required"))) { throw "候选 setdll 缺少 $required" }
+          }
+          $actualVer = (Get-Content (Join-Path $core 'setdll/version.txt') -Raw).Trim()
+          if ($actualVer -ne $env:EXPECTED_CP_VERSION) { throw "候选版本号 $actualVer 与解析结果 $env:EXPECTED_CP_VERSION 不一致" }
+
+          Write-Host "=== Canary ${{ matrix.label }} with chrome++ $actualVer ==="
+          # 引擎的 write_env 写入 GITHUB_ENV 文件而不是父进程环境；导出一次才能让下一步 archive/verify 拿到版本号。
+          $env:GITHUB_ENV = Join-Path (Get-Location).Path 'canary-github-env.txt'
+          New-Item -ItemType File -Force -Path $env:GITHUB_ENV | Out-Null
+          & $exe --config browser.json --target "${{ matrix.target }}" --workdir . --builder-dir $core build
+          if ($LASTEXITCODE -ne 0) { throw "canary build 失败：${{ matrix.target }}" }
+          foreach ($line in Get-Content $env:GITHUB_ENV) {
+            if ($line -match '^([A-Z0-9_]+)=(.*)$') { Set-Item -Path "env:$($Matches[1])" -Value $Matches[2] }
+          }
+          if (-not $env:BUILT_VERSION) { throw "canary build 未产出 BUILT_VERSION" }
+          foreach ($step in @('archive', 'verify')) {
+            Write-Host "--- $step (${{ matrix.target }}) ---"
+            & $exe --config browser.json --target "${{ matrix.target }}" --workdir . --builder-dir $core $step
+            if ($LASTEXITCODE -ne 0) { throw "canary $step 失败：${{ matrix.target }}" }
+          }
+
+  promote:
+    needs: [update, canary]
+    # rebuild_needed=false（仅 README/LICENSE 等纯文档变动）时 canary 被跳过，此时照常提交但不重指 v2。
+    if: "!cancelled() && needs.update.result == 'success' && needs.update.outputs.updated == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.test_canary == true) && (needs.update.outputs.rebuild_needed != 'true' || needs.canary.result == 'success')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Clear setdll and apply the exact verified candidate
+        shell: pwsh
+        run: Remove-Item -Recurse -Force setdll
+      - uses: actions/download-artifact@v8
+        with:
+          name: chrome-plus-candidate
+          path: setdll
+      - name: Verify candidate setdll completeness
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem setdll -File | Select-Object -ExpandProperty Name)
+          if ($files.Count -lt 8) { throw "候选 setdll 文件数量异常（仅 $($files.Count) 个）：$files" }
+          foreach ($required in @('lz32-x64.dll', 'lz32-arm64.dll', 'setdll.exe', 'chrome++.defaults.ini', 'version.txt')) {
+            if ($required -notin $files) { throw "候选 setdll 缺少 $required" }
+          }
+
+      - name: Commit and push setdll update
         id: commit
-        if: steps.update.outputs.updated == 'true'
         shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A setdll
-          git commit -m "chore: update chrome++ to ${{ steps.update.outputs.version }}"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          git push
+          if git diff --cached --quiet; then
+            echo "setdll 与远端一致，无需新提交。"
+          else
+            git commit -m "chore: update chrome++ to ${{ needs.update.outputs.version }}"
+          fi
+          for attempt in 1 2 3; do
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase origin main && git push; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          exit 1
 
       - name: Re-point the rolling v2 tag
-        if: steps.update.outputs.rebuild_needed == 'true'
+        if: needs.update.outputs.rebuild_needed == 'true'
         env:
           CHILD_REPO_TOKEN: ${{ secrets.CHILD_REPO_TOKEN }}
         run: |
-          # Children consume setdll/ from the engine bundle, which only exists as
-          # a Release asset, so the new chrome++ binaries reach them through a v2
-          # re-cut. release-engine.yml dispatches the child builds once its
-          # assets are up; no dispatch belongs here.
-          #
-          # A tag pushed with GITHUB_TOKEN never triggers another workflow, so
-          # this one push goes through the PAT instead — and only this one: a PAT
-          # that lost contents:write must not take the daily sync down with it.
-          # The PAT therefore needs contents:write on this repository too.
-          git tag -f v2 "${{ steps.commit.outputs.sha }}"
-          git push -f "https://x-access-token:${CHILD_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" refs/tags/v2
+          # 只有门禁通过的候选才会走到这里。用 PAT 推 tag 是为了触发 release-engine.yml
+          # 重发 v2 引擎包并由其向八个产品仓库派发构建（GITHUB_TOKEN 推 tag 不触发工作流）。
+          for attempt in 1 2 3; do
+            git tag -f v2 "${{ steps.commit.outputs.sha }}"
+            if git push -f "https://x-access-token:${CHILD_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" refs/tags/v2; then
+              exit 0
+            fi
+            echo "v2 tag push attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          exit 1
+
+  notify-failure:
+    needs: [update, canary, promote]
+    if: always() && (needs.update.result == 'failure' || needs.canary.result == 'failure' || needs.promote.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Open or update failure issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ needs.update.outputs.version }}
+        run: |
+          set -euo pipefail
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          {
+            if [ "${{ needs.promote.result }}" = "failure" ]; then
+              echo "chrome++ 自动更新在 promote 环节未完成（canary 已通过；若 main 已推送而 v2 未重指，下一次定时或手动触发需人工补推 v2）。"
+            else
+              echo "chrome++ 自动更新未落地（**main 与 v2 均保持原样，生产包未受影响**）。"
+            fi
+            echo ""
+            echo "- 候选版本：${VER:-未解析到（上游 Release/包结构异常）}"
+            echo "- 失败环节：update=${{ needs.update.result }} / canary=${{ needs.canary.result }} / promote=${{ needs.promote.result }}"
+            echo "- 运行记录：$url"
+            echo ""
+            echo "请查看 canary 日志确认是上游注入器改名/行为变更，还是浏览器大版本本身的问题。修复引擎或适配脚本后重跑本工作流即可。"
+          } > body.md
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "自动更新未通过门禁"' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "chrome++ 自动更新未通过门禁：${VER:-未知版本}" --body-file body.md
+          fi

@@ -60,6 +60,7 @@ GUI `crates/builder-app`：Tauri 2 + WebView2）、7-Zip/`7zr.exe`（外部工�
   目录是整棵删的、里面的 DLL 会连坐，所以目录清单只收产品专属名，不收 `updates` / `updater` 这类泛名——漏删会
   让断言红，误删没人发现。文件名清单里刻意没有 DLL：内置更新库被主程序静态导入（Helium 的 `WinSparkle.dll`），
   删了启动崩溃，那类只能继续用 `chrome++.override.ini` 屏蔽
+- chrome++ 每日自动更新带 canary 测试构建门禁（`update-chrome-plus.yml`）：先用候选 `setdll/` 跑 Chrome x64 与 Edge x64 的真实构建、打包、冒烟验证，以及 Chrome ARM64 的静态/导入断言；运行组件（含 `chrome++.ini`）变动须全过才提交并强推 `v2`，canary 失败只开 Issue 不动生产；仅文档类文件变动直接提交不重切 `v2`
 - 删更新器不改变浏览器版本号，`watch-upstream.yml` 不会因此派发构建：这类引擎级加固要落地到已发布的包，
   得手动触发一次全量重建
 

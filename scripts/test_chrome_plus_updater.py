@@ -25,6 +25,13 @@ class FakeResponse(io.BytesIO):
 
 
 class UpdaterRetryTests(unittest.TestCase):
+    def test_rebuild_trigger_files_cover_runtime_assets(self):
+        self.assertTrue(updater.is_rebuild_needed(["lz32-x64.dll"]))
+        self.assertTrue(updater.is_rebuild_needed(["setdll.exe"]))
+        self.assertTrue(updater.is_rebuild_needed(["chrome++.ini"]))
+        self.assertFalse(updater.is_rebuild_needed(["README.md"]))
+        self.assertFalse(updater.is_rebuild_needed(["LICENSE.txt"]))
+
     def test_retries_503_then_succeeds(self):
         responses = [http_error(503), http_error(502), FakeResponse(b'{"tag_name": "1.0"}')]
         with mock.patch.object(updater.urllib.request, "urlopen", side_effect=responses) as m, mock.patch.object(

@@ -24,7 +24,11 @@ SYNC_FILES = (
     ("THIRD_PARTY_LICENSES.txt", "THIRD_PARTY_LICENSES.txt"),
 )
 OBSOLETE_FILES = ("version-x64.dll", "version-arm64.dll", "setdll-x64.exe", "setdll-arm64.exe")
-REBUILD_TRIGGER_FILES = {"setdll.exe", "lz32-x64.dll", "lz32-arm64.dll"}
+REBUILD_TRIGGER_FILES = {"setdll.exe", "lz32-x64.dll", "lz32-arm64.dll", "chrome++.ini"}
+
+
+def is_rebuild_needed(changed_files):
+    return any(name in REBUILD_TRIGGER_FILES for name in changed_files)
 
 
 def github_headers():
@@ -173,7 +177,7 @@ def main():
         print(f"[INFO] Recorded chrome++ version: {previous_version or '(none)'} -> {version}")
 
     updated = bool(changed_files)
-    rebuild_needed = any(name in REBUILD_TRIGGER_FILES for name in changed_files)
+    rebuild_needed = is_rebuild_needed(changed_files)
     set_output("updated", str(updated).lower())
     set_output("rebuild_needed", str(rebuild_needed).lower())
     set_output("version", version)

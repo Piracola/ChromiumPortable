@@ -225,7 +225,7 @@ jobs:
 
   notify-failure:
     needs: [update, canary, promote]
-    if: always() && (needs.update.result == 'failure' || needs.canary.result == 'failure' || needs.promote.result == 'failure')
+    if: always() && !(github.event_name == 'workflow_dispatch' && inputs.test_canary == true) && (needs.update.result == 'failure' || needs.canary.result == 'failure' || needs.promote.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

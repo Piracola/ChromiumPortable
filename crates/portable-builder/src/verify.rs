@@ -509,8 +509,16 @@ pub fn verify_target(
     assert_no_self_updaters(&extracted_root)?;
     assert_target_architecture(target, &app_root, &executable, &injected)?;
 
-    if smoke {
+    let arch = target
+        .get("architecture")
+        .and_then(Value::as_str)
+        .unwrap_or("x64");
+    if smoke_should_run(smoke, arch) {
         smoke_test(target, &extracted_root, &app_root, &executable)?;
+    } else if smoke {
+        info(format!(
+            "{target_id}: {arch} payload on this host - smoke launch skipped, PE checks still run."
+        ));
     } else {
         info("Smoke launch disabled; import table check only.");
     }
@@ -599,7 +607,11 @@ fn assert_target_architecture(
     Ok(())
 }
 
-pub fn host_can_run(arch: &str) -> bool {
+pub fn smoke_should_run(smoke: bool, arch: &str) -> bool {
+    smoke && host_can_run(arch)
+}
+
+fn host_can_run(arch: &str) -> bool {
     !arch.eq_ignore_ascii_case("arm64") || cfg!(target_arch = "aarch64")
 }
 
@@ -627,17 +639,7 @@ pub fn verify_targets(
             ));
             continue;
         }
-        let arch = target
-            .get("architecture")
-            .and_then(Value::as_str)
-            .unwrap_or("x64");
-        let smoke_here = smoke && host_can_run(arch);
-        if smoke && !smoke_here {
-            info(format!(
-                "{target_name}: {arch} payload on this host - smoke launch skipped, PE checks still run."
-            ));
-        }
-        verify_target(&target, workdir, None, smoke_here)?;
+        verify_target(&target, workdir, None, smoke)?;
         verified.push(target_name.clone());
     }
 
@@ -655,6 +657,12 @@ mod tests {
 
     #[test]
     fn smoke_gate_only_blocks_arm64_on_non_arm64_hosts() {
+        assert!(smoke_should_run(true, "x64"));
+        assert_eq!(
+            smoke_should_run(true, "arm64"),
+            cfg!(target_arch = "aarch64")
+        );
+        assert!(!smoke_should_run(false, "x64"));
         assert!(host_can_run("x64"));
         assert!(host_can_run("x86"));
         assert!(host_can_run("X64"));

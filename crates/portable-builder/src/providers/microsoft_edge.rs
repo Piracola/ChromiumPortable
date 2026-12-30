@@ -56,12 +56,14 @@ pub fn get_version_from_microsoft_api(config: &Value) -> Result<Option<String>> 
         }
     });
     let client = build_client(config)?;
-    let response = client
-        .post(&url)
-        .header(reqwest::header::USER_AGENT, user_agent)
-        .json(&data)
-        .send()?
-        .error_for_status()?;
+    let response = super::send_with_retry(
+        client
+            .post(&url)
+            .header(reqwest::header::USER_AGENT, user_agent)
+            .json(&data),
+        "Edge update API",
+    )?
+    .error_for_status()?;
     let body: Value = response.json()?;
     Ok(body
         .get("ContentId")
@@ -78,11 +80,12 @@ pub fn get_version_from_release_repo(config: &Value) -> Result<Option<String>> {
     let client = reqwest::blocking::Client::builder()
         .timeout(std::time::Duration::from_secs(60))
         .build()?;
-    let response = client
-        .get(format!(
+    let response = super::send_with_retry(
+        client.get(format!(
             "https://api.github.com/repos/{repo}/releases/latest"
-        ))
-        .send()?;
+        )),
+        "Edge GitHub release",
+    )?;
     if response.status().as_u16() != 200 {
         return Ok(None);
     }
@@ -143,11 +146,13 @@ pub fn get_download_info(config: &Value, version: &str) -> Result<DownloadPick> 
         .replacen("{}", app_id, 1)
         .replacen("{}", version, 1);
     let client = build_client(config)?;
-    let response = client
-        .post(&url)
-        .header(reqwest::header::USER_AGENT, user_agent)
-        .send()?
-        .error_for_status()?;
+    let response = super::send_with_retry(
+        client
+            .post(&url)
+            .header(reqwest::header::USER_AGENT, user_agent),
+        "Edge download API",
+    )?
+    .error_for_status()?;
     let items: Vec<Value> = response.json()?;
     pick_download_item(&items)
 }

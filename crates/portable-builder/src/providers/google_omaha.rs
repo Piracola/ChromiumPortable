@@ -59,12 +59,14 @@ pub fn post_update(update_url: &str, os_xml: &str, app_xml: &str) -> Result<Stri
         .user_agent(crate::release::DEFAULT_USER_AGENT)
         .timeout(std::time::Duration::from_secs(60))
         .build()?;
-    let response = client
-        .post(update_url)
-        .header(reqwest::header::CONTENT_TYPE, "text/xml")
-        .body(body)
-        .send()?
-        .error_for_status()?;
+    let response = super::send_with_retry(
+        client
+            .post(update_url)
+            .header(reqwest::header::CONTENT_TYPE, "text/xml")
+            .body(body),
+        "Omaha",
+    )?
+    .error_for_status()?;
     Ok(response.text()?)
 }
 

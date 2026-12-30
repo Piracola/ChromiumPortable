@@ -1,10 +1,12 @@
 import filecmp
+import http.client
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -36,16 +38,49 @@ def github_headers():
     return headers
 
 
+def read_url_with_retry(request, timeout, label):
+    attempts = 3
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            retryable = exc.code == 429 or exc.code >= 500
+            if not retryable or attempt == attempts:
+                raise
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError) as exc:
+            if attempt == attempts:
+                raise
+            reason = str(exc)
+        delay = attempt * 2
+        print(f"[WARN] {label} failed ({reason}); retrying in {delay}s ({attempt}/{attempts})", flush=True)
+        time.sleep(delay)
+
+
 def request_json(url):
     request = urllib.request.Request(url, headers=github_headers())
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))
+    data = read_url_with_retry(request, 60, url)
+    return json.loads(data.decode("utf-8"))
 
 
 def download(url, destination):
     request = urllib.request.Request(url, headers=github_headers())
-    with urllib.request.urlopen(request, timeout=120) as response:
-        destination.write_bytes(response.read())
+    data = read_url_with_retry(request, 120, url)
+    partial = destination.with_name(destination.name + ".part")
+    partial.write_bytes(data)
+    partial.replace(destination)
+
+
+def describe_archive_layout(extract_dir):
+    found = sorted(
+        str(path.relative_to(extract_dir)).replace("\\", "/")
+        for path in extract_dir.rglob("*")
+        if path.is_file() and path.suffix.lower() in {".exe", ".dll", ".7z", ".zip"}
+    )
+    if not found:
+        return "(no exe/dll archives found in extracted archive)"
+    return ", ".join(found[:30])
 
 
 def find_7z():
@@ -109,7 +144,8 @@ def main():
         missing = [source_rel for source_rel, _ in SYNC_FILES if not (extract_dir / source_rel).is_file()]
         if missing:
             raise FileNotFoundError(
-                f"{missing[0]} was not found in the upstream setdll archive."
+                f"{missing[0]} was not found in the upstream setdll archive. "
+                f"Archive binaries: {describe_archive_layout(extract_dir)}"
             )
 
         for name in OBSOLETE_FILES:

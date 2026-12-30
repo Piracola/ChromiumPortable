@@ -3,6 +3,19 @@ use serde_json::{json, Value};
 
 use crate::release::github_headers;
 
+/// 上游 Release 已发布，但某个架构的安装包还没传完（大型多资产 Release 常见）。
+/// 单独类型是为了让巡检能只跳过这个未就绪目标，而不是把整仓标成故障。
+#[derive(Debug)]
+pub struct AssetNotReadyError(pub String);
+
+impl std::fmt::Display for AssetNotReadyError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for AssetNotReadyError {}
+
 /// GitHub asset digests arrive as "sha256:<hex>"; lowercase the hex half.
 pub fn expected_hex_digest(value: Option<&str>) -> Option<String> {
     let text = value?.trim();
@@ -63,13 +76,22 @@ pub fn pick_asset<'a>(release: &'a Value, pattern: &str) -> Result<(String, &'a 
             }
         }
     }
-    bail!(
+    let message = format!(
         "No asset matching '{pattern}' found in release {}.",
         release
             .get("tag_name")
             .and_then(Value::as_str)
             .unwrap_or("?")
     );
+    let has_other_assets = release
+        .get("assets")
+        .and_then(Value::as_array)
+        .is_some_and(|assets| !assets.is_empty());
+    if has_other_assets {
+        Err(AssetNotReadyError(message).into())
+    } else {
+        bail!("{message}")
+    }
 }
 
 /// Config keys consumed (all optional except repo/asset_pattern):
@@ -170,7 +192,8 @@ fn list_releases(repo: &str, channel: &str, verify_ssl: bool) -> Result<Vec<Valu
     for (name, value) in github_headers() {
         request = request.header(name, value);
     }
-    let response = request.send()?.error_for_status()?;
+    let response =
+        super::send_with_retry(request, &format!("GitHub {repo}"))?.error_for_status()?;
     if channel == "latest" {
         Ok(vec![response.json::<Value>()?])
     } else {
@@ -203,6 +226,20 @@ mod tests {
                 "size": 119_000_000u64,
             }]
         })
+    }
+
+    #[test]
+    fn missing_asset_marks_not_ready_only_when_release_has_other_assets() {
+        let partial = json!({
+            "tag_name": "M159",
+            "assets": [{ "name": "Thorium_AVX2_159.zip", "browser_download_url": "https://example.invalid/a" }]
+        });
+        let err = pick_asset(&partial, "^Thorium_ARM64_(?P<version>[\\d.]+)\\.zip$").unwrap_err();
+        assert!(err.downcast_ref::<AssetNotReadyError>().is_some());
+
+        let empty = json!({ "tag_name": "M159", "assets": [] });
+        let err2 = pick_asset(&empty, "^Thorium_ARM64_").unwrap_err();
+        assert!(err2.downcast_ref::<AssetNotReadyError>().is_none());
     }
 
     #[test]

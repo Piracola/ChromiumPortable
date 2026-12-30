@@ -5,11 +5,33 @@ on:
     branches: [main, rust-migration]
     paths:
       - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "setdll/**"
+      - "scripts/**"
+      - "catalog/**"
       - ".github/workflows/engine-ci.yml"
+      - ".github/workflows/portable-browser.yml"
+      - ".github/workflows/release-engine.yml"
+      - ".github/workflows/update-chrome-plus.yml"
+      - ".github/workflows/watch-upstream.yml"
+      - ".github/workflows/dispatch-children.yml"
+      - ".github/workflows/build-browser.yml"
   pull_request:
     paths:
       - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "setdll/**"
+      - "scripts/**"
+      - "catalog/**"
       - ".github/workflows/engine-ci.yml"
+      - ".github/workflows/portable-browser.yml"
+      - ".github/workflows/release-engine.yml"
+      - ".github/workflows/update-chrome-plus.yml"
+      - ".github/workflows/watch-upstream.yml"
+      - ".github/workflows/dispatch-children.yml"
+      - ".github/workflows/build-browser.yml"
 
 concurrency:
   group: engine-ci-${{ github.ref }}
@@ -18,6 +40,7 @@ concurrency:
 jobs:
   linux:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -30,9 +53,12 @@ jobs:
         run: cargo clippy -p portable-builder --all-targets -- -D warnings
       - name: Pure-logic tests
         run: cargo test -p portable-builder --lib
+      - name: Python maintenance script tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
 
   windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable

@@ -40,6 +40,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
@@ -59,11 +60,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download "${{ inputs.builder-ref }}" \
-            --repo "${{ inputs.builder-repository }}" \
-            --pattern 'portable-builder-linux-x64.zip*' \
-            --dir _engine
-          (cd _engine && sha256sum -c portable-builder-linux-x64.zip.sha256)
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            rm -rf _engine
+            if gh release download "${{ inputs.builder-ref }}" \
+              --repo "${{ inputs.builder-repository }}" \
+              --pattern 'portable-builder-linux-x64.zip*' \
+              --dir _engine \
+              && (cd _engine && sha256sum -c portable-builder-linux-x64.zip.sha256); then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Engine bundle download/checksum failed after 3 attempts" >&2
+              exit 1
+            fi
+            echo "Engine bundle download attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
           unzip -q _engine/portable-builder-linux-x64.zip -d _engine
           chmod +x _engine/portable-builder-linux-x64/portable-builder
 
@@ -80,14 +93,19 @@ jobs:
         run: |
           python3 -c "
           import json, os
-          for key, value in sorted(json.loads(os.environ['CHECK_ENV'] or '{}').items()):
+          data = json.loads(os.environ['CHECK_ENV'] or '{}')
+          for key, value in sorted(data.items()):
               print(f'{key}={value}')
+          skipped = data.get('SKIPPED_TARGETS', '')
+          if skipped:
+              print(f'::warning title=Upstream asset not ready::Skipped targets keeping current release asset: {skipped}')
           "
 
   build:
     needs: check
     if: github.event_name != 'schedule' || needs.check.outputs.update_needed == 'true'
     runs-on: windows-latest
+    timeout-minutes: 120
     concurrency:
       group: portable-build-${{ github.repository }}
       cancel-in-progress: false
@@ -105,11 +123,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download "$env:BUILDER_REF" --repo "${{ inputs.builder-repository }}" --pattern 'portable-builder-windows-x64.zip*' --dir _engine
-          $zip = Get-ChildItem _engine/*.zip | Select-Object -First 1
-          $expected = ((Get-Content "$($zip.FullName).sha256") -split '\s+')[0].ToLower()
-          $actual = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
-          if ($actual -ne $expected) { throw "engine bundle sha256 mismatch" }
+          $ok = $false
+          foreach ($attempt in 1..3) {
+            Remove-Item _engine -Recurse -Force -ErrorAction SilentlyContinue
+            gh release download "$env:BUILDER_REF" --repo "${{ inputs.builder-repository }}" --pattern 'portable-builder-windows-x64.zip*' --dir _engine --clobber
+            if ($LASTEXITCODE -eq 0) {
+              $zip = Get-ChildItem _engine/*.zip -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($zip -and (Test-Path "$($zip.FullName).sha256")) {
+                $expected = ((Get-Content "$($zip.FullName).sha256" -Raw) -split '\s+')[0].ToLower()
+                $actual = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+                if ($actual -eq $expected) { $ok = $true; break }
+              }
+            }
+            if ($attempt -lt 3) { Write-Host "Engine download attempt $attempt failed; retrying in 10s"; Start-Sleep -Seconds 10 }
+          }
+          if (-not $ok) { throw "engine bundle download or sha256 verification failed after 3 attempts" }
           Expand-Archive $zip.FullName -DestinationPath _engine -Force
           New-Item -ItemType Directory -Force -Path build/assets | Out-Null
           $exe = (Resolve-Path '_engine/portable-builder-windows-x64/portable-builder.exe').Path

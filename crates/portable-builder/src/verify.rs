@@ -206,27 +206,49 @@ pub fn run_browser(
     }
     info(format!("Running {command_text}"));
     let start = Instant::now();
-    let status = Command::new(executable)
-        .args(args)
-        .current_dir(cwd)
-        .status();
-    let status = match status {
-        Ok(status) => status,
-        Err(exc) => {
-            bail!("Browser failed to start: {exc}");
-        }
+    let mut guard = BrowserGuard {
+        child: Command::new(executable)
+            .args(args)
+            .current_dir(cwd)
+            .spawn()
+            .map_err(|exc| anyhow!("Browser failed to start: {exc}"))?,
+        finished: false,
     };
-    if start.elapsed() > timeout {
-        bail!(
-            "Browser did not exit within {}s: {command_text}",
-            timeout.as_secs()
-        );
+    loop {
+        match guard.child.try_wait() {
+            Ok(Some(status)) => {
+                guard.finished = true;
+                let code = status.code().unwrap_or(-1);
+                if code != 0 {
+                    bail!("Browser exited with code {code}: {command_text}");
+                }
+                return Ok(());
+            }
+            Ok(None) => {
+                if start.elapsed() >= timeout {
+                    bail!(
+                        "Browser did not exit within {}s: {command_text}",
+                        timeout.as_secs()
+                    );
+                }
+                std::thread::sleep(Duration::from_millis(200));
+            }
+            Err(exc) => return Err(exc.into()),
+        }
     }
-    let code = status.code().unwrap_or(-1);
-    if code != 0 {
-        bail!("Browser exited with code {code}: {command_text}");
+}
+
+struct BrowserGuard {
+    child: std::process::Child,
+    finished: bool,
+}
+
+impl Drop for BrowserGuard {
+    fn drop(&mut self) {
+        if !self.finished {
+            terminate_browser(&mut self.child);
+        }
     }
-    Ok(())
 }
 
 pub fn assert_no_setdll_backup(extracted_root: &Path, executable: &Path) -> Result<()> {
@@ -307,24 +329,22 @@ pub fn smoke_test(
         command_text.push_str(arg);
     }
     info(format!("Running {command_text}"));
-    let mut child = Command::new(executable)
-        .args(&smoke_args)
-        .current_dir(app_root)
-        .spawn()
-        .map_err(|exc| anyhow!("Browser failed to start: {exc}"))?;
+    let mut guard = BrowserGuard {
+        child: Command::new(executable)
+            .args(&smoke_args)
+            .current_dir(app_root)
+            .spawn()
+            .map_err(|exc| anyhow!("Browser failed to start: {exc}"))?,
+        finished: false,
+    };
     let deadline = Instant::now() + Duration::from_secs(data_timeout);
     let mut data_ready = false;
     let mut exited_ok = false;
     loop {
         if !exited_ok {
-            let status = match child.try_wait() {
-                Ok(status) => status,
-                Err(exc) => {
-                    terminate_browser(&mut child);
-                    return Err(exc.into());
-                }
-            };
+            let status = guard.child.try_wait()?;
             if let Some(status) = status {
+                guard.finished = true;
                 let code = status.code().unwrap_or(-1);
                 if code != 0 {
                     bail!("Browser exited with code {code}: {command_text}");
@@ -341,9 +361,8 @@ pub fn smoke_test(
         }
         std::thread::sleep(Duration::from_millis(500));
     }
-    if !exited_ok {
-        terminate_browser(&mut child);
-    }
+    guard.finished = exited_ok;
+    drop(guard);
     if !data_ready {
         bail!("Chrome++ did not create the portable data directory '{data_dir_name}', so the profile went to the user profile instead. Extracted tree: {}", describe_tree(extracted_root, 2));
     }
@@ -602,8 +621,7 @@ pub fn verify_targets(
         let updated = std::env::var(&update_flag)
             .map(|value| value.to_lowercase() == "true")
             .unwrap_or(false);
-        let forced = std::env::var("GITHUB_EVENT_NAME").unwrap_or_default() == "workflow_dispatch";
-        if std::env::var(&update_flag).is_ok() && !(updated || forced) {
+        if std::env::var(&update_flag).is_ok() && !updated {
             info(format!(
                 "Skipping {target_name}; it was not rebuilt in this run."
             ));
@@ -752,6 +770,49 @@ mod tests {
             Duration::from_millis(50)
         ));
         remove_path(&dir);
+    }
+
+    #[test]
+    fn run_browser_enforces_timeout_and_terminates_process() {
+        let (exe, args): (&str, Vec<String>) = if cfg!(windows) {
+            (
+                "cmd.exe",
+                vec!["/C".into(), "ping -n 30 127.0.0.1 >nul".into()],
+            )
+        } else {
+            ("sleep", vec!["30".into()])
+        };
+        let start = Instant::now();
+        let err = run_browser(
+            Path::new(exe),
+            &args,
+            Duration::from_secs(1),
+            Path::new("."),
+        )
+        .expect_err("long-running browser must time out");
+        assert!(err.to_string().contains("did not exit within"), "{err}");
+        assert!(
+            start.elapsed() < Duration::from_secs(12),
+            "timeout was not enforced promptly: {:?}",
+            start.elapsed()
+        );
+    }
+
+    #[test]
+    fn run_browser_reports_nonzero_exit() {
+        let (exe, args): (&str, Vec<String>) = if cfg!(windows) {
+            ("cmd.exe", vec!["/C".into(), "exit 7".into()])
+        } else {
+            ("sh", vec!["-c".into(), "exit 7".into()])
+        };
+        let err = run_browser(
+            Path::new(exe),
+            &args,
+            Duration::from_secs(10),
+            Path::new("."),
+        )
+        .expect_err("non-zero exit must fail");
+        assert!(err.to_string().contains("code 7"), "{err}");
     }
 
     #[test]

@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -24,6 +25,26 @@ def load_child_workflows():
     return json.loads(raw)
 
 
+def open_dispatch(request):
+    attempts = 3
+    for attempt in range(1, attempts + 1):
+        try:
+            return urllib.request.urlopen(request, timeout=30)
+        except urllib.error.HTTPError as exc:
+            retryable = exc.code == 429 or exc.code >= 500
+            if not retryable or attempt == attempts:
+                details = exc.read().decode("utf-8", errors="replace")
+                raise RuntimeError(f"HTTP {exc.code} {details}") from exc
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == attempts:
+                raise RuntimeError(f"network error {exc}") from exc
+            reason = str(exc)
+        delay = attempt * 3
+        print(f"[WARN] dispatch request failed ({reason}); retrying in {delay}s ({attempt}/{attempts})", flush=True)
+        time.sleep(delay)
+
+
 def dispatch(token, repository, workflow, ref, inputs=None):
     url = f"https://api.github.com/repos/{repository}/actions/workflows/{workflow}/dispatches"
     payload_data = {"ref": ref}
@@ -43,12 +64,11 @@ def dispatch(token, repository, workflow, ref, inputs=None):
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with open_dispatch(request) as response:
             if response.status != 204:
                 raise RuntimeError(f"Unexpected status {response.status} for {repository}/{workflow}")
-    except urllib.error.HTTPError as exc:
-        details = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Failed to dispatch {repository}/{workflow}: {exc.code} {details}") from exc
+    except RuntimeError as exc:
+        raise RuntimeError(f"Failed to dispatch {repository}/{workflow}: {exc}") from exc
 
 
 def main():

@@ -98,7 +98,9 @@ fn fetch_text(url: &str, verify_ssl: bool, config: &Value) -> Result<String> {
     for (name, value) in config_headers {
         request = request.header(name, value);
     }
-    Ok(request.send()?.error_for_status()?.text()?)
+    Ok(super::send_with_retry(request, url)?
+        .error_for_status()?
+        .text()?)
 }
 
 pub fn render(template: &str, version: &str) -> String {

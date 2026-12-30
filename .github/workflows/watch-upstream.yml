@@ -68,9 +68,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ENGINE_REPO: ${{ github.repository }}
         run: |
-          gh release download "$BUILDER_REF" --repo "$ENGINE_REPO" \
-            --pattern 'portable-builder-linux-x64.zip*' --dir _engine
-          (cd _engine && sha256sum -c portable-builder-linux-x64.zip.sha256)
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            rm -rf _engine
+            if gh release download "$BUILDER_REF" --repo "$ENGINE_REPO" \
+              --pattern 'portable-builder-linux-x64.zip*' --dir _engine --clobber \
+              && (cd _engine && sha256sum -c portable-builder-linux-x64.zip.sha256); then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Engine bundle download/checksum failed after 3 attempts" >&2
+              exit 1
+            fi
+            echo "Engine bundle download attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
           unzip -q _engine/portable-builder-linux-x64.zip -d _engine
           chmod +x _engine/portable-builder-linux-x64/portable-builder
 
@@ -146,6 +158,10 @@ jobs:
               f"CREATE_NEW_RELEASE={data.get('CREATE_NEW_RELEASE', '')}  "
               f"RELEASE_TAG={data.get('RELEASE_TAG', '')}",
           ]
+          skipped = data.get("SKIPPED_TARGETS", "")
+          if skipped:
+              lines += ["", f"⚠️ Skipped (upstream asset not ready yet): {skipped}"]
+              print(f"::warning title=Upstream asset not ready::{os.environ['CHILD']} skipped targets: {skipped}")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
               handle.write("\n".join(lines) + "\n")
           PY

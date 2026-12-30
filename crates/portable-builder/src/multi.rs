@@ -301,16 +301,9 @@ pub fn check_targets(
     let mut packages: Vec<(String, String)> = Vec::new();
     let mut updates: Vec<(String, bool)> = Vec::new();
     let mut current_versions: Vec<(String, Option<String>)> = Vec::new();
+    let mut skipped: Vec<String> = Vec::new();
     for target_name in target_names {
         let target = get_target(config, target_name)?;
-        let package = get_version_info(&target, Some(workdir))?;
-        let upstream_version = package
-            .get("version")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_string();
-        packages.push((target_name.clone(), upstream_version.clone()));
-
         let release_config = target_release_config(&target);
         let current = extract_with_pattern(
             &release_body,
@@ -318,6 +311,27 @@ pub fn check_targets(
                 .get("version_pattern")
                 .and_then(Value::as_str),
         );
+        let package = match get_version_info(&target, Some(workdir)) {
+            Ok(package) => package,
+            Err(err) if is_skippable_unready_asset(&err, current.as_deref()) => {
+                let current_version = current.clone().unwrap_or_default();
+                warn(format!(
+                    "{target_name}: upstream asset not ready ({err}); keeping current version {current_version} for this check."
+                ));
+                packages.push((target_name.clone(), current_version));
+                current_versions.push((target_name.clone(), current));
+                updates.push((target_name.clone(), false));
+                skipped.push(target_name.clone());
+                continue;
+            }
+            Err(err) => return Err(err),
+        };
+        let upstream_version = package
+            .get("version")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        packages.push((target_name.clone(), upstream_version.clone()));
         current_versions.push((target_name.clone(), current.clone()));
         let asset_present = release_asset_present(config, target_name, release_id)?;
         let update = force_build
@@ -420,8 +434,18 @@ pub fn check_targets(
         values.push((format!("UPSTREAM_{prefix}"), upstream_version.clone()));
     }
 
+    if !skipped.is_empty() {
+        values.push(("SKIPPED_TARGETS".to_string(), skipped.join(",")));
+    }
     write_env(&values)?;
     Ok(values)
+}
+
+fn is_skippable_unready_asset(err: &anyhow::Error, current: Option<&str>) -> bool {
+    current.is_some_and(|version| !version.is_empty())
+        && err
+            .downcast_ref::<crate::providers::github_release::AssetNotReadyError>()
+            .is_some()
 }
 
 fn bool_py(value: bool) -> String {
@@ -442,10 +466,12 @@ pub fn build_selected_targets(
     for target_name in target_names {
         let target = get_target(config, target_name)?;
         let prefix = env_prefix_of(&target, target_name);
-        let mut should_build = env_or_empty(&format!("{prefix}_UPDATE")).to_lowercase() == "true";
-        if std::env::var("GITHUB_EVENT_NAME").unwrap_or_default() == "workflow_dispatch" {
-            should_build = true;
-        }
+        let update_flag = env_or_empty(&format!("{prefix}_UPDATE"));
+        let should_build = if !update_flag.is_empty() {
+            update_flag.eq_ignore_ascii_case("true")
+        } else {
+            std::env::var("GITHUB_EVENT_NAME").unwrap_or_default() == "workflow_dispatch"
+        };
         if !should_build {
             info(format!("Skipping {target_name}; no update required."));
             continue;
@@ -711,6 +737,54 @@ pub fn update_multi_release(config: &Value, target_names: &[String], workdir: &P
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unready_asset_skip_requires_published_fallback_and_asset_error() {
+        let err = anyhow::Error::new(crate::providers::github_release::AssetNotReadyError(
+            "No asset matching".to_string(),
+        ));
+        assert!(is_skippable_unready_asset(&err, Some("159.0.1.2")));
+
+        assert!(!is_skippable_unready_asset(&err, None));
+        assert!(!is_skippable_unready_asset(&err, Some("")));
+
+        let other = anyhow::anyhow!("HTTP 403 forbidden");
+        assert!(!is_skippable_unready_asset(&other, Some("159.0.1.2")));
+    }
+
+    #[test]
+    fn explicit_update_false_is_respected_on_workflow_dispatch_build() {
+        let cfg = json!({
+            "targets": {
+                "unit_skip_arm64": {
+                    "name": "UnitSkip",
+                    "architecture": "arm64",
+                    "env_prefix": "UNIT_SKIP_ARM64_TEST",
+                    "provider": { "type": "github_release", "repo": "a/b", "asset_pattern": "^a_(?P<version>[\\d.]+)\\.zip$" }
+                }
+            }
+        });
+        let target_names = vec!["unit_skip_arm64".to_string()];
+        let saved_event = std::env::var("GITHUB_EVENT_NAME").ok();
+        let saved_flag = std::env::var("UNIT_SKIP_ARM64_TEST_UPDATE").ok();
+        std::env::set_var("GITHUB_EVENT_NAME", "workflow_dispatch");
+        std::env::set_var("UNIT_SKIP_ARM64_TEST_UPDATE", "false");
+
+        // If the override were ignored, build_selected_targets would try to download the upstream zip.
+        let built = build_selected_targets(&cfg, &target_names, Path::new("."), None).unwrap();
+        assert!(built.is_empty());
+
+        if let Some(v) = saved_event {
+            std::env::set_var("GITHUB_EVENT_NAME", v);
+        } else {
+            std::env::remove_var("GITHUB_EVENT_NAME");
+        }
+        if let Some(v) = saved_flag {
+            std::env::set_var("UNIT_SKIP_ARM64_TEST_UPDATE", v);
+        } else {
+            std::env::remove_var("UNIT_SKIP_ARM64_TEST_UPDATE");
+        }
+    }
 
     #[test]
     fn env_name_matches_multi_reference() {

@@ -97,6 +97,8 @@ workflow 的版本检查运行在 Linux，只有需要重新构建时才启动 W
 | `direct` | 固定 `url`，或本地 `path` / 已解压目录 | 手动投放安装包 |
 | `script` | 子仓库脚本返回 JSON | 需要自定义逻辑的临时 target |
 
+上游（如 Thorium）发布 GitHub Release 后，各架构压缩包可能晚几小时到几天分批上传。在该目标已有已发布旧版本可保留、且上游 Release 内已有其他资产（排除整页配置异常）时，若 `github_release` 匹配不到该目标的资产，检查会打印警告并暂时跳过这一个目标（`<PREFIX>_UPDATE=false`、版本保持当前已发布版本、构建与验证阶段也会跳过该目标，并通过 `SKIPPED_TARGETS` 写入 Summary 与 Actions 警告注解），不再连坐同仓库其他已就绪目标，下一班检查会自动补上晚到的架构。目标从未发布过、Release 内没有任何资产或遇到配置/网络权限错误时仍立即报错，不静默降级。
+
 `page_regex` 最少三个键：`url`、`version_regex`（一个捕获组）、`package_url_template`。可选的 `sha256_url_template` 会再抓一次页面取 64 位十六进制摘要：
 
 ```json
